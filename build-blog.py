@@ -353,6 +353,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="p:domain_verify" content="1c009dc2ecd5c06d8b2d73465774e7c8"/>
     <title>{meta_title}</title>
     <meta name="description" content="{desc}">
     <meta name="keywords" content="{keywords}">
@@ -665,6 +666,7 @@ def generate_blog_index(posts, is_subdir=False):
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="p:domain_verify" content="1c009dc2ecd5c06d8b2d73465774e7c8"/>
     <title>Blog – Crescita personale e mental coaching | Francesca Grandi</title>
     <meta name="description" content="Articoli, riflessioni pratiche e strategie di mental coaching per superare i blocchi mentali, gestire l'overthinking, vincere il perfezionismo e passare all'azione.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
