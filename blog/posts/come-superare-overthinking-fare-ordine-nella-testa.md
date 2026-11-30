@@ -1,5 +1,6 @@
 ---
 title: "Come superare l'overthinking: 4 passi per fare ordine nella testa e smettere di rimuginare"
+meta_title: "Come superare l'overthinking e fare ordine nella testa | Francesca Grandi"
 slug: "come-superare-overthinking-fare-ordine-nella-testa"
 date: "2026-11-28"
 category: "Blocchi mentali e overthinking"

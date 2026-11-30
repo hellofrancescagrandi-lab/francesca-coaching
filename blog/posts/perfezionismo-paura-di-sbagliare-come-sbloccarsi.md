@@ -1,5 +1,6 @@
 ---
 title: "Perfezionismo e paura di sbagliare: la trappola del momento perfetto e come uscirne"
+meta_title: "Perfezionismo e paura di sbagliare: come sbloccarsi | Francesca Grandi"
 slug: "perfezionismo-paura-di-sbagliare-come-sbloccarsi"
 date: "2026-11-29"
 category: "Perfezionismo e paura di sbagliare"

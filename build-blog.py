@@ -210,12 +210,18 @@ def generate_article_page(post, body_html, toc, all_posts):
         "inLanguage": "it-IT",
         "author": {
             "@type": "Person",
+            "@id": f"{SITE_URL}/#person",
             "name": "Francesca Grandi",
             "url": f"{SITE_URL}/chi-sono.html",
-            "jobTitle": "Mental Coach"
+            "jobTitle": "Mental Coach",
+            "sameAs": [
+                "https://www.instagram.com/francescagrandicoach/",
+                "https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA"
+            ]
         },
         "publisher": {
             "@type": "Person",
+            "@id": f"{SITE_URL}/#person",
             "name": "Francesca Grandi",
             "url": SITE_URL,
             "logo": {
@@ -680,6 +686,29 @@ def generate_blog_index(posts, is_subdir=False):
     <meta property="og:title" content="Blog – Crescita personale e mental coaching | Francesca Grandi">
     <meta property="og:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e realizzare i tuoi obiettivi con il Metodo Grandi.">
     <meta property="og:image" content="{SITE_URL}/Ritratto%20professionale%20tra%20tende%20morbide.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Blog – Crescita personale e mental coaching | Francesca Grandi">
+    <meta name="twitter:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e realizzare i tuoi obiettivi con il Metodo Grandi.">
+    <meta name="twitter:image" content="{SITE_URL}/Ritratto%20professionale%20tra%20tende%20morbide.png">
+
+    <!-- Dati Strutturati Schema.org (Blog) -->
+    <script type="application/ld+json">
+    {{
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "Blog – Crescita personale e mental coaching | Francesca Grandi",
+      "url": "{SITE_URL}/blog.html",
+      "description": "Articoli, riflessioni pratiche e strategie di mental coaching per superare i blocchi mentali, gestire l'overthinking, vincere il perfezionismo e passare all'azione.",
+      "author": {{
+        "@type": "Person",
+        "@id": "{SITE_URL}/#person",
+        "name": "Francesca Grandi",
+        "jobTitle": "Mental Coach"
+      }}
+    }}
+    </script>
 
     <!-- Fonts: Instrument Serif + Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
