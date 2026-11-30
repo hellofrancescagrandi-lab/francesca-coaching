@@ -5,8 +5,6 @@ date: "2026-11-30"
 category: "Procrastinazione, motivazione e disciplina"
 description: "Rimandi sempre a lunedì? La colpa non è della pigrizia o della mancanza di forza di volontà. Scopri come funziona la procrastinazione e come agire con una disciplina gentile."
 lead: "Quante volte ti sei detta 'da lunedì cambio tutto', per poi ritrovarti dopo pochi giorni al punto di partenza con un senso di colpa ancora più pesante? La procrastinazione non è un difetto caratteriale: è una strategia di difesa emotiva. Ecco come disinnescarla."
-image: "francesca_hero.jpg"
-image_alt: "Francesca Grandi - Mental Coach per smettere di procrastinare e passare all'azione"
 keywords: "procrastinazione, motivazione, disciplina, passare all'azione, raggiungere obiettivi, abitudini, mental coaching"
 read_time: "6 min di lettura"
 ---

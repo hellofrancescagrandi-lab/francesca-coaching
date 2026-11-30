@@ -5,8 +5,6 @@ date: "2026-11-28"
 category: "Blocchi mentali e overthinking"
 description: "Ti capita di passare ore a rimuginare su ogni scelta senza mai muovere un passo? Scopri cos'è davvero l'overthinking e i 4 passi pratici per fare chiarezza mentale."
 lead: "Hai presente quella sensazione di avere decine di pensieri che girano all'infinito senza mai arrivare a una conclusione? L'overthinking non è un segno di intelligenza o di prudenza: è una trappola che consuma energia e ti tiene ferma. Ecco come uscirne."
-image: "Ritratto professionale tra tende morbide.png"
-image_alt: "Francesca Grandi - Mental Coach per fare ordine nella testa e superare i blocchi mentali"
 keywords: "overthinking, blocchi mentali, fare ordine mentale, chiarezza mentale, rimuginio, mental coaching"
 read_time: "6 min di lettura"
 ---

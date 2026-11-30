@@ -34,10 +34,9 @@ date: "2026-12-05"
 category: "Blocchi mentali e overthinking"
 description: "Breve sintesi dell'articolo per Google e per l'anteprima nella scheda del blog (1-2 frasi chiare)."
 lead: "Paragrafo iniziale in evidenza che aggancia subito il lettore e sintetizza il tema trattato."
-image: "Ritratto professionale tra tende morbide.png"
-image_alt: "Francesca Grandi - Mental Coach"
 keywords: "ansia, blocchi mentali, overthinking, gestione emozioni"
 read_time: "5 min di lettura"
+# image: "immagine.jpg" (opzionale: se omesso, l'articolo e la scheda adottano un layout editoriale puramente testuale)
 ---
 
 Qui comincia il testo vero e proprio dell'articolo...

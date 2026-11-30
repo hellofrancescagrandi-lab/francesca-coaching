@@ -68,9 +68,9 @@ def parse_markdown_post(filepath):
     if 'category' not in frontmatter:
         frontmatter['category'] = CATEGORIES[0]
     if 'image' not in frontmatter:
-        frontmatter['image'] = 'Ritratto professionale tra tende morbide.png'
+        frontmatter['image'] = ''
     if 'image_alt' not in frontmatter:
-        frontmatter['image_alt'] = 'Francesca Grandi - Mental Coach'
+        frontmatter['image_alt'] = ''
     if 'lead' not in frontmatter:
         frontmatter['lead'] = frontmatter.get('description', '')
 
@@ -179,13 +179,16 @@ def generate_article_page(post, body_html, toc, all_posts):
     date_iso = post['date']
     date_it = format_date_it(date_iso)
     read_time = post['read_time']
-    image = post['image']
-    image_alt = post['image_alt']
+    image = post.get('image', '')
+    image_alt = post.get('image_alt', '')
     lead = post.get('lead', desc)
     keywords = post.get('keywords', 'mental coach, crescita personale, superare i blocchi mentali, metodo grandi')
 
-    # Resolve image url
-    image_url = f"{SITE_URL}/{image}" if not image.startswith('http') else image
+    # Resolve image url for OG/Schema fallback
+    if image:
+        image_url = f"{SITE_URL}/{image}" if not image.startswith('http') else image
+    else:
+        image_url = f"{SITE_URL}/mindset-queen-logo.png"
     canonical_url = f"{SITE_URL}/blog/{slug}.html"
 
     # Schema.org Article
@@ -278,13 +281,28 @@ def generate_article_page(post, body_html, toc, all_posts):
     if related_posts:
         cards_html = ""
         for r in related_posts:
-            cards_html += f"""
-            <article class="blog-card">
+            media_markup = ""
+            badge_markup = ""
+            card_extra_class = ""
+            if r.get('image'):
+                img_src = r['image']
+                if not img_src.startswith('../') and not img_src.startswith('http'):
+                    img_src = f"../{img_src}"
+                media_markup = f"""
                 <div class="blog-card-media">
-                    <img src="../{r['image']}" alt="{r['image_alt']}" class="blog-card-img" loading="lazy">
+                    <img src="{img_src}" alt="{r.get('image_alt', '')}" class="blog-card-img" loading="lazy">
                     <span class="blog-card-badge">{r['category']}</span>
                 </div>
+                """
+            else:
+                card_extra_class = "blog-card-textonly"
+                badge_markup = f'<span class="blog-card-badge-inline">{r["category"]}</span>'
+
+            cards_html += f"""
+            <article class="blog-card {card_extra_class}">
+                {media_markup}
                 <div class="blog-card-body">
+                    {badge_markup}
                     <div class="blog-card-meta">
                         <span>{format_date_it(r['date'])}</span>
                         <span class="blog-card-meta-dot"></span>
@@ -451,12 +469,6 @@ def generate_article_page(post, body_html, toc, all_posts):
                 </div>
             </header>
 
-            <div class="container">
-                <div class="article-cover-wrap">
-                    <img src="../{image}" alt="{image_alt}" loading="eager" width="1200" height="675">
-                </div>
-            </div>
-
             <!-- ARTICLE CONTENT BODY -->
             <div class="article-content-wrap">
                 {toc_html}
@@ -594,17 +606,28 @@ def generate_blog_index(posts, is_subdir=False):
     cards_html = ""
     for p in sorted_posts:
         cat_slug = slugify(p['category'])
-        img_src = p['image']
-        if is_subdir:
-            img_src = f"../{img_src}" if not img_src.startswith('../') and not img_src.startswith('http') else img_src
-
-        cards_html += f"""
-        <article class="blog-card" data-category="{cat_slug}" data-title="{p['title'].lower()}" data-desc="{p['description'].lower()}" data-keywords="{p.get('keywords', '').lower()}">
+        media_markup = ""
+        badge_markup = ""
+        card_extra_class = ""
+        if p.get('image'):
+            img_src = p['image']
+            if is_subdir:
+                img_src = f"../{img_src}" if not img_src.startswith('../') and not img_src.startswith('http') else img_src
+            media_markup = f"""
             <div class="blog-card-media">
-                <img src="{img_src}" alt="{p['image_alt']}" class="blog-card-img" loading="lazy">
+                <img src="{img_src}" alt="{p.get('image_alt', '')}" class="blog-card-img" loading="lazy">
                 <span class="blog-card-badge">{p['category']}</span>
             </div>
+            """
+        else:
+            card_extra_class = "blog-card-textonly"
+            badge_markup = f'<span class="blog-card-badge-inline">{p["category"]}</span>'
+
+        cards_html += f"""
+        <article class="blog-card {card_extra_class}" data-category="{cat_slug}" data-title="{p['title'].lower()}" data-desc="{p['description'].lower()}" data-keywords="{p.get('keywords', '').lower()}">
+            {media_markup}
             <div class="blog-card-body">
+                {badge_markup}
                 <div class="blog-card-meta">
                     <span>{format_date_it(p['date'])}</span>
                     <span class="blog-card-meta-dot"></span>
