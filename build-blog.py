@@ -149,6 +149,11 @@ def markdown_to_html(md_text):
         if not stripped:
             continue
 
+        # Horizontal rule
+        if stripped in ('---', '***', '___'):
+            parsed_lines.append('<hr class="article-divider">')
+            continue
+
         # Standard paragraph
         p_text = stripped
         p_text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', p_text)
@@ -179,10 +184,12 @@ def generate_article_page(post, body_html, toc, all_posts):
     date_iso = post['date']
     date_it = format_date_it(date_iso)
     read_time = post['read_time']
+    read_label = read_time if "di lettura" in read_time else f"{read_time} di lettura"
     image = post.get('image', '')
     image_alt = post.get('image_alt', '')
     lead = post.get('lead', desc)
     keywords = post.get('keywords', 'mental coach, crescita personale, superare i blocchi mentali, metodo grandi')
+    meta_title = post.get('meta_title', f"{title} | Francesca Grandi")
 
     # Resolve image url for OG/Schema fallback
     if image:
@@ -346,7 +353,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title} | Blog Francesca Grandi</title>
+    <title>{meta_title}</title>
     <meta name="description" content="{desc}">
     <meta name="keywords" content="{keywords}">
     <meta name="author" content="Francesca Grandi">
@@ -358,7 +365,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <meta property="og:type" content="article">
     <meta property="og:url" content="{canonical_url}">
     <meta property="og:site_name" content="Francesca Grandi | Mental Coach">
-    <meta property="og:title" content="{title}">
+    <meta property="og:title" content="{meta_title}">
     <meta property="og:description" content="{desc}">
     <meta property="og:image" content="{image_url}">
     <meta property="article:published_time" content="{date_iso}">
@@ -367,7 +374,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{title}">
+    <meta name="twitter:title" content="{meta_title}">
     <meta name="twitter:description" content="{desc}">
     <meta name="twitter:image" content="{image_url}">
 
@@ -464,7 +471,7 @@ def generate_article_page(post, body_html, toc, all_posts):
                         <span>&bull;</span>
                         <time datetime="{date_iso}">{date_it}</time>
                         <span>&bull;</span>
-                        <span>{read_time} di lettura</span>
+                        <span>{read_label}</span>
                     </div>
                 </div>
             </header>
