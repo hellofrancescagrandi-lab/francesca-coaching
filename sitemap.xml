@@ -2,32 +2,62 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.francescagrandi.it/</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.francescagrandi.it/chi-sono/</loc>
-    <lastmod>2026-09-30</lastmod>
+    <loc>https://www.francescagrandi.it/chi-sono.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.francescagrandi.it/new-era-academy/</loc>
-    <lastmod>2026-10-05</lastmod>
+    <loc>https://www.francescagrandi.it/approccio.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.francescagrandi.it/newsletter.html</loc>
-    <lastmod>2026-10-12</lastmod>
+    <loc>https://www.francescagrandi.it/servizi.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.francescagrandi.it/blog.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.francescagrandi.it/contatti.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.francescagrandi.it/privacy.html</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://www.francescagrandi.it/blog/come-superare-overthinking-fare-ordine-nella-testa.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.francescagrandi.it/blog/perfezionismo-paura-di-sbagliare-come-sbloccarsi.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.francescagrandi.it/blog/procrastinazione-e-disciplina-come-passare-all-azione.html</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

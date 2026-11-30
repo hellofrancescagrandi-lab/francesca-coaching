@@ -13,6 +13,9 @@
     --magenta-vibrant: #FF1A94;
     --magenta-soft: #FFF0F6;
     --magenta-glow: rgba(230, 0, 126, 0.28);
+    --gold: #C5A059;
+    --gold-light: #F9F5EC;
+    --gold-glow: rgba(197, 160, 89, 0.28);
     --white: #FFFFFF;
     --grey-50: #F8F8FA;
     --grey-100: #F1F1F5;
@@ -1616,4 +1619,714 @@ a {
     flex-shrink: 0;
     color: #FFFFFF;
     stroke: #FFFFFF;
+}
+
+/* ==========================================================================
+   BLOG & ARTICLE SYSTEM — FRANCESCA GRANDI
+   Nero (#111111), Bianco (#FFFFFF), Oro (#C5A059), Magenta (#E6007E)
+   ========================================================================== */
+
+/* Blog Index Page Header & Controls */
+.blog-hero {
+    padding: 7rem 0 3.5rem;
+    background: linear-gradient(180deg, var(--grey-50) 0%, var(--white) 100%);
+    text-align: center;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.blog-hero-title {
+    font-size: clamp(2.4rem, 4.8vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin: 1rem 0 1.25rem;
+}
+
+.blog-hero-desc {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Search & Categories Bar */
+.blog-controls-section {
+    padding: 2.5rem 0 1.5rem;
+    background: var(--white);
+    position: sticky;
+    top: 72px;
+    z-index: 40;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.blog-controls-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.blog-search-box {
+    position: relative;
+    max-width: 580px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.blog-search-input {
+    width: 100%;
+    padding: 0.95rem 1.25rem 0.95rem 3.1rem;
+    font-size: 0.98rem;
+    font-family: var(--font-sans);
+    color: var(--black);
+    background: var(--grey-50);
+    border: 1.5px solid var(--border-light);
+    border-radius: 999px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.blog-search-input:focus {
+    background: var(--white);
+    border-color: var(--black);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.blog-search-icon {
+    position: absolute;
+    left: 1.15rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.blog-search-clear {
+    position: absolute;
+    right: 1.15rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: none;
+}
+
+/* Category Filter Pills */
+.blog-categories-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--grey-50);
+    border: 1px solid var(--border-light);
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+}
+
+.category-pill:hover {
+    color: var(--black);
+    background: var(--grey-100);
+    border-color: rgba(0, 0, 0, 0.2);
+    transform: translateY(-1px);
+}
+
+.category-pill.active {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+/* Status message for search / filter */
+.blog-filter-status {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Articles Grid Section */
+.blog-articles-section {
+    padding: 3.5rem 0 6rem;
+    background: var(--white);
+    min-height: 500px;
+}
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.25rem;
+}
+
+/* Blog Card */
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    border-color: rgba(197, 160, 89, 0.4);
+}
+
+.blog-card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--grey-100);
+}
+
+.blog-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blog-card:hover .blog-card-img {
+    transform: scale(1.05);
+}
+
+.blog-card-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    background: rgba(17, 17, 17, 0.92);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(197, 160, 89, 0.4);
+}
+
+.blog-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.75rem;
+}
+
+.blog-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.85rem;
+}
+
+.blog-card-meta-dot {
+    width: 3px;
+    height: 3px;
+    background: var(--text-muted);
+    border-radius: 50%;
+}
+
+.blog-card-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--black);
+    margin-bottom: 0.75rem;
+    transition: var(--transition);
+}
+
+.blog-card:hover .blog-card-title {
+    color: var(--magenta);
+}
+
+.blog-card-excerpt {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.blog-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-light);
+}
+
+.blog-card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--black);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.blog-card:hover .blog-card-cta {
+    color: var(--magenta);
+    transform: translateX(4px);
+}
+
+/* Empty search state */
+.blog-empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    grid-column: 1 / -1;
+    display: none;
+}
+
+.blog-empty-state h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+}
+
+.blog-empty-state p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* ==========================================================================
+   SINGLE ARTICLE PAGE STYLES
+   ========================================================================== */
+.article-header {
+    padding: 6.5rem 0 3rem;
+    background: var(--grey-50);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.article-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.article-breadcrumbs a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.article-breadcrumbs a:hover {
+    color: var(--black);
+}
+
+.article-category-badge {
+    display: inline-block;
+    padding: 0.35rem 0.9rem;
+    background: var(--gold-light);
+    color: #8C6D28;
+    border: 1px solid rgba(197, 160, 89, 0.4);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 999px;
+    margin-bottom: 1.25rem;
+}
+
+.article-title {
+    font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    margin-bottom: 1.25rem;
+}
+
+.article-lead {
+    font-size: 1.25rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    font-style: italic;
+    font-family: var(--font-serif);
+    margin-bottom: 1.75rem;
+    max-width: 820px;
+}
+
+.article-meta-bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-light);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.article-author-mini {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    color: var(--black);
+}
+
+.article-author-mini img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+}
+
+/* Article Featured Image */
+.article-cover-wrap {
+    max-width: 980px;
+    margin: 2.5rem auto 3.5rem;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+.article-cover-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Article Container & Layout */
+.article-content-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Table of Contents */
+.article-toc {
+    background: var(--grey-50);
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    border-left: 4px solid var(--gold);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin: 2.5rem 0 3.5rem;
+}
+
+.article-toc-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--black);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.article-toc-title svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+}
+
+.article-toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.article-toc-list li a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    transition: var(--transition);
+}
+
+.article-toc-list li a:hover {
+    color: var(--magenta);
+    padding-left: 4px;
+}
+
+/* Article Body Typography */
+.article-body {
+    font-size: 1.1rem;
+    line-height: 1.82;
+    color: #2c2c34;
+}
+
+.article-body p {
+    margin-bottom: 1.75rem;
+}
+
+.article-body h2 {
+    font-size: clamp(1.75rem, 3vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin: 3.5rem 0 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.article-body h3 {
+    font-size: clamp(1.3rem, 2.2vw, 1.55rem);
+    font-weight: 700;
+    color: var(--black);
+    margin: 2.5rem 0 1rem;
+}
+
+.article-body blockquote {
+    margin: 2.5rem 0;
+    padding: 1.5rem 2rem;
+    background: var(--grey-50);
+    border-left: 4px solid var(--magenta);
+    border-radius: 0 16px 16px 0;
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    line-height: 1.6;
+    color: var(--black);
+}
+
+.article-body ul, .article-body ol {
+    margin: 1.5rem 0 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.article-body li strong {
+    color: var(--black);
+}
+
+/* Practical Callout / Exercise Box */
+.article-callout {
+    background: #FAFAFC;
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--black);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin: 2.5rem 0;
+}
+
+.article-callout-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--black);
+    margin-bottom: 0.85rem;
+}
+
+.article-callout-header svg {
+    color: var(--gold);
+    width: 20px;
+    height: 20px;
+}
+
+/* Mental Coaching Approach Box inside article */
+.article-coach-section {
+    background: linear-gradient(135deg, #111111 0%, #1c1c24 100%);
+    border-radius: 24px;
+    padding: 3rem 2.75rem;
+    margin: 4.5rem 0 2rem;
+    color: var(--white);
+    position: relative;
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.article-coach-kicker {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.article-coach-title {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 1.25rem;
+    line-height: 1.25;
+}
+
+.article-coach-text {
+    font-size: 1.05rem;
+    color: var(--text-inverse-muted);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.article-cta-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(197, 160, 89, 0.35);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.article-cta-quote {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    line-height: 1.6;
+    color: #FFFFFF;
+    margin-bottom: 2rem;
+    font-weight: 400;
+}
+
+.article-cta-quote span {
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 600;
+    text-shadow: 0 0 12px rgba(197, 160, 89, 0.35);
+}
+
+.article-cta-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Author Box at End of Article */
+.article-author-card {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    background: var(--grey-50);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    padding: 2.25rem;
+    margin: 3.5rem 0 4.5rem;
+}
+
+.article-author-photo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 3px solid var(--gold);
+}
+
+.article-author-info h4 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--black);
+    margin-bottom: 0.35rem;
+}
+
+.article-author-role {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--magenta);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+}
+
+.article-author-bio {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+/* Related Articles Section */
+.related-articles-section {
+    padding: 4.5rem 0 6rem;
+    background: var(--grey-50);
+    border-top: 1px solid var(--border-light);
+}
+
+.related-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* Responsive adjustments for Blog */
+@media (max-width: 992px) {
+    .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .blog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-controls-section {
+        position: static;
+        padding: 1.75rem 0 1rem;
+    }
+
+    .blog-categories-nav {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        flex-wrap: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .category-pill {
+        white-space: nowrap;
+        font-size: 0.78rem;
+        padding: 0.45rem 0.95rem;
+    }
+
+    .article-author-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.25rem;
+        padding: 1.75rem;
+    }
+
+    .article-coach-section {
+        padding: 2.25rem 1.5rem;
+    }
+
+    .article-cta-box {
+        padding: 1.5rem 1.25rem;
+    }
 }

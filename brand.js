@@ -105,10 +105,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 4. Highlight Active Navigation Item based on current URL
-    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    const pathname = window.location.pathname;
+    const currentPath = pathname.split('/').pop() || 'index.html';
+    const isBlogActive = pathname.includes('/blog') || currentPath === 'blog.html';
+
     document.querySelectorAll('.nav-link, .mobile-links a').forEach(link => {
         const href = link.getAttribute('href');
-        if (href && (href === currentPath || (currentPath === '' && href === 'index.html'))) {
+        if (!href) return;
+        const linkPath = href.split('/').pop();
+        if (isBlogActive && (linkPath === 'blog.html' || href.includes('blog'))) {
+            link.classList.add('active');
+        } else if (!isBlogActive && (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html'))) {
             link.classList.add('active');
         }
     });
