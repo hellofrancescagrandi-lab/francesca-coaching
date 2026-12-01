@@ -182,9 +182,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Free Guide Lead Magnet Form Handler (hello.francescagrandi@gmail.com)
+    // 6. Free Guide Lead Magnet Form Handler (hello.francescagrandi@gmail.com + PDF auto-download)
     const guideForm = document.getElementById('guideForm');
     const guideSuccessBox = document.getElementById('guideSuccessMessage');
+    const guideSuccessName = document.getElementById('guideSuccessName');
+    const GUIDE_PDF_URL = 'Il%20coraggio%20di%20cambiare.pdf';
+    const GUIDE_PDF_FILENAME = 'Il coraggio di cambiare.pdf';
+
+    function triggerPdfDownload() {
+        const link = document.createElement('a');
+        link.href = GUIDE_PDF_URL;
+        link.setAttribute('download', GUIDE_PDF_FILENAME);
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
 
     if (window.location.search.includes('guida=inviata') && guideSuccessBox) {
         guideSuccessBox.style.display = 'block';
@@ -192,47 +205,49 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (guideForm) {
-        guideForm.addEventListener('submit', async (e) => {
-            const guideSubmitBtn = document.getElementById('guideSubmitBtn') || guideForm.querySelector('button[type="submit"]');
-            const originalHtml = guideSubmitBtn ? guideSubmitBtn.innerHTML : 'Scarica ora';
-
+        guideForm.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            // Verifica validità di Nome, Email e casella Privacy
+            if (!guideForm.reportValidity()) {
+                return;
+            }
+
+            const guideSubmitBtn = document.getElementById('guideSubmitBtn') || guideForm.querySelector('button[type="submit"]');
+            const nomeInput = document.getElementById('guide-nome');
+            const nomeUtente = nomeInput ? nomeInput.value.trim() : '';
+            const formData = new FormData(guideForm);
 
             if (guideSubmitBtn) {
                 guideSubmitBtn.disabled = true;
-                guideSubmitBtn.innerHTML = '<span>Invio in corso...</span>';
+                guideSubmitBtn.innerHTML = '<span>Preparazione della guida...</span>';
             }
 
-            try {
-                const formData = new FormData(guideForm);
-                const response = await fetch('https://formsubmit.co/ajax/hello.francescagrandi@gmail.com', {
-                    method: 'POST',
-                    headers: {
-                        'Accept': 'application/json'
-                    },
-                    body: formData
-                });
+            // 1. Invia il contatto via email a hello.francescagrandi@gmail.com (con keepalive per massima affidabilità)
+            fetch('https://formsubmit.co/ajax/hello.francescagrandi@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json'
+                },
+                body: formData,
+                keepalive: true
+            }).catch(() => {
+                // Non blocca il download in caso di errori di rete lato client
+            });
 
-                const data = await response.json();
+            // 2. Avvia subito in automatico il download del PDF (sincrono rispetto al click utente)
+            triggerPdfDownload();
 
-                if (data.success === "true" || data.success === true) {
-                    if (guideSuccessBox) {
-                        guideSuccessBox.style.display = 'block';
-                        guideSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
-                    guideForm.reset();
-                    guideForm.style.display = 'none';
-                } else {
-                    guideForm.submit();
-                }
-            } catch (err) {
-                guideForm.submit();
-            } finally {
-                if (guideSubmitBtn) {
-                    guideSubmitBtn.disabled = false;
-                    guideSubmitBtn.innerHTML = originalHtml;
-                }
+            // 3. Mostra il messaggio di conferma personalizzato al posto del modulo
+            if (guideSuccessName) {
+                guideSuccessName.textContent = nomeUtente;
             }
+            if (guideSuccessBox) {
+                guideSuccessBox.style.display = 'block';
+                guideSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            guideForm.reset();
+            guideForm.style.display = 'none';
         });
     }
 });

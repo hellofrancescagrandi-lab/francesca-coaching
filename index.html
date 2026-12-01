@@ -475,22 +475,25 @@
                             Non sei ancora pronta per una chiamata? <span class="serif-italic text-magenta">Inizia da qui.</span>
                         </h2>
                         <p class="lead-magnet-desc">
-                            Scarica gratuitamente la mia guida pratica per fare ordine mentale quando ti senti sopraffatta.
+                            Scarica gratuitamente la guida «Il coraggio di cambiare: come smettere di vivere secondo le aspettative degli altri». Cinque pagine pratiche per fare ordine nella testa e iniziare a scegliere per te stessa.
                         </p>
                     </div>
 
                     <div class="lead-magnet-form-wrap">
-                        <div id="guideSuccessMessage" style="display: none; padding: 1.5rem; background: #FFF0F6; border: 1.5px solid var(--magenta); border-radius: 16px; text-align: center;">
-                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--magenta); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; font-size: 1.1rem; font-weight: bold;">✓</div>
-                            <h3 style="color: var(--black); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.4rem;">Richiesta ricevuta!</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; margin: 0;">
-                                Grazie! Controlla la tua casella email: riceverai la guida pratica a breve.
+                        <div id="guideSuccessMessage" style="display: none; padding: 1.75rem 1.5rem; background: #FFF0F6; border: 1.5px solid var(--magenta); border-radius: 16px; text-align: center;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--magenta); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.85rem; font-size: 1.15rem; font-weight: bold;">✓</div>
+                            <h3 style="color: var(--black); font-size: 1.2rem; font-weight: 800; margin-bottom: 0.6rem;">
+                                Grazie <span id="guideSuccessName"></span>! La tua guida è pronta.
+                            </h3>
+                            <p style="color: var(--text-secondary); font-size: 0.94rem; line-height: 1.55; margin: 0;">
+                                Se il download non è partito in automatico, <a href="Il%20coraggio%20di%20cambiare.pdf" download="Il coraggio di cambiare.pdf" style="color: var(--magenta); font-weight: 700; text-decoration: underline;">clicca qui per scaricarla subito</a>.
                             </p>
                         </div>
 
                         <form id="guideForm" class="lead-magnet-form" action="https://formsubmit.co/hello.francescagrandi@gmail.com" method="POST">
                             <input type="hidden" name="_to" value="hello.francescagrandi@gmail.com">
-                            <input type="hidden" name="_subject" value="Richiesta Guida Gratuita — francescagrandi.it">
+                            <input type="hidden" name="_subject" value="Nuovo download Guida Gratuita «Il coraggio di cambiare» — francescagrandi.it">
+                            <input type="hidden" name="Guida_Scaricata" value="Il coraggio di cambiare: come smettere di vivere secondo le aspettative degli altri">
                             <input type="hidden" name="_template" value="table">
                             <input type="hidden" name="_captcha" value="false">
                             <input type="hidden" name="_next" value="https://www.francescagrandi.it/?guida=inviata#guida-gratuita">
@@ -502,19 +505,19 @@
                             </div>
 
                             <div class="form-group">
-                                <label for="guide-email" class="form-label">Email *</label>
+                                <label for="guide-email" class="form-label">Indirizzo Email *</label>
                                 <input type="email" id="guide-email" name="Email" class="form-input" placeholder="La tua email" required>
                             </div>
 
                             <div class="form-checkbox-row">
                                 <input type="checkbox" id="guide-privacy" name="Consenso_Privacy" value="Accettato" required>
                                 <label for="guide-privacy">
-                                    Accetto la <a href="privacy.html" style="color: var(--magenta); text-decoration: underline;" target="_blank">Privacy Policy</a> per ricevere la guida gratuita. *
+                                    Ho letto e accetto la <a href="privacy.html" style="color: var(--magenta); text-decoration: underline;" target="_blank">Privacy Policy</a> per scaricare la guida gratuita. *
                                 </label>
                             </div>
 
                             <button type="submit" id="guideSubmitBtn" class="btn btn-primary" style="width: 100%;">
-                                <span>Scarica ora</span>
+                                <span>Scarica la guida gratuita</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             </button>
                         </form>
@@ -674,6 +677,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=4"></script>
+    <script src="brand.js?v=5"></script>
 </body>
 </html>
