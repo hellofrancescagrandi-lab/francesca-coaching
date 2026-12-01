@@ -212,7 +212,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             "@type": "Person",
             "@id": f"{SITE_URL}/#person",
             "name": "Francesca Grandi",
-            "url": f"{SITE_URL}/chi-sono.html",
+            "url": f"{SITE_URL}/#chi-sono",
             "jobTitle": "Mental Coach",
             "sameAs": [
                 "https://www.instagram.com/francescagrandicoach/",
@@ -377,7 +377,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <meta property="og:image" content="{image_url}">
     <meta property="article:published_time" content="{date_iso}">
     <meta property="article:section" content="{category}">
-    <meta property="article:author" content="https://www.francescagrandi.it/chi-sono.html">
+    <meta property="article:author" content="https://www.francescagrandi.it/#chi-sono">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -399,7 +399,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=3">
+    <link rel="stylesheet" href="../brand.css?v=4">
     <link rel="icon" type="image/png" href="../mindset-queen-logo.png">
 </head>
 <body class="article-page">
@@ -415,9 +415,6 @@ def generate_article_page(post, body_html, toc, all_posts):
             <nav aria-label="Menu Principale">
                 <ul class="nav-menu">
                     <li><a href="../index.html" class="nav-link">Home</a></li>
-                    <li><a href="../chi-sono.html" class="nav-link">Chi Sono</a></li>
-                    <li><a href="../approccio.html" class="nav-link">Il Mio Approccio</a></li>
-                    <li><a href="../servizi.html" class="nav-link">Lavoriamo Insieme</a></li>
                     <li><a href="../blog.html" class="nav-link active">Blog</a></li>
                     <li><a href="../contatti.html" class="nav-link">Contatti</a></li>
                 </ul>
@@ -425,7 +422,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
             <div class="nav-actions">
                 <a href="../contatti.html" class="btn btn-primary btn-sm">
-                    <span>PARLIAMONE</span>
+                    <span>Prenota una chiacchierata gratuita</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
             </div>
@@ -440,15 +437,12 @@ def generate_article_page(post, body_html, toc, all_posts):
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="../index.html">Home</a></li>
-            <li><a href="../chi-sono.html">Chi Sono</a></li>
-            <li><a href="../approccio.html">Il Mio Approccio</a></li>
-            <li><a href="../servizi.html">Lavoriamo Insieme</a></li>
             <li><a href="../blog.html" class="active">Blog</a></li>
             <li><a href="../contatti.html">Contatti</a></li>
         </ul>
         <div style="margin-top: 2rem;">
             <a href="../contatti.html" class="btn btn-primary" style="width: 100%;">
-                <span>PARLIAMONE SU WHATSAPP</span>
+                <span>Prenota una chiacchierata gratuita</span>
             </a>
         </div>
     </div>
@@ -504,16 +498,12 @@ def generate_article_page(post, body_html, toc, all_posts):
                             «Se senti che è arrivato il momento di <span>fare ordine nella tua testa</span>, superare i tuoi blocchi e trasformare i tuoi obiettivi in azioni concrete, <span>scopri il Metodo Grandi</span>.»
                         </p>
                         <div class="article-cta-actions">
-                            <a href="../approccio.html" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.4);">
+                            <a href="../index.html#metodo-grandi" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.4);">
                                 <span>SCOPRI IL METODO GRANDI</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
                             <a href="../contatti.html" class="btn btn-primary">
-                                <span>CHIAMATA CONOSCITIVA GRATUITA (30 MIN)</span>
-                            </a>
-                            <a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-wa" style="padding: 0.85rem 1.4rem;">
-                                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.15c-.24.67-1.39 1.28-1.92 1.36-.5.08-1.14.12-3.69-.94-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.33-1.77-1.33-3.38 0-1.61.84-2.4 1.14-2.73.3-.33.65-.41.87-.41.22 0 .43.002.62.012.2.01.47-.076.73.55.27.65.92 2.25 1 2.42.08.17.14.37.03.59-.11.22-.17.36-.33.56-.16.2-.34.45-.49.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.95 1.04-1.28.22-.33.44-.27.74-.16.3.11 1.91.9 2.24 1.06.33.16.55.24.63.38.08.14.08.82-.16 1.49z"/></svg>
-                                <span>WHATSAPP DIRETTO</span>
+                                <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
                             </a>
                         </div>
                     </div>
@@ -528,7 +518,7 @@ def generate_article_page(post, body_html, toc, all_posts):
                         <p class="article-author-bio">
                             Aiuto le persone a uscire dalla confusione, superare i blocchi mentali e trasformare le proprie idee in passi concreti, personali o professionali, senza snaturare chi sono.
                         </p>
-                        <a href="../chi-sono.html" style="color: var(--magenta); font-weight: 700; font-size: 0.9rem; text-decoration: none;">
+                        <a href="../index.html#chi-sono" style="color: var(--magenta); font-weight: 700; font-size: 0.9rem; text-decoration: none;">
                             Scopri la mia storia &rarr;
                         </a>
                     </div>
@@ -556,11 +546,8 @@ def generate_article_page(post, body_html, toc, all_posts):
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="../index.html">Home</a></li>
-                        <li><a href="../chi-sono.html">Chi Sono</a></li>
-                        <li><a href="../approccio.html">Il Mio Approccio</a></li>
-                        <li><a href="../servizi.html">Lavoriamo Insieme</a></li>
                         <li><a href="../blog.html">Blog</a></li>
-                        <li><a href="../contatti.html">Contatti &amp; Call</a></li>
+                        <li><a href="../contatti.html">Contatti</a></li>
                     </ul>
                 </div>
 
@@ -597,7 +584,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </div>
 
     <!-- Script -->
-    <script src="../brand.js?v=3"></script>
+    <script src="../brand.js?v=4"></script>
 </body>
 </html>
 """
@@ -716,7 +703,7 @@ def generate_blog_index(posts, is_subdir=False):
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=3">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=4">
     <link rel="icon" type="image/png" href="{rel_root}mindset-queen-logo.png">
 </head>
 <body>
@@ -732,9 +719,6 @@ def generate_blog_index(posts, is_subdir=False):
             <nav aria-label="Menu Principale">
                 <ul class="nav-menu">
                     <li><a href="{rel_root}index.html" class="nav-link">Home</a></li>
-                    <li><a href="{rel_root}chi-sono.html" class="nav-link">Chi Sono</a></li>
-                    <li><a href="{rel_root}approccio.html" class="nav-link">Il Mio Approccio</a></li>
-                    <li><a href="{rel_root}servizi.html" class="nav-link">Lavoriamo Insieme</a></li>
                     <li><a href="{rel_root}blog.html" class="nav-link active">Blog</a></li>
                     <li><a href="{rel_root}contatti.html" class="nav-link">Contatti</a></li>
                 </ul>
@@ -742,7 +726,7 @@ def generate_blog_index(posts, is_subdir=False):
 
             <div class="nav-actions">
                 <a href="{rel_root}contatti.html" class="btn btn-primary btn-sm">
-                    <span>PARLIAMONE</span>
+                    <span>Prenota una chiacchierata gratuita</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
             </div>
@@ -757,15 +741,12 @@ def generate_blog_index(posts, is_subdir=False):
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="{rel_root}index.html">Home</a></li>
-            <li><a href="{rel_root}chi-sono.html">Chi Sono</a></li>
-            <li><a href="{rel_root}approccio.html">Il Mio Approccio</a></li>
-            <li><a href="{rel_root}servizi.html">Lavoriamo Insieme</a></li>
             <li><a href="{rel_root}blog.html" class="active">Blog</a></li>
             <li><a href="{rel_root}contatti.html">Contatti</a></li>
         </ul>
         <div style="margin-top: 2rem;">
             <a href="{rel_root}contatti.html" class="btn btn-primary" style="width: 100%;">
-                <span>PARLIAMONE SU WHATSAPP</span>
+                <span>Prenota una chiacchierata gratuita</span>
             </a>
         </div>
     </div>
@@ -839,12 +820,10 @@ def generate_blog_index(posts, is_subdir=False):
                     </p>
                     <div class="final-cta-actions">
                         <a href="{rel_root}contatti.html" class="btn btn-primary" style="padding: 1.15rem 2.4rem;">
-                            <span>PRENOTA LA CHIAMATA GRATUITA (30 MIN)</span>
+                            <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
-                        <a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.4); padding: 1.15rem 2rem;">
-                            <span>SCRIVIMI SU WHATSAPP</span>
-                        </a>
+                        <span class="cta-note">20 minuti insieme, senza impegno, per capire dove sei bloccata.</span>
                     </div>
                 </div>
             </div>
@@ -867,11 +846,8 @@ def generate_blog_index(posts, is_subdir=False):
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="{rel_root}index.html">Home</a></li>
-                        <li><a href="{rel_root}chi-sono.html">Chi Sono</a></li>
-                        <li><a href="{rel_root}approccio.html">Il Mio Approccio</a></li>
-                        <li><a href="{rel_root}servizi.html">Lavoriamo Insieme</a></li>
                         <li><a href="{rel_root}blog.html">Blog</a></li>
-                        <li><a href="{rel_root}contatti.html">Contatti &amp; Call</a></li>
+                        <li><a href="{rel_root}contatti.html">Contatti</a></li>
                     </ul>
                 </div>
 
@@ -908,7 +884,7 @@ def generate_blog_index(posts, is_subdir=False):
     </div>
 
     <!-- Script Base -->
-    <script src="{rel_root}brand.js?v=3"></script>
+    <script src="{rel_root}brand.js?v=4"></script>
 
     <!-- Client-side Blog Filtering & Search Engine -->
     <script>
@@ -1021,9 +997,6 @@ def update_sitemap(posts):
 
     urls = [
         {"loc": f"{SITE_URL}/", "priority": "1.0", "changefreq": "weekly"},
-        {"loc": f"{SITE_URL}/chi-sono.html", "priority": "0.8", "changefreq": "monthly"},
-        {"loc": f"{SITE_URL}/approccio.html", "priority": "0.9", "changefreq": "monthly"},
-        {"loc": f"{SITE_URL}/servizi.html", "priority": "0.9", "changefreq": "monthly"},
         {"loc": f"{SITE_URL}/blog.html", "priority": "0.9", "changefreq": "weekly"},
         {"loc": f"{SITE_URL}/contatti.html", "priority": "0.8", "changefreq": "monthly"},
         {"loc": f"{SITE_URL}/privacy.html", "priority": "0.5", "changefreq": "monthly"}

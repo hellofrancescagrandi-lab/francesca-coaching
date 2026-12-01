@@ -96,7 +96,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="brand.css?v=3">
+    <link rel="stylesheet" href="brand.css?v=4">
     <link rel="icon" type="image/png" href="mindset-queen-logo.png">
 </head>
 <body>
@@ -112,17 +112,14 @@
             <nav aria-label="Menu Principale">
                 <ul class="nav-menu">
                     <li><a href="index.html" class="nav-link active">Home</a></li>
-                    <li><a href="chi-sono.html" class="nav-link">Chi Sono</a></li>
-                    <li><a href="approccio.html" class="nav-link">Il Mio Approccio</a></li>
-                    <li><a href="servizi.html" class="nav-link">Lavoriamo Insieme</a></li>
                     <li><a href="blog.html" class="nav-link">Blog</a></li>
                     <li><a href="contatti.html" class="nav-link">Contatti</a></li>
                 </ul>
             </nav>
 
             <div class="nav-actions">
-                <a href="contatti.html" class="btn btn-primary btn-sm">
-                    <span>PARLIAMONE</span>
+                <a href="#contatti-form" class="btn btn-primary btn-sm">
+                    <span>Prenota una chiacchierata gratuita</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
             </div>
@@ -138,21 +135,18 @@
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="chi-sono.html">Chi Sono</a></li>
-            <li><a href="approccio.html">Il Mio Approccio</a></li>
-            <li><a href="servizi.html">Lavoriamo Insieme</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contatti.html">Contatti</a></li>
         </ul>
         <div style="margin-top: 2rem;">
-            <a href="contatti.html" class="btn btn-primary" style="width: 100%;">
-                <span>PARLIAMONE SU WHATSAPP</span>
+            <a href="#contatti-form" class="btn btn-primary" style="width: 100%;">
+                <span>Prenota una chiacchierata gratuita</span>
             </a>
         </div>
     </div>
 
     <main>
-        <!-- SEZIONE 1: HERO SECTION -->
+        <!-- SEZIONE 1: PRIMA SCHERMATA (HERO) -->
         <section class="hero-section" aria-labelledby="hero-title">
             <div class="container">
                 <div class="hero-grid">
@@ -166,21 +160,19 @@
 
                         <h1 class="hero-title" id="hero-title">
                             Fai ordine nella testa <br>
-                            <span class="italic-em">e trasforma le tue idee in passi concreti.</span>
+                            <span class="italic-em">e riprendi in mano le tue giornate.</span>
                         </h1>
 
                         <p class="hero-subtitle">
-                            Ti aiuto a uscire dalla confusione, superare i blocchi mentali e raggiungere i tuoi obiettivi reali — personali o lavorativi — senza snaturare chi sei.
+                            Ti aiuto a smettere di rimandare, dire no senza sensi di colpa e trasformare le tue idee in azioni concrete — un passo alla volta, senza stravolgere chi sei.
                         </p>
 
-                        <div class="hero-actions">
-                            <a href="contatti.html" class="btn btn-primary">
-                                <span>PARLIAMONE SU WHATSAPP</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        <div class="hero-cta-stack">
+                            <a href="#contatti-form" class="btn btn-primary">
+                                <span>Prenota una chiacchierata conoscitiva gratuita</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>
-                            <a href="approccio.html" class="btn btn-outline">
-                                <span>SCOPRI IL METODO GRANDI</span>
-                            </a>
+                            <p class="hero-cta-note">20 minuti insieme, senza impegno, per capire dove sei bloccata.</p>
                         </div>
 
                         <div class="hero-credentials">
@@ -220,7 +212,7 @@
             </div>
         </section>
 
-        <!-- SEZIONE 2: IL PROBLEMA -->
+        <!-- SEZIONE 2: IL PROBLEMA (LO SPECCHIO) -->
         <section class="problem-section" id="problema">
             <div class="container">
                 <div class="problem-header">
@@ -230,51 +222,37 @@
                         <span class="serif-italic text-magenta">Ti manca la chiarezza per partire dalle fondamenta.</span>
                     </h2>
                     <p class="section-subtitle" style="margin: 0 auto;">
-                        Spesso ciò che ti tiene bloccata non è l'assenza di capacità, ma la troppa confusione nella testa. Quando hai mille idee e nessuna direzione precisa, finisci per girare a vuoto.
+                        Spesso ciò che ti tiene bloccata non è l'assenza di capacità, ma il disordine nella testa. Ti riconosci in almeno uno di questi punti?
                     </p>
                 </div>
 
                 <div class="problem-grid">
                     <div class="problem-card">
                         <div class="problem-icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                         </div>
-                        <p class="problem-text">Hai tante idee, passioni e progetti, ma non riesci a metterli in fila e concretizzarli.</p>
+                        <p class="problem-text">Arrivi a fine giornata stanca, con la sensazione di aver fatto mille cose ma nessuna davvero importante per te.</p>
                     </div>
 
                     <div class="problem-card">
                         <div class="problem-icon-wrap">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
                         </div>
-                        <p class="problem-text">Continui ad acquistare corsi e formazioni, ma quando si tratta di agire ti senti ancora insicura.</p>
+                        <p class="problem-text">Rimandi decisioni o progetti perché aspetti di sentirti "abbastanza pronta".</p>
                     </div>
 
                     <div class="problem-card">
                         <div class="problem-icon-wrap">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                         </div>
-                        <p class="problem-text">Aspetti il momento perfetto prima di muoverti, finendo per rimandare decisioni importanti.</p>
+                        <p class="problem-text">Continui a informarti e comprare corsi, ma quando è il momento di agire ti blocchi.</p>
                     </div>
 
                     <div class="problem-card">
                         <div class="problem-icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                         </div>
-                        <p class="problem-text">Ti senti sopraffatta dalle cose da fare e non sai da dove cominciare a fare ordine.</p>
-                    </div>
-
-                    <div class="problem-card">
-                        <div class="problem-icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        </div>
-                        <p class="problem-text">Senti che la vita o il lavoro attuale ti stanno stretti, ma la paura di sbagliare ti paralizza.</p>
-                    </div>
-
-                    <div class="problem-card">
-                        <div class="problem-icon-wrap">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
-                        <p class="problem-text">Sai di avere risorse e valore, ma il disordine mentale ti fa dubitare delle tue reali capacità.</p>
+                        <p class="problem-text">Fai fatica a mettere confini e finisci per mettere sempre gli altri prima di te.</p>
                     </div>
                 </div>
 
@@ -286,79 +264,177 @@
             </div>
         </section>
 
-        <!-- SEZIONE 3: I TRE PILASTRI -->
-        <section class="pillars-section" id="pilastri">
+        <!-- SEZIONE 3: COME LAVORIAMO INSIEME (IL METODO GRANDI) -->
+        <section class="metodo-unified-section" id="metodo-grandi">
             <div class="container">
-                <div class="pillars-header">
-                    <span class="section-tag section-tag-dark">LE FONDAMENTA</span>
+                <div class="metodo-unified-header">
+                    <span class="section-tag section-tag-dark">COME LAVORIAMO INSIEME</span>
                     <h2 class="section-title section-title-dark">
-                        Tre pilastri concreti per <br>
-                        <span class="serif-italic text-magenta">sbloccare la tua vita e i tuoi progetti.</span>
+                        Il Metodo Grandi: <br>
+                        <span class="serif-italic text-magenta">chiarezza, mentalità e azione pratica.</span>
                     </h2>
                     <p class="section-subtitle section-subtitle-dark" style="margin: 0 auto;">
-                        Un approccio pragmatico che unisce chiarezza interiore, forza mentale e organizzazione quotidiana.
+                        Niente formule preconfezionate né teoria astratta. Lavoriamo su tre pilastri concreti per riportare ordine nelle tue giornate e farti avanzare con serenità.
                     </p>
                 </div>
 
-                <div class="pillars-cards-grid">
-                    <!-- Pilastro 1 -->
-                    <div class="pillar-item">
-                        <div>
-                            <div class="pillar-num">PILASTRO 01</div>
-                            <h3 class="pillar-name">CHIAREZZA &amp; AUTENTICITÀ</h3>
-                            <p class="pillar-desc">
-                                Fai pulizia nella testa, capisci cosa vuoi davvero e definisci priorità coerenti con chi sei, senza farti condizionare dalle aspettative degli altri.
-                            </p>
-                        </div>
-                        <div style="margin-top: 2rem;">
-                            <a href="approccio.html#autenticita" style="color: var(--magenta-vibrant); font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;">
-                                Approfondisci <span aria-hidden="true">→</span>
-                            </a>
-                        </div>
+                <!-- I 3 Pilastri integrati -->
+                <div class="metodo-pillars-compact">
+                    <div class="metodo-pillar-card">
+                        <div class="metodo-pillar-num">PILASTRO 01</div>
+                        <h3 class="metodo-pillar-title">Chiarezza &amp; Autenticità</h3>
+                        <p class="metodo-pillar-desc">
+                            Fai pulizia nella testa, capisci cosa conta davvero per te e imposti confini sani senza sentirti in colpa.
+                        </p>
                     </div>
 
-                    <!-- Pilastro 2 -->
-                    <div class="pillar-item">
-                        <div>
-                            <div class="pillar-num">PILASTRO 02</div>
-                            <h3 class="pillar-name">MENTALITÀ &amp; AZIONE</h3>
-                            <p class="pillar-desc">
-                                Supera i dubbi, la paura di sbagliare e il perfezionismo che ti tengono ferma. Impari ad agire compiendo piccoli passi pratici ogni singolo giorno.
-                            </p>
-                        </div>
-                        <div style="margin-top: 2rem;">
-                            <a href="approccio.html#mentalita" style="color: var(--magenta-vibrant); font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;">
-                                Approfondisci <span aria-hidden="true">→</span>
-                            </a>
-                        </div>
+                    <div class="metodo-pillar-card">
+                        <div class="metodo-pillar-num">PILASTRO 02</div>
+                        <h3 class="metodo-pillar-title">Mentalità &amp; Azione</h3>
+                        <p class="metodo-pillar-desc">
+                            Superi dubbi, perfezionismo e paura di sbagliare trasformando i blocchi in piccoli passi reali e costanti.
+                        </p>
                     </div>
 
-                    <!-- Pilastro 3 -->
-                    <div class="pillar-item">
-                        <div>
-                            <div class="pillar-num">PILASTRO 03</div>
-                            <h3 class="pillar-name">ORGANIZZAZIONE PRATICA</h3>
-                            <p class="pillar-desc">
-                                Trasforma i tuoi obiettivi in un metodo semplice e sostenibile. Meno caos mentale, più disciplina gentile per vedere risultati tangibili e duraturi.
-                            </p>
-                        </div>
-                        <div style="margin-top: 2rem;">
-                            <a href="approccio.html#organizzazione" style="color: var(--magenta-vibrant); font-weight: 700; font-size: 0.88rem; display: inline-flex; align-items: center; gap: 0.4rem;">
-                                Approfondisci <span aria-hidden="true">→</span>
-                            </a>
-                        </div>
+                    <div class="metodo-pillar-card">
+                        <div class="metodo-pillar-num">PILASTRO 03</div>
+                        <h3 class="metodo-pillar-title">Organizzazione Pratica</h3>
+                        <p class="metodo-pillar-desc">
+                            Costruisci un ritmo settimanale semplice e sostenibile che rispetta le tue energie e porta risultati concreti.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cosa include concretamente il percorso -->
+                <div class="metodo-includes-panel">
+                    <div class="metodo-includes-top">
+                        <h3 class="metodo-includes-title">Cosa include il percorso</h3>
+                        <span class="metodo-duration-badge">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <span>Percorsi su misura a partire da 4 settimane</span>
+                        </span>
+                    </div>
+
+                    <ul class="metodo-includes-list">
+                        <li>
+                            <span class="metodo-check-circle" aria-hidden="true">✓</span>
+                            <span><strong>Incontri individuali 1:1 settimanali</strong> per fare chiarezza, sciogliere i blocchi e decidere i passi pratici.</span>
+                        </li>
+                        <li>
+                            <span class="metodo-check-circle" aria-hidden="true">✓</span>
+                            <span><strong>Strumenti pratici e materiali della mia Academy</strong> per organizzare la settimana senza andare in affanno.</span>
+                        </li>
+                        <li>
+                            <span class="metodo-check-circle" aria-hidden="true">✓</span>
+                            <span><strong>Supporto diretto su WhatsApp</strong> tra un incontro e l'altro per non restare mai sola.</span>
+                        </li>
+                    </ul>
+
+                    <div class="metodo-includes-cta">
+                        <a href="#contatti-form" class="btn btn-primary">
+                            <span>Prenota una chiacchierata conoscitiva gratuita</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        </a>
+                        <span style="font-size: 0.85rem; color: var(--text-inverse-muted);">Definiamo insieme durata e dettagli in base alla tua situazione.</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEZIONE 4: CHI SONO -->
+        <!-- SEZIONE 4: TESTIMONIANZE -->
+        <section class="testimonials-section" id="testimonianze">
+            <div class="container">
+                <div class="testimonials-header">
+                    <span class="section-tag">STORIE DI CAMBIAMENTO</span>
+                    <h2 class="section-title">
+                        Cosa cambia quando inizi a <br>
+                        <span class="serif-italic text-magenta">fare ordine davvero.</span>
+                    </h2>
+                    <p class="section-subtitle" style="margin: 0 auto;">
+                        Alcune esperienze reali di chi ha scelto di smettere di rimandare e ha ripreso in mano le proprie scelte.
+                    </p>
+                </div>
+
+                <div class="testimonials-grid">
+                    <!-- Testimonianza 1 (Segnaposto) -->
+                    <article class="testimonial-card">
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">N</div>
+                            <div>
+                                <div class="testimonial-name">Nome Cliente 1</div>
+                                <div class="testimonial-role">Percorso Metodo Grandi</div>
+                            </div>
+                        </div>
+                        <div class="testimonial-block">
+                            <span class="testimonial-label testimonial-label-before">Prima</span>
+                            <p class="testimonial-text">
+                                [Inserisci qui come si sentiva prima del percorso: es. confusione mentale, giornate piene di urgenze altrui e fatica a concludere i propri progetti.]
+                            </p>
+                        </div>
+                        <div class="testimonial-block testimonial-block-after">
+                            <span class="testimonial-label testimonial-label-after">Dopo</span>
+                            <p class="testimonial-text">
+                                [Inserisci qui il risultato ottenuto dopo il percorso: es. chiarezza sulle priorità, nuovi confini e primi passi concreti realizzati con serenità.]
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Testimonianza 2 (Segnaposto) -->
+                    <article class="testimonial-card">
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">N</div>
+                            <div>
+                                <div class="testimonial-name">Nome Cliente 2</div>
+                                <div class="testimonial-role">Percorso Metodo Grandi</div>
+                            </div>
+                        </div>
+                        <div class="testimonial-block">
+                            <span class="testimonial-label testimonial-label-before">Prima</span>
+                            <p class="testimonial-text">
+                                [Inserisci qui come si sentiva prima del percorso: es. bloccata dal perfezionismo e dalla paura di sbagliare, rimandava da mesi una scelta importante.]
+                            </p>
+                        </div>
+                        <div class="testimonial-block testimonial-block-after">
+                            <span class="testimonial-label testimonial-label-after">Dopo</span>
+                            <p class="testimonial-text">
+                                [Inserisci qui il risultato ottenuto dopo il percorso: es. ha sbloccato il suo progetto, smesso di rimuginare e costruito una routine semplice e sostenibile.]
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Testimonianza 3 (Segnaposto) -->
+                    <article class="testimonial-card">
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" aria-hidden="true">N</div>
+                            <div>
+                                <div class="testimonial-name">Nome Cliente 3</div>
+                                <div class="testimonial-role">Percorso Metodo Grandi</div>
+                            </div>
+                        </div>
+                        <div class="testimonial-block">
+                            <span class="testimonial-label testimonial-label-before">Prima</span>
+                            <p class="testimonial-text">
+                                [Inserisci qui come si sentiva prima del percorso: es. stanchezza costante, sensi di colpa nel dire no e sensazione di non avere mai tempo per sé.]
+                            </p>
+                        </div>
+                        <div class="testimonial-block testimonial-block-after">
+                            <span class="testimonial-label testimonial-label-after">Dopo</span>
+                            <p class="testimonial-text">
+                                [Inserisci qui il risultato ottenuto dopo il percorso: es. ha imparato a mettere confini sani, proteggere le proprie energie e passare all'azione ogni settimana.]
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEZIONE 5: LA MIA STORIA ("PIACERE, SONO FRANCESCA") -->
         <section class="bio-section" id="chi-sono">
             <div class="container">
                 <div class="bio-grid">
                     <div class="bio-photo-wrap">
                         <div class="bio-photo-card">
-                            <img src="Ritratto professionale tra tende morbide.png" alt="Francesca Grandi - Mental Coach" loading="lazy" width="800" height="1000">
+                            <img src="Ritratto professionale tra tende morbide.png" alt="Francesca Grandi - Mental Coach" loading="eager" width="800" height="1000">
                         </div>
                     </div>
 
@@ -384,157 +460,158 @@
                                 Oggi metto questo approccio a tua disposizione con il <strong>Metodo Grandi</strong>: un percorso pratico per aiutarti a fare chiarezza, superare i tuoi blocchi e costruire ciò che desideri senza sentirti sopraffatta.
                             </p>
                         </div>
-
-                        <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; margin-top: 2.25rem;">
-                            <a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer" class="social-banner-magenta" aria-label="Seguimi su Instagram">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                                <span>SEGUIMI SU INSTAGRAM</span>
-                            </a>
-                            <a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer" class="social-banner-magenta" aria-label="Seguimi su YouTube">
-                                <svg viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                                <span>SEGUIMI SU YOUTUBE</span>
-                            </a>
-                            <a href="chi-sono.html" class="btn btn-outline" style="padding: 0.85rem 1.4rem;">
-                                <span>LA MIA STORIA</span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEZIONE 5: IL MIO APPROCCIO & METODO GRANDI -->
-        <section class="approach-section" id="approccio">
+        <!-- SEZIONE 6: PRIMO PASSO GRATUITO (RACCOLTA CONTATTI) -->
+        <section class="lead-magnet-section" id="guida-gratuita">
             <div class="container">
-                <div class="approach-header">
-                    <span class="section-tag">METODO &amp; VISIONE</span>
-                    <h2 class="section-title">
-                        Non formule magiche da copiare. <br>
-                        <span class="serif-italic text-magenta">Un metodo pratico da vivere.</span>
-                    </h2>
-                    <p class="section-subtitle" style="margin: 0 auto;">
-                        Non credo nelle soluzioni preconfezionate né nei cambiamenti urlati. Il mio lavoro è concreto e su misura: partiamo da chi sei per costruire un percorso sostenibile che dia ordine alle tue giornate e ai tuoi progetti.
-                    </p>
-                </div>
+                <div class="lead-magnet-card">
+                    <div class="lead-magnet-content">
+                        <span class="section-tag">PRIMO PASSO GRATUITO</span>
+                        <h2 class="lead-magnet-title">
+                            Non sei ancora pronta per una chiamata? <span class="serif-italic text-magenta">Inizia da qui.</span>
+                        </h2>
+                        <p class="lead-magnet-desc">
+                            Scarica gratuitamente la mia guida pratica per fare ordine mentale quando ti senti sopraffatta.
+                        </p>
+                    </div>
 
-                <!-- Banner Valorizzato Metodo Grandi -->
-                <div class="metodo-grandi-showcase" role="region" aria-label="Metodo Grandi - Mental Coaching">
-                    <img src="Metodo Grandi_ Mental Coaching.png" 
-                         alt="Metodo Grandi - Mental Coaching con Francesca Grandi" 
-                         class="metodo-grandi-banner-img" 
-                         loading="lazy" 
-                         width="2032" 
-                         height="774">
-                    
-                    <div class="metodo-grandi-details">
-                        <div class="metodo-desc">
-                            <p>
-                                Il <strong>Metodo Grandi</strong> è il mio percorso integrato di mental coaching pensato per chi vuole fare ordine, superare i blocchi interiori e passare all'azione con serenità.
-                            </p>
-                            <p style="margin-top: 0.85rem;">
-                                Unisce sessioni individuali 1:1, strumenti pratici per l'organizzazione e supporto diretto su WhatsApp, per accompagnarti a costruire cambiamenti reali e duraturi.
+                    <div class="lead-magnet-form-wrap">
+                        <div id="guideSuccessMessage" style="display: none; padding: 1.5rem; background: #FFF0F6; border: 1.5px solid var(--magenta); border-radius: 16px; text-align: center;">
+                            <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--magenta); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; font-size: 1.1rem; font-weight: bold;">✓</div>
+                            <h3 style="color: var(--black); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.4rem;">Richiesta ricevuta!</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.92rem; line-height: 1.5; margin: 0;">
+                                Grazie! Controlla la tua casella email: riceverai la guida pratica a breve.
                             </p>
                         </div>
-                        <div class="metodo-highlights">
-                            <div class="metodo-pill-row">
-                                <span class="metodo-pill-icon">✓</span>
-                                <span>Sessioni 1:1 dedicate su misura per i tuoi obiettivi</span>
-                            </div>
-                            <div class="metodo-pill-row">
-                                <span class="metodo-pill-icon">✓</span>
-                                <span>Strumenti pratici della mia Academy per fare ordine</span>
-                            </div>
-                            <div class="metodo-pill-row">
-                                <span class="metodo-pill-icon">✓</span>
-                                <span>Supporto continuo su WhatsApp tra un incontro e l'altro</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="text-center" style="text-align: center;">
-                    <a href="approccio.html" class="btn btn-outline">
-                        <span>APPROFONDISCI IL METODO GRANDI</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
+                        <form id="guideForm" class="lead-magnet-form" action="https://formsubmit.co/hello.francescagrandi@gmail.com" method="POST">
+                            <input type="hidden" name="_to" value="hello.francescagrandi@gmail.com">
+                            <input type="hidden" name="_subject" value="Richiesta Guida Gratuita — francescagrandi.it">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_next" value="https://www.francescagrandi.it/?guida=inviata#guida-gratuita">
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+                            <div class="form-group">
+                                <label for="guide-nome" class="form-label">Nome *</label>
+                                <input type="text" id="guide-nome" name="Nome" class="form-input" placeholder="Il tuo nome" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="guide-email" class="form-label">Email *</label>
+                                <input type="email" id="guide-email" name="Email" class="form-input" placeholder="La tua email" required>
+                            </div>
+
+                            <div class="form-checkbox-row">
+                                <input type="checkbox" id="guide-privacy" name="Consenso_Privacy" value="Accettato" required>
+                                <label for="guide-privacy">
+                                    Accetto la <a href="privacy.html" style="color: var(--magenta); text-decoration: underline;" target="_blank">Privacy Policy</a> per ricevere la guida gratuita. *
+                                </label>
+                            </div>
+
+                            <button type="submit" id="guideSubmitBtn" class="btn btn-primary" style="width: 100%;">
+                                <span>Scarica ora</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            </button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEZIONE 6: A CHI MI RIVOLGO -->
-        <section class="target-section" id="a-chi-mi-rivolgo">
+        <!-- SEZIONE 7: CHIUSURA RASSICURANTE E MODULO DI CONTATTO -->
+        <section class="home-contact-section" id="contatti-form">
             <div class="container">
-                <div class="target-header">
-                    <span class="section-tag">DESTINATARIE</span>
+                <div class="home-contact-header">
+                    <span class="section-tag">INIZIAMO CON CALMA</span>
                     <h2 class="section-title">
-                        Questo percorso <span class="serif-italic text-magenta">fa per te se...</span>
+                        Prenota la tua <span class="serif-italic text-magenta">chiacchierata conoscitiva gratuita</span>
                     </h2>
                     <p class="section-subtitle" style="margin: 0 auto;">
-                        Lavoro al fianco di donne determinate che vogliono sbloccarsi, smettere di rimandare e dare valore ai propri talenti senza farsi sopraffare dal caos.
+                        Ecco cosa succede in 3 semplici passi dopo avermi scritto:
                     </p>
                 </div>
 
-                <div class="target-list-grid">
-                    <div class="target-item-card">
-                        <div class="target-check-wrap">✓</div>
-                        <p>Ti senti bloccata o confusa e hai bisogno di fare ordine nella testa.</p>
+                <!-- 3 Passi rassicuranti -->
+                <div class="contact-steps-grid">
+                    <div class="contact-step-card">
+                        <div class="contact-step-num">1</div>
+                        <p class="contact-step-text">Compili il modulo qui sotto.</p>
                     </div>
-
-                    <div class="target-item-card">
-                        <div class="target-check-wrap">✓</div>
-                        <p>Senti che la tua vita o la tua routine attuale ti stanno strette e vuoi costruire qualcosa di tuo.</p>
+                    <div class="contact-step-card">
+                        <div class="contact-step-num">2</div>
+                        <p class="contact-step-text">Facciamo una chiacchierata conoscitiva gratuita di 20 minuti per capire dove sei bloccata.</p>
                     </div>
-
-                    <div class="target-item-card">
-                        <div class="target-check-wrap">✓</div>
-                        <p>Hai tante idee e voglia di fare, ma fai fatica a trasformarle in abitudini e azioni costanti.</p>
-                    </div>
-
-                    <div class="target-item-card">
-                        <div class="target-check-wrap">✓</div>
-                        <p>Sei stanca di rimandare decisioni importanti per paura di non essere abbastanza preparata.</p>
-                    </div>
-
-                    <div class="target-item-card">
-                        <div class="target-check-wrap">✓</div>
-                        <p>Vuoi smettere di accumulare corsi e iniziare a vedere risultati pratici nella tua vita quotidiana.</p>
-                    </div>
-
-                    <div class="target-item-card">
-                        <div class="target-check-wrap">✓</div>
-                        <p>Cerchi una guida concreta, che ti ascolti senza giudizio e ti aiuti a fare un passo alla volta.</p>
+                    <div class="contact-step-card">
+                        <div class="contact-step-num">3</div>
+                        <p class="contact-step-text">Decidiamo insieme se il mio metodo è utile per te in questo momento, senza nessuna pressione.</p>
                     </div>
                 </div>
 
-                <div class="text-center" style="text-align: center;">
-                    <a href="contatti.html" class="btn btn-primary">
-                        <span>CONTATTAMI E RACCONTAMI I TUOI OBIETTIVI</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </a>
-                </div>
-            </div>
-        </section>
+                <!-- Modulo di Contatto -->
+                <div class="home-contact-form-container">
+                    <div class="contact-form-card">
+                        <!-- Box di successo invio -->
+                        <div id="formSuccessMessage" style="display: none; padding: 1.75rem 2rem; background: #FFF0F6; border: 1.5px solid var(--magenta); border-radius: 18px; margin-bottom: 1.5rem; text-align: center;">
+                            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--magenta); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">✓</div>
+                            <h3 style="color: var(--black); font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Richiesta inviata con successo!</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin: 0;">
+                                Grazie per avermi scritto. Rispondo personalmente entro 24/48 ore per fissare la nostra chiacchierata conoscitiva gratuita.
+                            </p>
+                        </div>
 
-        <!-- SEZIONE 7: CALL TO ACTION FINALE -->
-        <section class="final-cta-section" id="call-to-action">
-            <div class="container">
-                <div class="final-cta-box">
-                    <span class="section-tag section-tag-dark">IL PRIMO PASSO</span>
-                    <h2 class="final-cta-title">
-                        Vuoi fare ordine e capire <br>
-                        <span class="serif-italic text-magenta">da dove cominciare?</span>
-                    </h2>
-                    <p class="final-cta-desc">
-                        Non serve avere già tutte le risposte né rivoluzionare tutto da un giorno all'altro. Basta fare il primo passo e iniziare a fare spazio a ciò che conta davvero per te.
-                    </p>
+                        <form id="contactForm" action="https://formsubmit.co/hello.francescagrandi@gmail.com" method="POST">
+                            <input type="hidden" name="_to" value="hello.francescagrandi@gmail.com">
+                            <input type="hidden" name="_subject" value="Richiesta chiacchierata conoscitiva gratuita — francescagrandi.it">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_next" value="https://www.francescagrandi.it/?inviato=true#contatti-form">
+                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 
-                    <div class="final-cta-actions">
-                        <a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-wa" style="padding: 1.15rem 2.4rem; font-size: 0.95rem;">
-                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.15c-.24.67-1.39 1.28-1.92 1.36-.5.08-1.14.12-3.69-.94-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.33-1.77-1.33-3.38 0-1.61.84-2.4 1.14-2.73.3-.33.65-.41.87-.41.22 0 .43.002.62.012.2.01.47-.076.73.55.27.65.92 2.25 1 2.42.08.17.14.37.03.59-.11.22-.17.36-.33.56-.16.2-.34.45-.49.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.95 1.04-1.28.22-.33.44-.27.74-.16.3.11 1.91.9 2.24 1.06.33.16.55.24.63.38.08.14.08.82-.16 1.49z"/></svg>
-                            <span>SCRIVIMI SU WHATSAPP</span>
-                        </a>
-                        <span class="cta-note">Prenota una chiamata conoscitiva gratuita · Conversazione diretta e senza impegno</span>
+                            <div class="form-group">
+                                <label for="nome" class="form-label">Nome *</label>
+                                <input type="text" id="nome" name="Nome" class="form-input" placeholder="Il tuo nome" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email *</label>
+                                <input type="email" id="email" name="Email" class="form-input" placeholder="La tua email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telefono" class="form-label">Numero di telefono (facoltativo)</label>
+                                <input type="tel" id="telefono" name="Telefono" class="form-input" placeholder="Es. +39 333 1234567">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="messaggio" class="form-label">Messaggio *</label>
+                                <textarea id="messaggio" name="Messaggio" rows="4" class="form-textarea" placeholder="Raccontami brevemente dove ti senti bloccata o cosa vorresti cambiare" required></textarea>
+                            </div>
+
+                            <div class="form-checkbox-row">
+                                <input type="checkbox" id="privacy" name="Consenso_Privacy" value="Accettato" required>
+                                <label for="privacy">
+                                    Ho letto e accetto la <a href="privacy.html" style="color: var(--magenta); text-decoration: underline;" target="_blank">Privacy Policy</a> e acconsento al trattamento dei miei dati per ricevere risposta. *
+                                </label>
+                            </div>
+
+                            <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">
+                                <span>Invia la tua richiesta</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+
+                            <p class="contact-form-note">
+                                Rispondo personalmente a ogni messaggio entro 24/48 ore. I tuoi dati sono al sicuro e non verranno mai ceduti a terzi.
+                            </p>
+
+                            <div class="contact-wa-discreet">
+                                Preferisci un contatto diretto? <a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">Scrivimi su WhatsApp</a>.
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -557,11 +634,8 @@
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="chi-sono.html">Chi Sono</a></li>
-                        <li><a href="approccio.html">Il Mio Approccio</a></li>
-                        <li><a href="servizi.html">Lavoriamo Insieme</a></li>
                         <li><a href="blog.html">Blog</a></li>
-                        <li><a href="contatti.html">Contatti &amp; Call</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
                     </ul>
                 </div>
 
@@ -600,6 +674,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=1"></script>
+    <script src="brand.js?v=4"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 /**
  * FRANCESCA GRANDI — BRAND JAVASCRIPT
- * Performance, Mobile UX, Cookie Consent & Tracking Hooks
+ * Performance, Mobile UX, Cookie Consent, Smooth Scroll & Form Handlers
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -26,12 +26,29 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileNav.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => {
                 mobileNav.classList.remove('open');
+                mobileToggle.setAttribute('aria-expanded', 'false');
                 document.body.style.overflow = '';
             });
         });
     }
 
-    // 2. Cookie Consent Manager (GDPR Compliance)
+    // 2. Smooth scroll for internal anchor links (e.g., #contatti-form)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            const targetId = anchor.getAttribute('href');
+            if (!targetId || targetId === '#') return;
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) {
+                e.preventDefault();
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (history.pushState) {
+                    history.pushState(null, null, targetId);
+                }
+            }
+        });
+    });
+
+    // 3. Cookie Consent Manager (GDPR Compliance)
     const cookieBanner = document.getElementById('cookieBanner');
     const acceptBtn = document.getElementById('acceptCookies');
     const rejectBtn = document.getElementById('rejectCookies');
@@ -50,7 +67,6 @@ document.addEventListener('DOMContentLoaded', () => {
             acceptBtn.addEventListener('click', () => {
                 localStorage.setItem(CONSENT_KEY, 'accepted');
                 cookieBanner.classList.remove('show');
-                initTrackingAnalytics();
             });
         }
 
@@ -59,48 +75,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 localStorage.setItem(CONSENT_KEY, 'essential_only');
                 cookieBanner.classList.remove('show');
             });
-        }
-
-        if (savedConsent === 'accepted') {
-            initTrackingAnalytics();
-        }
-    }
-
-    // 3. Analytics & Meta Pixel Hooks
-    function initTrackingAnalytics() {
-        /**
-         * GOOGLE ANALYTICS (GA4) PREDISPOSIZIONE:
-         * Sostituisci 'G-XXXXXXXXXX' con il tuo Measurement ID di Google Analytics 4.
-         */
-        const GA_MEASUREMENT_ID = ''; // Inserisci es: 'G-1234567890'
-        if (GA_MEASUREMENT_ID) {
-            const gaScript = document.createElement('script');
-            gaScript.async = true;
-            gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-            document.head.appendChild(gaScript);
-
-            window.dataLayer = window.dataLayer || [];
-            function gtag() { dataLayer.push(arguments); }
-            gtag('js', new Date());
-            gtag('config', GA_MEASUREMENT_ID, { 'anonymize_ip': true });
-        }
-
-        /**
-         * META PIXEL (FACEBOOK) PREDISPOSIZIONE:
-         * Sostituisci 'PIXEL_ID' con il tuo Pixel ID di Meta Business Manager.
-         */
-        const META_PIXEL_ID = ''; // Inserisci es: '9876543210'
-        if (META_PIXEL_ID) {
-            !function(f,b,e,v,n,t,s)
-            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-            n.queue=[];t=b.createElement(e);t.async=!0;
-            t.src=v;s=b.getElementsByTagName(e)[0];
-            s.parentNode.insertBefore(t,s)}(window, document,'script',
-            'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', META_PIXEL_ID);
-            fbq('track', 'PageView');
         }
     }
 
@@ -111,8 +85,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.nav-link, .mobile-links a').forEach(link => {
         const href = link.getAttribute('href');
-        if (!href) return;
-        const linkPath = href.split('/').pop();
+        if (!href || href.startsWith('#')) return;
+        const linkPath = href.split('/').pop().split('#')[0];
+        link.classList.remove('active');
         if (isBlogActive && (linkPath === 'blog.html' || href.includes('blog'))) {
             link.classList.add('active');
         } else if (!isBlogActive && (linkPath === currentPath || (currentPath === '' && linkPath === 'index.html'))) {
@@ -120,11 +95,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Contact / Info Request Form Handler (hello.francescagrandi@gmail.com)
+    // 5. Contact / Chiacchierata Conoscitiva Form Handler (hello.francescagrandi@gmail.com)
     const contactForm = document.getElementById('contactForm');
     const successBox = document.getElementById('formSuccessMessage');
 
-    // Mostra messaggio se reindirizzato con ?inviato=true
     if (window.location.search.includes('inviato=true') && successBox) {
         successBox.style.display = 'block';
         if (contactForm) contactForm.style.display = 'none';
@@ -133,14 +107,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
             const submitBtn = document.getElementById('submitBtn') || contactForm.querySelector('button[type="submit"]');
-            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Invia';
+            const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Invia la tua richiesta';
 
-            // Invio AJAX moderno con FormSubmit
             e.preventDefault();
 
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<span>INVIO IN CORSO...</span>';
+                submitBtn.innerHTML = '<span>Invio in corso...</span>';
             }
 
             try {
@@ -156,26 +129,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 const data = await response.json();
 
                 if (data.success === "true" || data.success === true) {
-                    const nomeVal = formData.get('Nome_e_Cognome') || '';
+                    const nomeVal = formData.get('Nome') || formData.get('Nome_e_Cognome') || '';
                     const mexVal = formData.get('Messaggio') || '';
-                    const percorsoVal = formData.get('Percorso_Interesse') || '';
-                    const waText = encodeURIComponent(`Ciao Francesca! Mi chiamo ${nomeVal}. Ti ho appena inviato una richiesta dal sito per "${percorsoVal}": ${mexVal}`);
+                    const waText = encodeURIComponent(`Ciao Francesca! Mi chiamo ${nomeVal}. Ti ho appena inviato una richiesta dal sito per la chiacchierata conoscitiva gratuita: ${mexVal}`);
 
                     if (successBox) {
                         successBox.style.display = 'block';
                         successBox.innerHTML = `
                             <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--magenta); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">✓</div>
-                            <h4 style="color: var(--black); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">Messaggio inviato con successo!</h4>
+                            <h3 style="color: var(--black); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">Richiesta inviata con successo!</h3>
                             <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.25rem;">
-                                Grazie per avermi contattata. I tuoi dati sono stati inviati a <strong>hello.francescagrandi@gmail.com</strong> e ti risponderò al più presto.
+                                Grazie per avermi scritto. Rispondo personalmente entro 24/48 ore per fissare la nostra chiacchierata conoscitiva gratuita di 20 minuti.
                             </p>
-                            <div style="padding: 1.25rem; background: #fff; border-radius: 14px; border: 1px solid var(--border-light);">
-                                <p style="font-size: 0.88rem; font-weight: 600; color: var(--black); margin-bottom: 0.75rem;">
-                                    Vuoi una risposta ancora più rapida?
+                            <div style="padding: 1.15rem; background: #fff; border-radius: 14px; border: 1px solid var(--border-light);">
+                                <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 0.65rem;">
+                                    Se preferisci, puoi anche anticiparmi un messaggio su WhatsApp:
                                 </p>
-                                <a href="https://wa.me/message/DOIWIZUOJGNUI1?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="width: auto; display: inline-flex;">
-                                    <span>Invia anche su WhatsApp</span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                <a href="https://wa.me/message/DOIWIZUOJGNUI1?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: auto; display: inline-flex;">
+                                    <span>Scrivimi su WhatsApp</span>
                                 </a>
                             </div>
                         `;
@@ -190,25 +161,76 @@ document.addEventListener('DOMContentLoaded', () => {
                         successBox.style.borderColor = '#E6A700';
                         successBox.innerHTML = `
                             <div style="width: 44px; height: 44px; border-radius: 50%; background: #E6A700; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">!</div>
-                            <h4 style="color: #111; font-size: 1.25rem; font-weight: 800; margin-bottom: 0.5rem;">Primo invio: Attivazione richiesta</h4>
-                            <p style="color: #444; font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.75rem;">
-                                Per abilitare la ricezione, apri <strong>hello.francescagrandi@gmail.com</strong> (controlla anche in <em>Spam / Posta indesiderata</em>) e clicca sul pulsante verde <strong>"Activate Form"</strong> nell'email appena ricevuta da FormSubmit.
+                            <h3 style="color: #111; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Attivazione modulo richiesta</h3>
+                            <p style="color: #444; font-size: 0.92rem; line-height: 1.5; margin: 0;">
+                                Apri <strong>hello.francescagrandi@gmail.com</strong> (controlla anche in Spam) e clicca su <strong>"Activate Form"</strong> nell'email di FormSubmit per completare l'attivazione.
                             </p>
-                            <p style="font-size: 0.85rem; color: #666; margin: 0;">Questa conferma è richiesta una sola volta per sicurezza. Dopo aver cliccato, tutti i messaggi arriveranno istantaneamente.</p>
                         `;
                         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
                 } else {
-                    // Fallback a invio standard
                     contactForm.submit();
                 }
             } catch (err) {
-                // In caso di errore di rete, fallback a submit standard
                 contactForm.submit();
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = originalBtnHtml;
+                }
+            }
+        });
+    }
+
+    // 6. Free Guide Lead Magnet Form Handler (hello.francescagrandi@gmail.com)
+    const guideForm = document.getElementById('guideForm');
+    const guideSuccessBox = document.getElementById('guideSuccessMessage');
+
+    if (window.location.search.includes('guida=inviata') && guideSuccessBox) {
+        guideSuccessBox.style.display = 'block';
+        if (guideForm) guideForm.style.display = 'none';
+    }
+
+    if (guideForm) {
+        guideForm.addEventListener('submit', async (e) => {
+            const guideSubmitBtn = document.getElementById('guideSubmitBtn') || guideForm.querySelector('button[type="submit"]');
+            const originalHtml = guideSubmitBtn ? guideSubmitBtn.innerHTML : 'Scarica ora';
+
+            e.preventDefault();
+
+            if (guideSubmitBtn) {
+                guideSubmitBtn.disabled = true;
+                guideSubmitBtn.innerHTML = '<span>Invio in corso...</span>';
+            }
+
+            try {
+                const formData = new FormData(guideForm);
+                const response = await fetch('https://formsubmit.co/ajax/hello.francescagrandi@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success === "true" || data.success === true) {
+                    if (guideSuccessBox) {
+                        guideSuccessBox.style.display = 'block';
+                        guideSuccessBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    guideForm.reset();
+                    guideForm.style.display = 'none';
+                } else {
+                    guideForm.submit();
+                }
+            } catch (err) {
+                guideForm.submit();
+            } finally {
+                if (guideSubmitBtn) {
+                    guideSubmitBtn.disabled = false;
+                    guideSubmitBtn.innerHTML = originalHtml;
                 }
             }
         });
