@@ -2825,3 +2825,182 @@ a {
         padding: 1.5rem;
     }
 }
+
+/* ==========================================================================
+   PAGE: GUIDA GRATUITA (Dedicated Lead Magnet Landing Page)
+   ========================================================================== */
+.guide-landing-section {
+    padding: 5.5rem 0 7.5rem;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--grey-50) 100%);
+}
+
+.guide-landing-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 4rem;
+    align-items: start;
+}
+
+.guide-landing-grid > * {
+    min-width: 0;
+}
+
+.guide-landing-title {
+    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: var(--black);
+    margin: 1rem 0 1.35rem;
+}
+
+.guide-landing-title span.serif-italic {
+    display: block;
+    font-weight: 400;
+    margin-top: 0.15rem;
+}
+
+.guide-landing-subtitle {
+    font-size: 1.12rem;
+    line-height: 1.68;
+    color: var(--text-secondary);
+    margin-bottom: 2.25rem;
+    max-width: 600px;
+}
+
+.guide-benefits-box {
+    background: var(--white);
+    border: 1px solid var(--border-light);
+    border-top: 3px solid var(--gold);
+    border-radius: 22px;
+    padding: 2rem 2.25rem;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2rem;
+}
+
+.guide-benefits-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--black);
+    margin-bottom: 1.35rem;
+}
+
+.guide-benefits-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.guide-benefits-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--text-secondary);
+}
+
+.guide-benefits-list li strong {
+    color: var(--black);
+}
+
+.guide-check-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--magenta-soft);
+    color: var(--magenta);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.guide-author-strip {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.5rem;
+}
+
+.guide-author-strip img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 20%;
+    border: 2px solid var(--white);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.guide-author-strip-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.guide-author-strip-text strong {
+    color: var(--black);
+    display: block;
+}
+
+.guide-form-panel {
+    position: sticky;
+    top: 108px;
+    background: var(--white);
+    border: 1.5px solid rgba(230, 0, 126, 0.22);
+    border-radius: 26px;
+    padding: 2.75rem 2.35rem;
+    box-shadow: var(--shadow-lg);
+}
+
+.guide-form-heading {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--black);
+    margin-bottom: 0.5rem;
+}
+
+.guide-form-sub {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 1.75rem;
+}
+
+.guide-form-footnote {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 1rem;
+}
+
+@media (max-width: 960px) {
+    .guide-landing-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .guide-form-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 580px) {
+    .guide-landing-section {
+        padding: 3.5rem 0 5rem;
+    }
+
+    .guide-benefits-box,
+    .guide-form-panel {
+        padding: 1.75rem 1.35rem;
+    }
+}

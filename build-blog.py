@@ -997,6 +997,7 @@ def update_sitemap(posts):
 
     urls = [
         {"loc": f"{SITE_URL}/", "priority": "1.0", "changefreq": "weekly"},
+        {"loc": f"{SITE_URL}/guida-gratuita.html", "priority": "0.9", "changefreq": "monthly"},
         {"loc": f"{SITE_URL}/blog.html", "priority": "0.9", "changefreq": "weekly"},
         {"loc": f"{SITE_URL}/contatti.html", "priority": "0.8", "changefreq": "monthly"},
         {"loc": f"{SITE_URL}/privacy.html", "priority": "0.5", "changefreq": "monthly"}

@@ -184,6 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 6. Free Guide Lead Magnet Form Handler (hello.francescagrandi@gmail.com + PDF auto-download)
     const guideForm = document.getElementById('guideForm');
+    const guideFormHeader = document.getElementById('guideFormHeader');
     const guideSuccessBox = document.getElementById('guideSuccessMessage');
     const guideSuccessName = document.getElementById('guideSuccessName');
     const GUIDE_PDF_URL = 'Il%20coraggio%20di%20cambiare.pdf';
@@ -202,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.location.search.includes('guida=inviata') && guideSuccessBox) {
         guideSuccessBox.style.display = 'block';
         if (guideForm) guideForm.style.display = 'none';
+        if (guideFormHeader) guideFormHeader.style.display = 'none';
     }
 
     if (guideForm) {
@@ -248,6 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             guideForm.reset();
             guideForm.style.display = 'none';
+            if (guideFormHeader) guideFormHeader.style.display = 'none';
         });
     }
 });
