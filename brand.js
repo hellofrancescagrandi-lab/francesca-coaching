@@ -187,8 +187,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const guideFormHeader = document.getElementById('guideFormHeader');
     const guideSuccessBox = document.getElementById('guideSuccessMessage');
     const guideSuccessName = document.getElementById('guideSuccessName');
-    const GUIDE_PDF_URL = 'Il%20coraggio%20di%20cambiare.pdf';
-    const GUIDE_PDF_FILENAME = 'Il coraggio di cambiare.pdf';
+    const GUIDE_PDF_URL = 'Il_coraggio_di_cambiare_.pdf';
+    const GUIDE_PDF_FILENAME = 'Il_coraggio_di_cambiare_.pdf';
 
     function triggerPdfDownload() {
         const link = document.createElement('a');
