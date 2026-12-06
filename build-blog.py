@@ -422,7 +422,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             </nav>
 
             <div class="nav-actions">
-                <a href="../contatti.html" class="btn btn-primary btn-sm">
+                <a href="https://calendly.com/francescagrandi-info/20min" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                     <span>Prenota una chiacchierata gratuita</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
@@ -443,7 +443,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             <li><a href="../contatti.html">Contatti</a></li>
         </ul>
         <div style="margin-top: 2rem;">
-            <a href="../contatti.html" class="btn btn-primary" style="width: 100%;">
+            <a href="https://calendly.com/francescagrandi-info/20min" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
                 <span>Prenota una chiacchierata gratuita</span>
             </a>
         </div>
@@ -504,7 +504,7 @@ def generate_article_page(post, body_html, toc, all_posts):
                                 <span>SCOPRI IL METODO GRANDI</span>
                                 <span aria-hidden="true">&rarr;</span>
                             </a>
-                            <a href="../contatti.html" class="btn btn-primary">
+                            <a href="https://calendly.com/francescagrandi-info/20min" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                                 <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
                             </a>
                         </div>
@@ -729,7 +729,7 @@ def generate_blog_index(posts, is_subdir=False):
             </nav>
 
             <div class="nav-actions">
-                <a href="{rel_root}contatti.html" class="btn btn-primary btn-sm">
+                <a href="https://calendly.com/francescagrandi-info/20min" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                     <span>Prenota una chiacchierata gratuita</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                 </a>
@@ -750,7 +750,7 @@ def generate_blog_index(posts, is_subdir=False):
             <li><a href="{rel_root}contatti.html">Contatti</a></li>
         </ul>
         <div style="margin-top: 2rem;">
-            <a href="{rel_root}contatti.html" class="btn btn-primary" style="width: 100%;">
+            <a href="https://calendly.com/francescagrandi-info/20min" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;">
                 <span>Prenota una chiacchierata gratuita</span>
             </a>
         </div>
@@ -824,7 +824,7 @@ def generate_blog_index(posts, is_subdir=False):
                         Leggere è il primo passo per capire, ma il cambiamento reale avviene quando inizi ad applicare ciò che impari alle tue scelte quotidiane.
                     </p>
                     <div class="final-cta-actions">
-                        <a href="{rel_root}contatti.html" class="btn btn-primary" style="padding: 1.15rem 2.4rem;">
+                        <a href="https://calendly.com/francescagrandi-info/20min" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 1.15rem 2.4rem;">
                             <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
