@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Contact / Chiacchierata Conoscitiva Form Handler (hello.francescagrandi@gmail.com)
+    // 5. Contact / Chiacchierata Conoscitiva Form Handler (info@francescagrandi.it)
     const contactForm = document.getElementById('contactForm');
     const successBox = document.getElementById('formSuccessMessage');
 
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             try {
                 const formData = new FormData(contactForm);
-                const response = await fetch('https://formsubmit.co/ajax/hello.francescagrandi@gmail.com', {
+                const response = await fetch('https://formsubmit.co/ajax/info@francescagrandi.it', {
                     method: 'POST',
                     headers: {
                         'Accept': 'application/json'
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <div style="width: 44px; height: 44px; border-radius: 50%; background: #E6A700; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">!</div>
                             <h3 style="color: #111; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Attivazione modulo richiesta</h3>
                             <p style="color: #444; font-size: 0.92rem; line-height: 1.5; margin: 0;">
-                                Apri <strong>hello.francescagrandi@gmail.com</strong> (controlla anche in Spam) e clicca su <strong>"Activate Form"</strong> nell'email di FormSubmit per completare l'attivazione.
+                                Apri <strong>info@francescagrandi.it</strong> (controlla anche in Spam) e clicca su <strong>"Activate Form"</strong> nell'email di FormSubmit per completare l'attivazione.
                             </p>
                         `;
                         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -182,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Free Guide Lead Magnet Form Handler (hello.francescagrandi@gmail.com + PDF auto-download)
+    // 6. Free Guide Lead Magnet Form Handler (info@francescagrandi.it + PDF auto-download)
     const guideForm = document.getElementById('guideForm');
     const guideFormHeader = document.getElementById('guideFormHeader');
     const guideSuccessBox = document.getElementById('guideSuccessMessage');
@@ -225,8 +225,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 guideSubmitBtn.innerHTML = '<span>Preparazione della guida...</span>';
             }
 
-            // 1. Invia il contatto via email a hello.francescagrandi@gmail.com (con keepalive per massima affidabilità)
-            fetch('https://formsubmit.co/ajax/hello.francescagrandi@gmail.com', {
+            // 1. Invia il contatto via email a info@francescagrandi.it (con keepalive per massima affidabilità)
+            fetch('https://formsubmit.co/ajax/info@francescagrandi.it', {
                 method: 'POST',
                 headers: {
                     'Accept': 'application/json'
