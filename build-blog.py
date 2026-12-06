@@ -415,6 +415,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             <nav aria-label="Menu Principale">
                 <ul class="nav-menu">
                     <li><a href="../index.html" class="nav-link">Home</a></li>
+                    <li><a href="../guida-gratuita.html" class="nav-link">Guida Gratuita</a></li>
                     <li><a href="../blog.html" class="nav-link active">Blog</a></li>
                     <li><a href="../contatti.html" class="nav-link">Contatti</a></li>
                 </ul>
@@ -437,6 +438,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="../index.html">Home</a></li>
+            <li><a href="../guida-gratuita.html">Guida Gratuita</a></li>
             <li><a href="../blog.html" class="active">Blog</a></li>
             <li><a href="../contatti.html">Contatti</a></li>
         </ul>
@@ -546,6 +548,7 @@ def generate_article_page(post, body_html, toc, all_posts):
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="../index.html">Home</a></li>
+                        <li><a href="../guida-gratuita.html">Guida Gratuita</a></li>
                         <li><a href="../blog.html">Blog</a></li>
                         <li><a href="../contatti.html">Contatti</a></li>
                     </ul>
@@ -719,6 +722,7 @@ def generate_blog_index(posts, is_subdir=False):
             <nav aria-label="Menu Principale">
                 <ul class="nav-menu">
                     <li><a href="{rel_root}index.html" class="nav-link">Home</a></li>
+                    <li><a href="{rel_root}guida-gratuita.html" class="nav-link">Guida Gratuita</a></li>
                     <li><a href="{rel_root}blog.html" class="nav-link active">Blog</a></li>
                     <li><a href="{rel_root}contatti.html" class="nav-link">Contatti</a></li>
                 </ul>
@@ -741,6 +745,7 @@ def generate_blog_index(posts, is_subdir=False):
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="{rel_root}index.html">Home</a></li>
+            <li><a href="{rel_root}guida-gratuita.html">Guida Gratuita</a></li>
             <li><a href="{rel_root}blog.html" class="active">Blog</a></li>
             <li><a href="{rel_root}contatti.html">Contatti</a></li>
         </ul>
@@ -846,6 +851,7 @@ def generate_blog_index(posts, is_subdir=False):
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="{rel_root}index.html">Home</a></li>
+                        <li><a href="{rel_root}guida-gratuita.html">Guida Gratuita</a></li>
                         <li><a href="{rel_root}blog.html">Blog</a></li>
                         <li><a href="{rel_root}contatti.html">Contatti</a></li>
                     </ul>
