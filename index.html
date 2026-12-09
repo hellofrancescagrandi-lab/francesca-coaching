@@ -492,14 +492,13 @@
                             </p>
                         </div>
 
-                        <form id="guideForm" class="lead-magnet-form" action="https://formsubmit.co/info@francescagrandi.it" method="POST">
-                            <input type="hidden" name="_to" value="info@francescagrandi.it">
-                            <input type="hidden" name="_subject" value="Nuovo download Guida Gratuita «Il coraggio di cambiare» — francescagrandi.it">
+                        <form id="guideForm" class="lead-magnet-form" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="e9c6bb0c-3701-40cc-b49e-af277294e58b">
+                            <input type="hidden" name="subject" value="Nuovo download Guida Gratuita «Il coraggio di cambiare» — francescagrandi.it">
+                            <input type="hidden" name="from_name" value="Sito francescagrandi.it">
                             <input type="hidden" name="Guida_Scaricata" value="Il coraggio di cambiare: come smettere di vivere secondo le aspettative degli altri">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_next" value="https://www.francescagrandi.it/?guida=inviata#guida-gratuita">
-                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                            <input type="hidden" name="Origine" value="Home — Sezione Guida Gratuita">
+                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
                             <div class="form-group">
                                 <label for="guide-nome" class="form-label">Nome *</label>
@@ -569,13 +568,11 @@
                             </p>
                         </div>
 
-                        <form id="contactForm" action="https://formsubmit.co/info@francescagrandi.it" method="POST">
-                            <input type="hidden" name="_to" value="info@francescagrandi.it">
-                            <input type="hidden" name="_subject" value="Richiesta chiacchierata conoscitiva gratuita — francescagrandi.it">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_next" value="https://www.francescagrandi.it/?inviato=true#contatti-form">
-                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="e9c6bb0c-3701-40cc-b49e-af277294e58b">
+                            <input type="hidden" name="subject" value="Richiesta chiacchierata conoscitiva gratuita — francescagrandi.it">
+                            <input type="hidden" name="from_name" value="Sito francescagrandi.it">
+                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
                             <div class="form-group">
                                 <label for="nome" class="form-label">Nome *</label>
@@ -680,6 +677,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=9"></script>
+    <script src="brand.js?v=10"></script>
 </body>
 </html>

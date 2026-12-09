@@ -95,7 +95,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 5. Contact / Chiacchierata Conoscitiva Form Handler (info@francescagrandi.it)
+    // 5. Contact / Chiacchierata Conoscitiva Form Handler (Web3Forms -> hello.francescagrandi@gmail.com)
+    const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+    const WEB3FORMS_KEY = 'e9c6bb0c-3701-40cc-b49e-af277294e58b';
     const contactForm = document.getElementById('contactForm');
     const successBox = document.getElementById('formSuccessMessage');
 
@@ -106,10 +108,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!contactForm.reportValidity()) {
+                return;
+            }
+
             const submitBtn = document.getElementById('submitBtn') || contactForm.querySelector('button[type="submit"]');
             const originalBtnHtml = submitBtn ? submitBtn.innerHTML : 'Invia la tua richiesta';
-
-            e.preventDefault();
 
             if (submitBtn) {
                 submitBtn.disabled = true;
@@ -117,15 +123,27 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 10000);
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
             const formData = new FormData(contactForm);
-            const nomeVal = formData.get('Nome') || formData.get('Nome_e_Cognome') || '';
-            const emailVal = formData.get('Email') || '';
-            const telVal = formData.get('Telefono') || '';
-            const mexVal = formData.get('Messaggio') || '';
+            const nomeVal = (formData.get('Nome') || formData.get('Nome_e_Cognome') || '').toString().trim();
+            const emailVal = (formData.get('Email') || '').toString().trim();
+            const telVal = (formData.get('Telefono') || '').toString().trim();
+            const mexVal = (formData.get('Messaggio') || '').toString().trim();
             const waText = encodeURIComponent(`Ciao Francesca! Mi chiamo ${nomeVal} (tel: ${telVal}, email: ${emailVal}). Vorrei prenotare una chiacchierata conoscitiva gratuita: ${mexVal}`);
             const mailBody = encodeURIComponent(`Nome: ${nomeVal}\nEmail: ${emailVal}\nTelefono: ${telVal}\n\nMessaggio:\n${mexVal}`);
-            const mailtoUrl = `mailto:info@francescagrandi.it?subject=${encodeURIComponent('Richiesta chiacchierata conoscitiva gratuita')}&body=${mailBody}`;
+            const mailtoUrl = `mailto:hello.francescagrandi@gmail.com?subject=${encodeURIComponent('Richiesta chiacchierata conoscitiva gratuita')}&body=${mailBody}`;
+
+            const payload = {
+                access_key: WEB3FORMS_KEY,
+                subject: 'Richiesta chiacchierata conoscitiva gratuita — francescagrandi.it',
+                from_name: 'Sito francescagrandi.it',
+                replyto: emailVal,
+                Nome: nomeVal,
+                Email: emailVal,
+                Telefono: telVal,
+                Messaggio: mexVal,
+                Consenso_Privacy: 'Accettato'
+            };
 
             function showFallbackBox() {
                 if (!successBox) return;
@@ -134,9 +152,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 successBox.style.borderColor = '#E6A700';
                 successBox.innerHTML = `
                     <div style="width: 44px; height: 44px; border-radius: 50%; background: #E6A700; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">!</div>
-                    <h3 style="color: #111; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Invio automatico temporaneamente lento</h3>
+                    <h3 style="color: #111; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Problema temporaneo di connessione</h3>
                     <p style="color: #444; font-size: 0.93rem; line-height: 1.55; margin-bottom: 1.25rem;">
-                        Per non perdere il tuo messaggio, puoi inviarmelo subito in un clic con il testo già pronto:
+                        Puoi riprovare tra un attimo oppure inviarmi subito il messaggio già pronto in un clic:
                     </p>
                     <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
                         <a href="${mailtoUrl}" class="btn btn-primary btn-sm" style="width: auto;">
@@ -151,19 +169,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             try {
-                const response = await fetch('https://formsubmit.co/ajax/info@francescagrandi.it', {
+                const response = await fetch(WEB3FORMS_ENDPOINT, {
                     method: 'POST',
                     headers: {
+                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: formData,
+                    body: JSON.stringify(payload),
                     signal: controller.signal
                 });
                 clearTimeout(timeoutId);
 
                 const data = await response.json();
 
-                if (data.success === "true" || data.success === true) {
+                if (response.ok && data.success === true) {
                     if (successBox) {
                         successBox.style.display = 'block';
                         successBox.style.background = '#FFF0F6';
@@ -187,20 +206,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     contactForm.reset();
                     contactForm.style.display = 'none';
-                } else if (data.message && data.message.includes('Activation')) {
-                    if (successBox) {
-                        successBox.style.display = 'block';
-                        successBox.style.background = '#FFF9E6';
-                        successBox.style.borderColor = '#E6A700';
-                        successBox.innerHTML = `
-                            <div style="width: 44px; height: 44px; border-radius: 50%; background: #E6A700; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">!</div>
-                            <h3 style="color: #111; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Attivazione modulo richiesta</h3>
-                            <p style="color: #444; font-size: 0.92rem; line-height: 1.5; margin: 0;">
-                                Apri <strong>info@francescagrandi.it</strong> (controlla anche in Spam) e clicca su <strong>"Activate Form"</strong> nell'email di FormSubmit per completare l'attivazione.
-                            </p>
-                        `;
-                        successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    }
                 } else {
                     showFallbackBox();
                 }
@@ -216,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 6. Free Guide Lead Magnet Form Handler (info@francescagrandi.it + PDF auto-download)
+    // 6. Free Guide Lead Magnet Form Handler (Web3Forms -> hello.francescagrandi@gmail.com + PDF auto-download)
     const guideForm = document.getElementById('guideForm');
     const guideFormHeader = document.getElementById('guideFormHeader');
     const guideSuccessBox = document.getElementById('guideSuccessMessage');
@@ -251,21 +256,37 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const guideSubmitBtn = document.getElementById('guideSubmitBtn') || guideForm.querySelector('button[type="submit"]');
             const nomeInput = document.getElementById('guide-nome');
+            const emailInput = document.getElementById('guide-email');
             const nomeUtente = nomeInput ? nomeInput.value.trim() : '';
+            const emailUtente = emailInput ? emailInput.value.trim() : '';
             const formData = new FormData(guideForm);
+            const origineVal = (formData.get('Origine') || 'Home — Sezione Guida Gratuita').toString();
 
             if (guideSubmitBtn) {
                 guideSubmitBtn.disabled = true;
                 guideSubmitBtn.innerHTML = '<span>Preparazione della guida...</span>';
             }
 
-            // 1. Invia il contatto via email a info@francescagrandi.it (con keepalive per massima affidabilità)
-            fetch('https://formsubmit.co/ajax/info@francescagrandi.it', {
+            const guidePayload = {
+                access_key: WEB3FORMS_KEY,
+                subject: 'Nuovo download Guida Gratuita «Il coraggio di cambiare» — francescagrandi.it',
+                from_name: 'Sito francescagrandi.it',
+                replyto: emailUtente,
+                Nome: nomeUtente,
+                Email: emailUtente,
+                Guida_Scaricata: 'Il coraggio di cambiare: come smettere di vivere secondo le aspettative degli altri',
+                Origine: origineVal,
+                Consenso_Privacy: 'Accettato'
+            };
+
+            // 1. Invia il contatto via Web3Forms a hello.francescagrandi@gmail.com (con keepalive)
+            fetch(WEB3FORMS_ENDPOINT, {
                 method: 'POST',
                 headers: {
+                    'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
-                body: formData,
+                body: JSON.stringify(guidePayload),
                 keepalive: true
             }).catch(() => {
                 // Non blocca il download in caso di errori di rete lato client

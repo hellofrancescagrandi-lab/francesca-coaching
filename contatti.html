@@ -147,13 +147,11 @@
                             </p>
                         </div>
 
-                        <form id="contactForm" action="https://formsubmit.co/info@francescagrandi.it" method="POST">
-                            <input type="hidden" name="_to" value="info@francescagrandi.it">
-                            <input type="hidden" name="_subject" value="Richiesta chiacchierata conoscitiva gratuita — francescagrandi.it">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_next" value="https://www.francescagrandi.it/contatti.html?inviato=true#contatti-form">
-                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="e9c6bb0c-3701-40cc-b49e-af277294e58b">
+                            <input type="hidden" name="subject" value="Richiesta chiacchierata conoscitiva gratuita — francescagrandi.it">
+                            <input type="hidden" name="from_name" value="Sito francescagrandi.it">
+                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
                             <div class="form-group">
                                 <label for="nome" class="form-label">Nome *</label>
@@ -258,6 +256,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=9"></script>
+    <script src="brand.js?v=10"></script>
 </body>
 </html>

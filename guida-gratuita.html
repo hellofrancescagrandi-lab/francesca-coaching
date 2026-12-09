@@ -180,15 +180,13 @@
                             </p>
                         </div>
 
-                        <form id="guideForm" class="lead-magnet-form" action="https://formsubmit.co/info@francescagrandi.it" method="POST">
-                            <input type="hidden" name="_to" value="info@francescagrandi.it">
-                            <input type="hidden" name="_subject" value="Nuovo download Guida Gratuita (Pagina Dedicata) — francescagrandi.it">
+                        <form id="guideForm" class="lead-magnet-form" action="https://api.web3forms.com/submit" method="POST">
+                            <input type="hidden" name="access_key" value="e9c6bb0c-3701-40cc-b49e-af277294e58b">
+                            <input type="hidden" name="subject" value="Nuovo download Guida Gratuita (Pagina Dedicata) — francescagrandi.it">
+                            <input type="hidden" name="from_name" value="Sito francescagrandi.it">
                             <input type="hidden" name="Guida_Scaricata" value="Il coraggio di cambiare: come smettere di vivere secondo le aspettative degli altri">
                             <input type="hidden" name="Origine" value="Pagina dedicata guida-gratuita.html">
-                            <input type="hidden" name="_template" value="table">
-                            <input type="hidden" name="_captcha" value="false">
-                            <input type="hidden" name="_next" value="https://www.francescagrandi.it/guida-gratuita.html?guida=inviata">
-                            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 
                             <div class="form-group">
                                 <label for="guide-nome" class="form-label">Nome *</label>
@@ -279,6 +277,6 @@
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=8"></script>
+    <script src="brand.js?v=10"></script>
 </body>
 </html>
