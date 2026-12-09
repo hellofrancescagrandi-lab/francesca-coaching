@@ -116,25 +116,58 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.innerHTML = '<span>Invio in corso...</span>';
             }
 
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 10000);
+            const formData = new FormData(contactForm);
+            const nomeVal = formData.get('Nome') || formData.get('Nome_e_Cognome') || '';
+            const emailVal = formData.get('Email') || '';
+            const telVal = formData.get('Telefono') || '';
+            const mexVal = formData.get('Messaggio') || '';
+            const waText = encodeURIComponent(`Ciao Francesca! Mi chiamo ${nomeVal} (tel: ${telVal}, email: ${emailVal}). Vorrei prenotare una chiacchierata conoscitiva gratuita: ${mexVal}`);
+            const mailBody = encodeURIComponent(`Nome: ${nomeVal}\nEmail: ${emailVal}\nTelefono: ${telVal}\n\nMessaggio:\n${mexVal}`);
+            const mailtoUrl = `mailto:info@francescagrandi.it?subject=${encodeURIComponent('Richiesta chiacchierata conoscitiva gratuita')}&body=${mailBody}`;
+
+            function showFallbackBox() {
+                if (!successBox) return;
+                successBox.style.display = 'block';
+                successBox.style.background = '#FFF9E6';
+                successBox.style.borderColor = '#E6A700';
+                successBox.innerHTML = `
+                    <div style="width: 44px; height: 44px; border-radius: 50%; background: #E6A700; color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">!</div>
+                    <h3 style="color: #111; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.5rem;">Invio automatico temporaneamente lento</h3>
+                    <p style="color: #444; font-size: 0.93rem; line-height: 1.55; margin-bottom: 1.25rem;">
+                        Per non perdere il tuo messaggio, puoi inviarmelo subito in un clic con il testo già pronto:
+                    </p>
+                    <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                        <a href="${mailtoUrl}" class="btn btn-primary btn-sm" style="width: auto;">
+                            <span>Invia via Email</span>
+                        </a>
+                        <a href="https://wa.me/message/DOIWIZUOJGNUI1?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width: auto;">
+                            <span>Invia su WhatsApp</span>
+                        </a>
+                    </div>
+                `;
+                successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
             try {
-                const formData = new FormData(contactForm);
                 const response = await fetch('https://formsubmit.co/ajax/info@francescagrandi.it', {
                     method: 'POST',
                     headers: {
                         'Accept': 'application/json'
                     },
-                    body: formData
+                    body: formData,
+                    signal: controller.signal
                 });
+                clearTimeout(timeoutId);
 
                 const data = await response.json();
 
                 if (data.success === "true" || data.success === true) {
-                    const nomeVal = formData.get('Nome') || formData.get('Nome_e_Cognome') || '';
-                    const mexVal = formData.get('Messaggio') || '';
-                    const waText = encodeURIComponent(`Ciao Francesca! Mi chiamo ${nomeVal}. Ti ho appena inviato una richiesta dal sito per la chiacchierata conoscitiva gratuita: ${mexVal}`);
-
                     if (successBox) {
                         successBox.style.display = 'block';
+                        successBox.style.background = '#FFF0F6';
+                        successBox.style.borderColor = 'var(--magenta)';
                         successBox.innerHTML = `
                             <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--magenta); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 1.2rem; font-weight: bold;">✓</div>
                             <h3 style="color: var(--black); font-size: 1.3rem; font-weight: 800; margin-bottom: 0.5rem;">Richiesta inviata con successo!</h3>
@@ -169,10 +202,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
                 } else {
-                    contactForm.submit();
+                    showFallbackBox();
                 }
             } catch (err) {
-                contactForm.submit();
+                clearTimeout(timeoutId);
+                showFallbackBox();
             } finally {
                 if (submitBtn) {
                     submitBtn.disabled = false;
