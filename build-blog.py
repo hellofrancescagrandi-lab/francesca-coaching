@@ -5,7 +5,7 @@ Reads Markdown posts with YAML frontmatter from blog/posts/
 Generates:
   - blog/slug.html (SEO-optimized single article pages)
   - blog.html & blog/index.html (Blog archive with search & category filtering)
-  - sitemap.xml (Updated with all articles)
+  - sitemap.xml (Updated with all active pages and articles)
 """
 
 import os
@@ -18,6 +18,13 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 POSTS_DIR = os.path.join(BASE_DIR, 'blog', 'posts')
 BLOG_DIR = os.path.join(BASE_DIR, 'blog')
 SITE_URL = 'https://www.francescagrandi.it'
+FAVICON_DATA_URI = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+    "%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E"
+    "%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' "
+    "font-family='Montserrat,sans-serif' font-weight='900' font-size='28' fill='%23FFFFFF'%3EFG%3C/text%3E"
+    "%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23E6007E'/%3E%3C/svg%3E"
+)
 
 CATEGORIES = [
     "Blocchi mentali e overthinking",
@@ -28,11 +35,13 @@ CATEGORIES = [
     "Consapevolezza personale e gestione delle emozioni"
 ]
 
+
 def slugify(text):
     text = text.lower()
     text = re.sub(r'[\'’"]', '', text)
     text = re.sub(r'[^a-z0-9]+', '-', text)
     return text.strip('-')
+
 
 def parse_markdown_post(filepath):
     with open(filepath, 'r', encoding='utf-8') as f:
@@ -56,7 +65,6 @@ def parse_markdown_post(filepath):
                     val = val.strip().strip('"').strip("'")
                     frontmatter[key] = val
 
-    # Defaults
     if 'slug' not in frontmatter:
         basename = os.path.splitext(os.path.basename(filepath))[0]
         frontmatter['slug'] = slugify(basename)
@@ -76,105 +84,239 @@ def parse_markdown_post(filepath):
 
     return frontmatter, body
 
+
+def apply_inline_md(text):
+    text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', text)
+    text = re.sub(r'\*(.+?)\*', r'<em>\1</em>', text)
+    text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', text)
+    return text
+
+
 def markdown_to_html(md_text):
-    # Extracts headings for Table of Contents
     toc = []
     lines = md_text.split('\n')
     parsed_lines = []
     in_list = False
     list_type = None
+    in_table = False
 
-    for line in lines:
-        stripped = line.strip()
+    def close_list():
+        nonlocal in_list, list_type
+        if in_list:
+            parsed_lines.append(f'</{list_type}>')
+            in_list = False
+            list_type = None
 
-        # Check for headings
+    def close_table():
+        nonlocal in_table
+        if in_table:
+            parsed_lines.append('</tbody></table></div>')
+            in_table = False
+
+    i = 0
+    while i < len(lines):
+        stripped = lines[i].strip()
+
+        # Markdown table detection
+        if stripped.startswith('|') and stripped.endswith('|'):
+            close_list()
+            cells = [c.strip() for c in stripped.strip('|').split('|')]
+            # Separator row like | :--- | :--- |
+            if all(re.match(r'^:?-{2,}:?$', c) for c in cells):
+                i += 1
+                continue
+            if not in_table:
+                in_table = True
+                header_cells = ''.join([f'<th style="text-align:left;padding:0.85rem 1rem;border-bottom:2px solid #E6007E;color:#FFFFFF;font-family:Montserrat,sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;">{apply_inline_md(c)}</th>' for c in cells])
+                parsed_lines.append(f'<div style="overflow-x:auto;margin:2rem 0;"><table style="width:100%;border-collapse:collapse;background:#111111;border:1px solid rgba(255,255,255,0.12);"><thead><tr>{header_cells}</tr></thead><tbody>')
+            else:
+                row_cells = ''.join([f'<td style="padding:0.85rem 1rem;border-bottom:1px solid rgba(255,255,255,0.1);color:#DCDCDC;font-size:0.95rem;">{apply_inline_md(c)}</td>' for c in cells])
+                parsed_lines.append(f'<tr>{row_cells}</tr>')
+            i += 1
+            continue
+        else:
+            close_table()
+
         h2_match = re.match(r'^##\s+(.+)$', stripped)
         h3_match = re.match(r'^###\s+(.+)$', stripped)
 
         if h2_match:
-            if in_list:
-                parsed_lines.append(f'</{list_type}>')
-                in_list = False
+            close_list()
             title = h2_match.group(1).strip()
             h_id = slugify(title)
             toc.append({'level': 2, 'title': title, 'id': h_id})
             parsed_lines.append(f'<h2 id="{h_id}">{title}</h2>')
+            i += 1
             continue
 
         if h3_match:
-            if in_list:
-                parsed_lines.append(f'</{list_type}>')
-                in_list = False
+            close_list()
             title = h3_match.group(1).strip()
             h_id = slugify(title)
             toc.append({'level': 3, 'title': title, 'id': h_id})
             parsed_lines.append(f'<h3 id="{h_id}">{title}</h3>')
+            i += 1
             continue
 
-        # Check for blockquote
         if stripped.startswith('>'):
-            if in_list:
-                parsed_lines.append(f'</{list_type}>')
-                in_list = False
-            quote_content = stripped[1:].strip()
+            close_list()
+            quote_content = apply_inline_md(stripped[1:].strip())
             parsed_lines.append(f'<blockquote><p>{quote_content}</p></blockquote>')
+            i += 1
             continue
 
-        # Check for callout box [ESERCIZIO PRATICO] or [RIFLESSIONE]
-        if stripped.startswith('[CALLOUT]') or stripped.startswith('[ESERCIZIO]'):
-            parsed_lines.append('<div class="article-callout">')
-            continue
-        if stripped == '[/CALLOUT]' or stripped == '[/ESERCIZIO]':
-            parsed_lines.append('</div>')
-            continue
-
-        # Unordered list items
         if stripped.startswith('- ') or stripped.startswith('* '):
-            if not in_list:
+            if not in_list or list_type != 'ul':
+                close_list()
                 in_list = True
                 list_type = 'ul'
                 parsed_lines.append('<ul>')
-            item_text = stripped[2:].strip()
-            # Replace bold and italics
-            item_text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', item_text)
-            item_text = re.sub(r'\*(.+?)\*', r'<em>\1</em>', item_text)
+            item_text = apply_inline_md(stripped[2:].strip())
             parsed_lines.append(f'<li>{item_text}</li>')
+            i += 1
             continue
 
-        # Close list if line is not a list item
-        if in_list and not (stripped.startswith('- ') or stripped.startswith('* ')):
-            parsed_lines.append(f'</{list_type}>')
-            in_list = False
+        ol_match = re.match(r'^\d+\.\s+(.+)$', stripped)
+        if ol_match:
+            if not in_list or list_type != 'ol':
+                close_list()
+                in_list = True
+                list_type = 'ol'
+                parsed_lines.append('<ol>')
+            item_text = apply_inline_md(ol_match.group(1).strip())
+            parsed_lines.append(f'<li>{item_text}</li>')
+            i += 1
+            continue
+
+        close_list()
 
         if not stripped:
+            i += 1
             continue
 
-        # Horizontal rule
         if stripped in ('---', '***', '___'):
             parsed_lines.append('<hr class="article-divider">')
+            i += 1
             continue
 
-        # Standard paragraph
-        p_text = stripped
-        p_text = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', p_text)
-        p_text = re.sub(r'\*(.+?)\*', r'<em>\1</em>', p_text)
-        # Inline links [text](url)
-        p_text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', r'<a href="\2">\1</a>', p_text)
-        parsed_lines.append(f'<p>{p_text}</p>')
+        parsed_lines.append(f'<p>{apply_inline_md(stripped)}</p>')
+        i += 1
 
-    if in_list:
-        parsed_lines.append(f'</{list_type}>')
+    close_list()
+    close_table()
 
     return '\n'.join(parsed_lines), toc
+
 
 def format_date_it(date_str):
     try:
         dt = datetime.strptime(date_str, '%Y-%m-%d')
-        months = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", 
-                  "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+        months = [
+            "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+            "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"
+        ]
         return f"{dt.day} {months[dt.month - 1]} {dt.year}"
     except Exception:
         return date_str
+
+
+def render_header(rel_root, active_page='blog'):
+    home_active = ' active' if active_page == 'home' else ''
+    blog_active = ' active' if active_page == 'blog' else ''
+    return f"""    <!-- HEADER & NAVIGATION -->
+    <header class="site-header" id="top">
+        <div class="container nav-container">
+            <a href="{rel_root}index.html" class="brand-logo" aria-label="Francesca Grandi Home">
+                <span class="brand-name">Francesca Grandi</span>
+                <span class="brand-tagline">Mental Coach</span>
+            </a>
+
+            <div class="nav-right">
+                <nav aria-label="Menu Principale">
+                    <ul class="nav-menu">
+                        <li><a href="{rel_root}index.html" class="nav-link{home_active}">Home</a></li>
+                        <li><a href="{rel_root}blog.html" class="nav-link{blog_active}">Blog</a></li>
+                    </ul>
+                </nav>
+
+                <a href="{rel_root}index.html#contatti" class="btn btn-primary btn-sm">
+                    <span>Contattami</span>
+                </a>
+            </div>
+
+            <button class="mobile-toggle" type="button" aria-label="Apri menu di navigazione" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
+        <ul class="mobile-links">
+            <li><a href="{rel_root}index.html" class="{home_active.strip()}">Home</a></li>
+            <li><a href="{rel_root}blog.html" class="{blog_active.strip()}">Blog</a></li>
+        </ul>
+        <div>
+            <a href="{rel_root}index.html#contatti" class="btn btn-primary" style="width: 100%;">
+                <span>Contattami</span>
+            </a>
+        </div>
+    </div>"""
+
+
+def render_footer(rel_root):
+    return f"""    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>Francesca Grandi</h3>
+                    <div class="footer-brand-role">Mental Coach</div>
+                    <p class="footer-desc">
+                        Coaching individuale per liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale per vivere secondo le tue regole.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navigazione</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="{rel_root}index.html">Home</a></li>
+                        <li><a href="{rel_root}blog.html">Blog</a></li>
+                        <li><a href="{rel_root}index.html#contatti">Contattami</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connettiti</h4>
+                    <ul class="footer-links-list">
+                        <li><a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer">Instagram (@francescagrandicoach)</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
+                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp Diretto</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Francesca Grandi · Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
+                <div class="footer-legal-links">
+                    <a href="{rel_root}privacy.html">Privacy Policy</a>
+                    <a href="{rel_root}privacy.html#cookie">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- COOKIE BANNER -->
+    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Informativa Cookie">
+        <h4>Questo sito rispetta la tua privacy</h4>
+        <p>Utilizziamo cookie tecnici per garantire il corretto funzionamento del sito e strumenti statistici anonimizzati per migliorare l'esperienza d'uso.</p>
+        <div class="cookie-actions">
+            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
+            <button type="button" class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
+            <a href="{rel_root}privacy.html#cookie" style="font-size: 0.78rem; color: var(--grey-light); text-decoration: underline;">Maggiori info</a>
+        </div>
+    </div>"""
+
 
 def generate_article_page(post, body_html, toc, all_posts):
     slug = post['slug']
@@ -185,20 +327,13 @@ def generate_article_page(post, body_html, toc, all_posts):
     date_it = format_date_it(date_iso)
     read_time = post['read_time']
     read_label = read_time if "di lettura" in read_time else f"{read_time} di lettura"
-    image = post.get('image', '')
-    image_alt = post.get('image_alt', '')
     lead = post.get('lead', desc)
-    keywords = post.get('keywords', 'mental coach, crescita personale, superare i blocchi mentali, metodo grandi')
+    keywords = post.get('keywords', 'mental coach, crescita personale, superare i blocchi mentali, disciplina mentale')
     meta_title = post.get('meta_title', f"{title} | Francesca Grandi")
 
-    # Resolve image url for OG/Schema fallback
-    if image:
-        image_url = f"{SITE_URL}/{image}" if not image.startswith('http') else image
-    else:
-        image_url = f"{SITE_URL}/mindset-queen-logo.png"
+    image_url = f"{SITE_URL}/francesca_hero.jpg"
     canonical_url = f"{SITE_URL}/blog/{slug}.html"
 
-    # Schema.org Article
     schema_article = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -212,7 +347,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             "@type": "Person",
             "@id": f"{SITE_URL}/#person",
             "name": "Francesca Grandi",
-            "url": f"{SITE_URL}/#chi-sono",
+            "url": f"{SITE_URL}/#storia",
             "jobTitle": "Mental Coach",
             "sameAs": [
                 "https://www.instagram.com/francescagrandicoach/",
@@ -223,11 +358,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             "@type": "Person",
             "@id": f"{SITE_URL}/#person",
             "name": "Francesca Grandi",
-            "url": SITE_URL,
-            "logo": {
-                "@type": "ImageObject",
-                "url": f"{SITE_URL}/mindset-queen-logo.png"
-            }
+            "url": SITE_URL
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
@@ -235,47 +366,25 @@ def generate_article_page(post, body_html, toc, all_posts):
         }
     }
 
-    # Schema.org BreadcrumbList
     schema_breadcrumb = {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         "itemListElement": [
-            {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Home",
-                "item": f"{SITE_URL}/"
-            },
-            {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Blog",
-                "item": f"{SITE_URL}/blog.html"
-            },
-            {
-                "@type": "ListItem",
-                "position": 3,
-                "name": category,
-                "item": f"{SITE_URL}/blog.html?categoria={slugify(category)}"
-            },
-            {
-                "@type": "ListItem",
-                "position": 4,
-                "name": title,
-                "item": canonical_url
-            }
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE_URL}/blog.html"},
+            {"@type": "ListItem", "position": 3, "name": category, "item": f"{SITE_URL}/blog.html?categoria={slugify(category)}"},
+            {"@type": "ListItem", "position": 4, "name": title, "item": canonical_url}
         ]
     }
 
-    # Table of contents HTML
     toc_html = ""
     if len(toc) >= 2:
         toc_items = "".join([f'<li><a href="#{item["id"]}">{item["title"]}</a></li>' for item in toc])
         toc_html = f"""
         <div class="article-toc" role="navigation" aria-label="Indice dei contenuti">
             <div class="article-toc-title">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                <span>In questo articolo:</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <span>In questo articolo</span>
             </div>
             <ul class="article-toc-list">
                 {toc_items}
@@ -283,9 +392,7 @@ def generate_article_page(post, body_html, toc, all_posts):
         </div>
         """
 
-    # Related posts (up to 3, excluding self)
     related = [p for p in all_posts if p['slug'] != slug]
-    # prioritize same category
     same_cat = [p for p in related if p['category'] == category]
     other_cat = [p for p in related if p['category'] != category]
     related_posts = (same_cat + other_cat)[:3]
@@ -294,28 +401,10 @@ def generate_article_page(post, body_html, toc, all_posts):
     if related_posts:
         cards_html = ""
         for r in related_posts:
-            media_markup = ""
-            badge_markup = ""
-            card_extra_class = ""
-            if r.get('image'):
-                img_src = r['image']
-                if not img_src.startswith('../') and not img_src.startswith('http'):
-                    img_src = f"../{img_src}"
-                media_markup = f"""
-                <div class="blog-card-media">
-                    <img src="{img_src}" alt="{r.get('image_alt', '')}" class="blog-card-img" loading="lazy">
-                    <span class="blog-card-badge">{r['category']}</span>
-                </div>
-                """
-            else:
-                card_extra_class = "blog-card-textonly"
-                badge_markup = f'<span class="blog-card-badge-inline">{r["category"]}</span>'
-
             cards_html += f"""
-            <article class="blog-card {card_extra_class}">
-                {media_markup}
+            <article class="blog-card">
                 <div class="blog-card-body">
-                    {badge_markup}
+                    <span class="blog-card-badge-inline">{r['category']}</span>
                     <div class="blog-card-meta">
                         <span>{format_date_it(r['date'])}</span>
                         <span class="blog-card-meta-dot"></span>
@@ -336,8 +425,8 @@ def generate_article_page(post, body_html, toc, all_posts):
         <section class="related-articles-section">
             <div class="container">
                 <div class="related-header">
-                    <span class="section-tag">APPROFONDIMENTI</span>
-                    <h2 class="section-title">Articoli <span class="serif-italic text-magenta">correlati</span></h2>
+                    <span class="eyebrow">Approfondimenti</span>
+                    <h2 class="section-heading">Articoli <span class="text-magenta">correlati</span></h2>
                 </div>
                 <div class="blog-grid">
                     {cards_html}
@@ -346,7 +435,7 @@ def generate_article_page(post, body_html, toc, all_posts):
         </section>
         """
 
-    page_html = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="it">
 <head>
     <!-- Google tag (gtag.js) -->
@@ -367,7 +456,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="{canonical_url}">
 
-    <!-- Open Graph / Meta -->
+    <!-- Open Graph -->
     <meta property="og:locale" content="it_IT">
     <meta property="og:type" content="article">
     <meta property="og:url" content="{canonical_url}">
@@ -377,7 +466,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <meta property="og:image" content="{image_url}">
     <meta property="article:published_time" content="{date_iso}">
     <meta property="article:section" content="{category}">
-    <meta property="article:author" content="https://www.francescagrandi.it/#chi-sono">
+    <meta property="article:author" content="https://www.francescagrandi.it/#storia">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -385,7 +474,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <meta name="twitter:description" content="{desc}">
     <meta name="twitter:image" content="{image_url}">
 
-    <!-- Dati Strutturati Schema.org -->
+    <!-- Schema.org -->
     <script type="application/ld+json">
     {json.dumps(schema_article, ensure_ascii=False, indent=2)}
     </script>
@@ -393,64 +482,20 @@ def generate_article_page(post, body_html, toc, all_posts):
     {json.dumps(schema_breadcrumb, ensure_ascii=False, indent=2)}
     </script>
 
-    <!-- Fonts: Instrument Serif + Plus Jakarta Sans -->
+    <!-- Fonts: Montserrat + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=4">
-    <link rel="icon" type="image/png" href="../mindset-queen-logo.png">
+    <link rel="stylesheet" href="../brand.css?v=6">
+    <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
 
-    <!-- HEADER & NAVIGATION -->
-    <header class="site-header" id="top">
-        <div class="container nav-container">
-            <a href="../index.html" class="brand-logo" aria-label="Francesca Grandi Home">
-                <span class="brand-name">Francesca Grandi</span>
-                <span class="brand-tagline">Mental Coach</span>
-            </a>
-
-            <nav aria-label="Menu Principale">
-                <ul class="nav-menu">
-                    <li><a href="../index.html" class="nav-link">Home</a></li>
-                    <li><a href="../guida-gratuita.html" class="nav-link">Guida Gratuita</a></li>
-                    <li><a href="../blog.html" class="nav-link active">Blog</a></li>
-                    <li><a href="../contatti.html" class="nav-link">Contatti</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="../index.html#contatti-form" class="btn btn-primary btn-sm">
-                    <span>Prenota una chiacchierata gratuita</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-            </div>
-
-            <button class="mobile-toggle" aria-label="Apri menu di navigazione" aria-expanded="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            </button>
-        </div>
-    </header>
-
-    <!-- MOBILE DRAWER -->
-    <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
-        <ul class="mobile-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../guida-gratuita.html">Guida Gratuita</a></li>
-            <li><a href="../blog.html" class="active">Blog</a></li>
-            <li><a href="../contatti.html">Contatti</a></li>
-        </ul>
-        <div style="margin-top: 2rem;">
-            <a href="../index.html#contatti-form" class="btn btn-primary" style="width: 100%;">
-                <span>Prenota una chiacchierata gratuita</span>
-            </a>
-        </div>
-    </div>
+{render_header("../", active_page="blog")}
 
     <main>
-        <!-- ARTICLE HEADER -->
         <article class="article-container">
             <header class="article-header">
                 <div class="container container-narrow">
@@ -468,7 +513,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
                     <div class="article-meta-bar">
                         <div class="article-author-mini">
-                            <img src="../francesca-grandi.jpg" alt="Francesca Grandi - Mental Coach">
+                            <img src="../francesca_hero_new.jpg" alt="Francesca Grandi - Mental Coach">
                             <span>Francesca Grandi</span>
                         </div>
                         <span>&bull;</span>
@@ -479,7 +524,6 @@ def generate_article_page(post, body_html, toc, all_posts):
                 </div>
             </header>
 
-            <!-- ARTICLE CONTENT BODY -->
             <div class="article-content-wrap">
                 {toc_html}
 
@@ -487,151 +531,68 @@ def generate_article_page(post, body_html, toc, all_posts):
                     {body_html}
                 </div>
 
-                <!-- SEZIONE PRESENTAZIONE METODO GRANDI & CONVERSIONE CTA -->
-                <section class="article-coach-section" aria-label="Percorso Metodo Grandi">
-                    <div class="article-coach-kicker">IL MIO APPROCCIO DI MENTAL COACHING</div>
-                    <h2 class="article-coach-title">Fai ordine nella testa e passa all'azione con il Metodo Grandi</h2>
+                <!-- CTA COACHING INDIVIDUALE -->
+                <section class="article-coach-section" aria-label="Percorsi di coaching individuale">
+                    <span class="eyebrow">Coaching individuale 1:1</span>
+                    <h2 class="article-coach-title">Il cambiamento inizia da una decisione.</h2>
                     <p class="article-coach-text">
-                        Nella mia attività di Mental Coach aiuto le persone a superare i blocchi mentali, gestire l'overthinking e il perfezionismo, trasformando le buone intenzioni in risultati tangibili e sostenibili. Non con teorie astratte, ma attraverso un percorso individuale 1:1, strumenti pratici per la tua quotidianità e supporto costante.
+                        Se senti che è arrivato il momento di smettere di rimandare, liberarti dal giudizio degli altri e costruire la disciplina mentale per passare all'azione, scopri i miei percorsi individuali di coaching.
                     </p>
-
-                    <div class="article-cta-box">
-                        <p class="article-cta-quote">
-                            «Se senti che è arrivato il momento di <span>fare ordine nella tua testa</span>, superare i tuoi blocchi e trasformare i tuoi obiettivi in azioni concrete, <span>scopri il Metodo Grandi</span>.»
-                        </p>
-                        <div class="article-cta-actions">
-                            <a href="../index.html#metodo-grandi" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.4);">
-                                <span>SCOPRI IL METODO GRANDI</span>
-                                <span aria-hidden="true">&rarr;</span>
-                            </a>
-                            <a href="../index.html#contatti-form" class="btn btn-primary">
-                                <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
-                            </a>
-                        </div>
+                    <div class="article-cta-actions">
+                        <a href="../index.html#servizi" class="btn btn-primary">
+                            <span>SCOPRI I PERCORSI</span>
+                        </a>
+                        <a href="../index.html#contatti" class="btn btn-outline">
+                            <span>CONTATTAMI</span>
+                        </a>
                     </div>
                 </section>
 
                 <!-- AUTHOR CARD -->
                 <div class="article-author-card">
-                    <img src="../francesca-grandi.jpg" alt="Francesca Grandi - Mental Coach" class="article-author-photo">
+                    <img src="../francesca_hero_new.jpg" alt="Francesca Grandi - Mental Coach" class="article-author-photo">
                     <div class="article-author-info">
                         <h4>Francesca Grandi</h4>
-                        <div class="article-author-role">Mental Coach &bull; Ideatrice del Metodo Grandi</div>
+                        <div class="article-author-role">Mental Coach</div>
                         <p class="article-author-bio">
-                            Aiuto le persone a uscire dalla confusione, superare i blocchi mentali e trasformare le proprie idee in passi concreti, personali o professionali, senza snaturare chi sono.
+                            Aiuto uomini e donne a liberarsi dal giudizio degli altri, credere nel proprio valore e costruire la disciplina mentale necessaria per vivere secondo le proprie regole.
                         </p>
-                        <a href="../index.html#chi-sono" style="color: var(--magenta); font-weight: 700; font-size: 0.9rem; text-decoration: none;">
-                            Scopri la mia storia &rarr;
+                        <a href="../index.html#storia" style="color: var(--magenta); font-weight: 700; font-size: 0.88rem; display: inline-block; margin-top: 0.5rem;">
+                            Leggi la mia storia &rarr;
                         </a>
                     </div>
                 </div>
             </div>
         </article>
 
-        <!-- ARTICOLI CORRELATI -->
         {related_html}
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <h3>Francesca Grandi</h3>
-                    <div class="footer-motto">Fai ordine nella testa. Realizza i tuoi obiettivi.</div>
-                    <p class="footer-desc">
-                        Mental coaching individuale con il Metodo Grandi. Percorsi su misura per fare chiarezza, superare i blocchi interiori e passare all'azione con disciplina e serenità.
-                    </p>
-                </div>
+{render_footer("../")}
 
-                <div class="footer-col">
-                    <h4>Navigazione</h4>
-                    <ul class="footer-links-list">
-                        <li><a href="../index.html">Home</a></li>
-                        <li><a href="../guida-gratuita.html">Guida Gratuita</a></li>
-                        <li><a href="../blog.html">Blog</a></li>
-                        <li><a href="../contatti.html">Contatti</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Connettiti</h4>
-                    <ul class="footer-links-list">
-                        <li><a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer">Instagram (@francescagrandicoach)</a></li>
-                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
-                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp Diretto</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Francesca Grandi &bull; Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
-                <div class="footer-legal-links">
-                    <a href="../privacy.html">Privacy Policy</a>
-                    <a href="../privacy.html#cookie">Cookie Policy</a>
-                    <a href="../contatti.html">Note Legali</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- COOKIE BANNER -->
-    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Informativa Cookie">
-        <h4>Questo sito rispetta la tua privacy</h4>
-        <p>Utilizziamo cookie tecnici per garantire il corretto funzionamento del sito e strumenti statistici anonimizzati per migliorare l'esperienza d'uso.</p>
-        <div class="cookie-actions">
-            <button class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
-            <button class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
-            <a href="../privacy.html#cookie" style="font-size: 0.78rem; color: var(--text-inverse-muted); text-decoration: underline;">Maggiori info</a>
-        </div>
-    </div>
-
-    <!-- Script -->
-    <script src="../brand.js?v=4"></script>
+    <script src="../brand.js?v=11"></script>
 </body>
 </html>
 """
-    return page_html
+
 
 def generate_blog_index(posts, is_subdir=False):
-    # Sort by date descending
     sorted_posts = sorted(posts, key=lambda x: x['date'], reverse=True)
-
     rel_root = "../" if is_subdir else ""
     art_prefix = "" if is_subdir else "blog/"
 
-    # Categories pills
     pills_html = '<button type="button" class="category-pill active" data-category="all">Tutti gli articoli</button>\n'
     for cat in CATEGORIES:
         slug_cat = slugify(cat)
         pills_html += f'<button type="button" class="category-pill" data-category="{slug_cat}">{cat}</button>\n'
 
-    # Cards HTML
     cards_html = ""
     for p in sorted_posts:
         cat_slug = slugify(p['category'])
-        media_markup = ""
-        badge_markup = ""
-        card_extra_class = ""
-        if p.get('image'):
-            img_src = p['image']
-            if is_subdir:
-                img_src = f"../{img_src}" if not img_src.startswith('../') and not img_src.startswith('http') else img_src
-            media_markup = f"""
-            <div class="blog-card-media">
-                <img src="{img_src}" alt="{p.get('image_alt', '')}" class="blog-card-img" loading="lazy">
-                <span class="blog-card-badge">{p['category']}</span>
-            </div>
-            """
-        else:
-            card_extra_class = "blog-card-textonly"
-            badge_markup = f'<span class="blog-card-badge-inline">{p["category"]}</span>'
-
         cards_html += f"""
-        <article class="blog-card {card_extra_class}" data-category="{cat_slug}" data-title="{p['title'].lower()}" data-desc="{p['description'].lower()}" data-keywords="{p.get('keywords', '').lower()}">
-            {media_markup}
+        <article class="blog-card" data-category="{cat_slug}" data-title="{p['title'].lower()}" data-desc="{p['description'].lower()}" data-keywords="{p.get('keywords', '').lower()}">
             <div class="blog-card-body">
-                {badge_markup}
+                <span class="blog-card-badge-inline">{p['category']}</span>
                 <div class="blog-card-meta">
                     <span>{format_date_it(p['date'])}</span>
                     <span class="blog-card-meta-dot"></span>
@@ -649,7 +610,7 @@ def generate_blog_index(posts, is_subdir=False):
         </article>
         """
 
-    index_html = f"""<!DOCTYPE html>
+    return f"""<!DOCTYPE html>
 <html lang="it">
 <head>
     <!-- Google tag (gtag.js) -->
@@ -674,16 +635,16 @@ def generate_blog_index(posts, is_subdir=False):
     <meta property="og:url" content="{SITE_URL}/blog.html">
     <meta property="og:site_name" content="Francesca Grandi | Mental Coach">
     <meta property="og:title" content="Blog – Crescita personale e mental coaching | Francesca Grandi">
-    <meta property="og:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e realizzare i tuoi obiettivi con il Metodo Grandi.">
-    <meta property="og:image" content="{SITE_URL}/Ritratto%20professionale%20tra%20tende%20morbide.png">
+    <meta property="og:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e allenare la disciplina mentale.">
+    <meta property="og:image" content="{SITE_URL}/francesca_hero.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Blog – Crescita personale e mental coaching | Francesca Grandi">
-    <meta name="twitter:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e realizzare i tuoi obiettivi con il Metodo Grandi.">
-    <meta name="twitter:image" content="{SITE_URL}/Ritratto%20professionale%20tra%20tende%20morbide.png">
+    <meta name="twitter:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e allenare la disciplina mentale.">
+    <meta name="twitter:image" content="{SITE_URL}/francesca_hero.jpg">
 
-    <!-- Dati Strutturati Schema.org (Blog) -->
+    <!-- Schema.org -->
     <script type="application/ld+json">
     {{
       "@context": "https://schema.org",
@@ -700,73 +661,29 @@ def generate_blog_index(posts, is_subdir=False):
     }}
     </script>
 
-    <!-- Fonts: Instrument Serif + Plus Jakarta Sans -->
+    <!-- Fonts: Montserrat + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=4">
-    <link rel="icon" type="image/png" href="{rel_root}mindset-queen-logo.png">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=6">
+    <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
 
-    <!-- HEADER & NAVIGATION -->
-    <header class="site-header" id="top">
-        <div class="container nav-container">
-            <a href="{rel_root}index.html" class="brand-logo" aria-label="Francesca Grandi Home">
-                <span class="brand-name">Francesca Grandi</span>
-                <span class="brand-tagline">Mental Coach</span>
-            </a>
-
-            <nav aria-label="Menu Principale">
-                <ul class="nav-menu">
-                    <li><a href="{rel_root}index.html" class="nav-link">Home</a></li>
-                    <li><a href="{rel_root}guida-gratuita.html" class="nav-link">Guida Gratuita</a></li>
-                    <li><a href="{rel_root}blog.html" class="nav-link active">Blog</a></li>
-                    <li><a href="{rel_root}contatti.html" class="nav-link">Contatti</a></li>
-                </ul>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="{rel_root}index.html#contatti-form" class="btn btn-primary btn-sm">
-                    <span>Prenota una chiacchierata gratuita</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </a>
-            </div>
-
-            <button class="mobile-toggle" aria-label="Apri menu di navigazione" aria-expanded="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            </button>
-        </div>
-    </header>
-
-    <!-- MOBILE DRAWER -->
-    <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
-        <ul class="mobile-links">
-            <li><a href="{rel_root}index.html">Home</a></li>
-            <li><a href="{rel_root}guida-gratuita.html">Guida Gratuita</a></li>
-            <li><a href="{rel_root}blog.html" class="active">Blog</a></li>
-            <li><a href="{rel_root}contatti.html">Contatti</a></li>
-        </ul>
-        <div style="margin-top: 2rem;">
-            <a href="{rel_root}index.html#contatti-form" class="btn btn-primary" style="width: 100%;">
-                <span>Prenota una chiacchierata gratuita</span>
-            </a>
-        </div>
-    </div>
+{render_header(rel_root, active_page="blog")}
 
     <main>
         <!-- HERO BLOG -->
         <section class="blog-hero">
             <div class="container container-narrow">
-                <span class="section-tag">RISORSE &amp; APPROFONDIMENTI</span>
+                <span class="eyebrow">Risorse &amp; approfondimenti</span>
                 <h1 class="blog-hero-title">
-                    Blog – Crescita personale e <br>
-                    <span class="serif-italic text-magenta">mental coaching.</span>
+                    Blog – Crescita personale e <span class="text-magenta">mental coaching.</span>
                 </h1>
                 <p class="blog-hero-desc">
-                    Uno spazio dedicato a chi desidera fare ordine nella testa, sciogliere la confusione e superare i blocchi interiori. Qui troverai riflessioni pratiche, strumenti di consapevolezza e strategie per trasformare le tue idee in azioni reali e costanti.
+                    Uno spazio diretto e concreto per chi vuole fare ordine nella testa, smontare i blocchi interiori e trasformare le intenzioni in disciplina e azioni reali.
                 </p>
             </div>
         </section>
@@ -775,14 +692,12 @@ def generate_blog_index(posts, is_subdir=False):
         <section class="blog-controls-section" aria-label="Filtri e ricerca articoli">
             <div class="container">
                 <div class="blog-controls-wrap">
-                    <!-- Barra di Ricerca Live -->
                     <div class="blog-search-box">
-                        <svg class="blog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        <input type="text" id="blogSearchInput" class="blog-search-input" placeholder="Cerca un argomento (es. overthinking, perfezionismo, paura, abitudini)..." aria-label="Cerca articoli nel blog">
+                        <svg class="blog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="blogSearchInput" class="blog-search-input" placeholder="Cerca un argomento (es. overthinking, perfezionismo, disciplina)..." aria-label="Cerca articoli nel blog">
                         <button type="button" id="blogSearchClear" class="blog-search-clear" aria-label="Cancella ricerca">&times;</button>
                     </div>
 
-                    <!-- Filtri per Categoria -->
                     <nav class="blog-categories-nav" aria-label="Filtra per categoria">
                         {pills_html}
                     </nav>
@@ -798,9 +713,7 @@ def generate_blog_index(posts, is_subdir=False):
                 <div class="blog-grid" id="blogGrid">
                     {cards_html}
 
-                    <!-- Empty State -->
                     <div class="blog-empty-state" id="blogEmptyState">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="48" height="48" style="color: var(--text-muted); margin: 0 auto 1rem;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                         <h3>Nessun articolo trovato</h3>
                         <p>Non ci sono articoli che corrispondono ai tuoi criteri di ricerca. Prova con una parola chiave diversa o seleziona "Tutti gli articoli".</p>
                         <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-sm" style="margin-top: 1.25rem;">
@@ -812,85 +725,30 @@ def generate_blog_index(posts, is_subdir=False):
         </section>
 
         <!-- CTA FINALE BLOG -->
-        <section class="final-cta-section">
-            <div class="container">
-                <div class="final-cta-box">
-                    <span class="section-tag section-tag-dark">IL TUO PUNTO DI SVOLTA</span>
-                    <h2 class="final-cta-title">
-                        Pronta a passare dalla teoria <br>
-                        <span class="serif-italic text-magenta">all'azione concreta?</span>
-                    </h2>
-                    <p class="final-cta-desc">
-                        Leggere è il primo passo per capire, ma il cambiamento reale avviene quando inizi ad applicare ciò che impari alle tue scelte quotidiane.
-                    </p>
-                    <div class="final-cta-actions">
-                        <a href="{rel_root}index.html#contatti-form" class="btn btn-primary" style="padding: 1.15rem 2.4rem;">
-                            <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                        </a>
-                        <span class="cta-note">20 minuti insieme, senza impegno, per capire dove sei bloccata.</span>
-                    </div>
+        <section class="blog-cta-band">
+            <div class="container container-narrow">
+                <span class="eyebrow">Coaching individuale</span>
+                <h2 class="section-heading">
+                    IL CAMBIAMENTO INIZIA DA UNA <span class="hl-magenta">DECISIONE.</span>
+                </h2>
+                <p class="section-lead">
+                    Leggere aiuta a capire, ma la svolta arriva quando inizi a lavorare concretamente sui tuoi schemi mentali e sulle tue azioni quotidiane.
+                </p>
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                    <a href="{rel_root}index.html#servizi" class="btn btn-primary">
+                        <span>SCOPRI I PERCORSI</span>
+                    </a>
+                    <a href="{rel_root}index.html#contatti" class="btn btn-outline">
+                        <span>CONTATTAMI</span>
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <h3>Francesca Grandi</h3>
-                    <div class="footer-motto">Fai ordine nella testa. Realizza i tuoi obiettivi.</div>
-                    <p class="footer-desc">
-                        Mental coaching individuale con il Metodo Grandi. Percorsi su misura per fare chiarezza, superare i blocchi interiori e passare all'azione con disciplina e serenità.
-                    </p>
-                </div>
+{render_footer(rel_root)}
 
-                <div class="footer-col">
-                    <h4>Navigazione</h4>
-                    <ul class="footer-links-list">
-                        <li><a href="{rel_root}index.html">Home</a></li>
-                        <li><a href="{rel_root}guida-gratuita.html">Guida Gratuita</a></li>
-                        <li><a href="{rel_root}blog.html">Blog</a></li>
-                        <li><a href="{rel_root}contatti.html">Contatti</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Connettiti</h4>
-                    <ul class="footer-links-list">
-                        <li><a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer">Instagram (@francescagrandicoach)</a></li>
-                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
-                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp Diretto</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 Francesca Grandi &bull; Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
-                <div class="footer-legal-links">
-                    <a href="{rel_root}privacy.html">Privacy Policy</a>
-                    <a href="{rel_root}privacy.html#cookie">Cookie Policy</a>
-                    <a href="{rel_root}contatti.html">Note Legali</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- COOKIE BANNER -->
-    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Informativa Cookie">
-        <h4>Questo sito rispetta la tua privacy</h4>
-        <p>Utilizziamo cookie tecnici per garantire il corretto funzionamento del sito e strumenti statistici anonimizzati per migliorare l'esperienza d'uso.</p>
-        <div class="cookie-actions">
-            <button class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
-            <button class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
-            <a href="{rel_root}privacy.html#cookie" style="font-size: 0.78rem; color: var(--text-inverse-muted); text-decoration: underline;">Maggiori info</a>
-        </div>
-    </div>
-
-    <!-- Script Base -->
-    <script src="{rel_root}brand.js?v=4"></script>
+    <script src="{rel_root}brand.js?v=11"></script>
 
     <!-- Client-side Blog Filtering & Search Engine -->
     <script>
@@ -905,7 +763,6 @@ def generate_blog_index(posts, is_subdir=False):
 
         let activeCategory = 'all';
 
-        // Check URL params on load (e.g. ?categoria=blocchi-mentali-overthinking)
         const params = new URLSearchParams(window.location.search);
         const urlCat = params.get('categoria');
         if (urlCat) {{
@@ -921,11 +778,7 @@ def generate_blog_index(posts, is_subdir=False):
             const query = searchInput.value.trim().toLowerCase();
             let visibleCount = 0;
 
-            if (query.length > 0) {{
-                clearBtn.style.display = 'block';
-            }} else {{
-                clearBtn.style.display = 'none';
-            }}
+            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
 
             cards.forEach(card => {{
                 const cardCat = card.getAttribute('data-category');
@@ -957,7 +810,6 @@ def generate_blog_index(posts, is_subdir=False):
             }}
         }}
 
-        // Pill clicks
         pills.forEach(pill => {{
             pill.addEventListener('click', () => {{
                 pills.forEach(p => p.classList.remove('active'));
@@ -967,17 +819,14 @@ def generate_blog_index(posts, is_subdir=False):
             }});
         }});
 
-        // Search input
         searchInput.addEventListener('input', filterArticles);
 
-        // Clear button
         clearBtn.addEventListener('click', () => {{
             searchInput.value = '';
             filterArticles();
             searchInput.focus();
         }});
 
-        // Reset button in empty state
         if (resetBtn) {{
             resetBtn.addEventListener('click', () => {{
                 searchInput.value = '';
@@ -988,14 +837,13 @@ def generate_blog_index(posts, is_subdir=False):
             }});
         }}
 
-        // Initial filter run
         filterArticles();
     }})();
     </script>
 </body>
 </html>
 """
-    return index_html
+
 
 def update_sitemap(posts):
     sitemap_path = os.path.join(BASE_DIR, 'sitemap.xml')
@@ -1003,10 +851,8 @@ def update_sitemap(posts):
 
     urls = [
         {"loc": f"{SITE_URL}/", "priority": "1.0", "changefreq": "weekly"},
-        {"loc": f"{SITE_URL}/guida-gratuita.html", "priority": "0.9", "changefreq": "monthly"},
         {"loc": f"{SITE_URL}/blog.html", "priority": "0.9", "changefreq": "weekly"},
-        {"loc": f"{SITE_URL}/contatti.html", "priority": "0.8", "changefreq": "monthly"},
-        {"loc": f"{SITE_URL}/privacy.html", "priority": "0.5", "changefreq": "monthly"}
+        {"loc": f"{SITE_URL}/privacy.html", "priority": "0.4", "changefreq": "monthly"}
     ]
 
     for p in posts:
@@ -1017,8 +863,10 @@ def update_sitemap(posts):
             "changefreq": "monthly"
         })
 
-    xml_lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    xml_lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    ]
     for u in urls:
         xml_lines.append('  <url>')
         xml_lines.append(f'    <loc>{u["loc"]}</loc>')
@@ -1032,11 +880,12 @@ def update_sitemap(posts):
         f.write('\n'.join(xml_lines) + '\n')
     print(f"Sitemap aggiornata con {len(urls)} URL.")
 
+
 def main():
     os.makedirs(POSTS_DIR, exist_ok=True)
     os.makedirs(BLOG_DIR, exist_ok=True)
 
-    post_files = glob.glob(os.path.join(POSTS_DIR, '*.md'))
+    post_files = sorted(glob.glob(os.path.join(POSTS_DIR, '*.md')))
     print(f"Trovati {len(post_files)} file Markdown in blog/posts/")
 
     parsed_posts = []
@@ -1050,7 +899,6 @@ def main():
         bodies.append(body_html)
         tocs.append(toc)
 
-    # Generate individual article HTML pages
     for i, post in enumerate(parsed_posts):
         out_filepath = os.path.join(BLOG_DIR, f"{post['slug']}.html")
         page_html = generate_article_page(post, bodies[i], tocs[i], parsed_posts)
@@ -1058,19 +906,18 @@ def main():
             f.write(page_html)
         print(f"Generato articolo: blog/{post['slug']}.html")
 
-    # Generate blog.html (root) and blog/index.html
     blog_index_html_root = generate_blog_index(parsed_posts, is_subdir=False)
     with open(os.path.join(BASE_DIR, 'blog.html'), 'w', encoding='utf-8') as f:
         f.write(blog_index_html_root)
-    
+
     blog_index_html_sub = generate_blog_index(parsed_posts, is_subdir=True)
     with open(os.path.join(BLOG_DIR, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(blog_index_html_sub)
     print("Generata pagina archivio blog.html e blog/index.html")
 
-    # Update sitemap
     update_sitemap(parsed_posts)
     print("Build completata con successo!")
+
 
 if __name__ == '__main__':
     main()

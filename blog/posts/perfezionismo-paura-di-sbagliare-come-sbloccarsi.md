@@ -52,7 +52,7 @@ Non puoi sentirti sicura di saper nuotare stando seduta a bordo vasca a leggere 
 
 ## 3 chiavi per sbloccarti e fare pace con l'imperfezione
 
-Se riconosci questa dinamica nella tua vita, ecco tre principi concreti che utilizziamo nel percorso **Metodo Grandi** per smantellare il perfezionismo e rimettere in moto l'azione:
+Se riconosci questa dinamica nella tua vita, ecco tre principi concreti che utilizzo nel mio lavoro di coaching individuale per smantellare il perfezionismo e rimettere in moto l'azione:
 
 ### 1. Abbassa la posta in gioco (La versione 1.0)
 Nessuna opera prima è un capolavoro. I più grandi successi sono nati da versioni grezze, migliorate nel tempo grazie al confronto con la realtà. Invece di puntare a un risultato impeccabile, chiediti: *"Qual è la versione minima ma dignitosa che posso portare a termine questa settimana?"*. Meglio fatto e imperfetto che perfetto e inesistente.
@@ -65,9 +65,9 @@ Il perfezionismo ama il tempo dilatato. Più tempo hai a disposizione, più dett
 
 ---
 
-## La concretezza del Metodo Grandi
+## La concretezza del coaching individuale
 
-Superare il perfezionismo non significa accontentarsi o lavorare male. Significa **imparare a fidarsi di sé stesse** e delle proprie fondamenta, senza aver bisogno della perfezione per sentirsi legittimate a esistere e ad avanzare.
+Superare il perfezionismo non significa accontentarsi o lavorare male. Significa **imparare a fidarsi di sé stessi** e delle proprie fondamenta, senza aver bisogno della perfezione per sentirsi legittimati a esistere e ad avanzare.
 
 Attraverso il Mental Coaching impari a:
 * Distinguere la cura autentica dei dettagli dall'autosabotaggio.

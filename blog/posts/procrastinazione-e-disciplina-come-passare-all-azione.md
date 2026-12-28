@@ -181,7 +181,7 @@ Perché a volte non abbiamo bisogno di un'altra lista di cose da fare. Abbiamo b
 
 ---
 
-## Dalle buone intenzioni alle azioni concrete: il Metodo Grandi
+## Dalle buone intenzioni alle azioni concrete: il percorso di coaching
 
 Se hai letto fin qui, probabilmente riconosci alcune di queste situazioni nella tua quotidianità.
 Magari hai tanti progetti, desideri cambiare qualcosa nella tua vita oppure senti che potresti fare molto di più, ma continui a rimanere fermo.
@@ -192,7 +192,7 @@ Se fosse arrivato il momento di comprendere cosa ti impedisce davvero di passare
 
 Nel mio lavoro di Mental Coach accompagno persone che si sentono bloccate, confuse o insoddisfatte della propria situazione a fare ordine nella propria testa e ritrovare una direzione.
 
-Attraverso il Metodo Grandi lavoriamo su aspetti come:
+Nel mio lavoro di coaching individuale lavoriamo su aspetti come:
 * **Consapevolezza:** comprendere meglio la propria situazione, riconoscere i comportamenti ricorrenti e individuare ciò che si desidera davvero.
 * **Mentalità:** riconoscere i blocchi interiori, le paure e le convinzioni che possono ostacolare le proprie decisioni.
 * **Fiducia in se stessi:** imparare a prendere decisioni senza aspettare continuamente conferme esterne o la certezza assoluta di riuscire.

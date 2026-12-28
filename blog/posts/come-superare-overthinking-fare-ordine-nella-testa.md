@@ -16,7 +16,7 @@ Quando viviamo un periodo di cambiamento o quando sentiamo che la nostra vita at
 
 Crediamo di stare pianificando. In realtà stiamo solo **rimuginando**.
 
-Nel mio lavoro di Mental Coach con il **Metodo Grandi**, incontro costantemente persone piene di risorse, talento e voglia di fare, che restano però intrappolate in questa spirale invisibile. L'overthinking è uno dei blocchi mentali più subdoli perché indossa la maschera della riflessione responsabile, ma il suo unico risultato è l'immobilità.
+Nel mio lavoro di Mental Coach incontro costantemente persone piene di risorse, talento e voglia di fare, che restano però intrappolate in questa spirale invisibile. L'overthinking è uno dei blocchi mentali più subdoli perché indossa la maschera della riflessione responsabile, ma il suo unico risultato è l'immobilità.
 
 ---
 

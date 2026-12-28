@@ -23,16 +23,16 @@
     <meta property="og:url" content="https://www.francescagrandi.it/blog.html">
     <meta property="og:site_name" content="Francesca Grandi | Mental Coach">
     <meta property="og:title" content="Blog – Crescita personale e mental coaching | Francesca Grandi">
-    <meta property="og:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e realizzare i tuoi obiettivi con il Metodo Grandi.">
-    <meta property="og:image" content="https://www.francescagrandi.it/Ritratto%20professionale%20tra%20tende%20morbide.png">
+    <meta property="og:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e allenare la disciplina mentale.">
+    <meta property="og:image" content="https://www.francescagrandi.it/francesca_hero.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Blog – Crescita personale e mental coaching | Francesca Grandi">
-    <meta name="twitter:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e realizzare i tuoi obiettivi con il Metodo Grandi.">
-    <meta name="twitter:image" content="https://www.francescagrandi.it/Ritratto%20professionale%20tra%20tende%20morbide.png">
+    <meta name="twitter:description" content="Spunti concreti per fare ordine nella testa, superare i blocchi interiori e allenare la disciplina mentale.">
+    <meta name="twitter:image" content="https://www.francescagrandi.it/francesca_hero.jpg">
 
-    <!-- Dati Strutturati Schema.org (Blog) -->
+    <!-- Schema.org -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -49,14 +49,14 @@
     }
     </script>
 
-    <!-- Fonts: Instrument Serif + Plus Jakarta Sans -->
+    <!-- Fonts: Montserrat + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="brand.css?v=4">
-    <link rel="icon" type="image/png" href="mindset-queen-logo.png">
+    <link rel="stylesheet" href="brand.css?v=6">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Montserrat,sans-serif' font-weight='900' font-size='28' fill='%23FFFFFF'%3EFG%3C/text%3E%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23E6007E'/%3E%3C/svg%3E">
 </head>
 <body>
 
@@ -68,24 +68,21 @@
                 <span class="brand-tagline">Mental Coach</span>
             </a>
 
-            <nav aria-label="Menu Principale">
-                <ul class="nav-menu">
-                    <li><a href="index.html" class="nav-link">Home</a></li>
-                    <li><a href="guida-gratuita.html" class="nav-link">Guida Gratuita</a></li>
-                    <li><a href="blog.html" class="nav-link active">Blog</a></li>
-                    <li><a href="contatti.html" class="nav-link">Contatti</a></li>
-                </ul>
-            </nav>
+            <div class="nav-right">
+                <nav aria-label="Menu Principale">
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="blog.html" class="nav-link active">Blog</a></li>
+                    </ul>
+                </nav>
 
-            <div class="nav-actions">
-                <a href="index.html#contatti-form" class="btn btn-primary btn-sm">
-                    <span>Prenota una chiacchierata gratuita</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                <a href="index.html#contatti" class="btn btn-primary btn-sm">
+                    <span>Contattami</span>
                 </a>
             </div>
 
-            <button class="mobile-toggle" aria-label="Apri menu di navigazione" aria-expanded="false">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <button class="mobile-toggle" type="button" aria-label="Apri menu di navigazione" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
             </button>
         </div>
     </header>
@@ -93,14 +90,12 @@
     <!-- MOBILE DRAWER -->
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="guida-gratuita.html">Guida Gratuita</a></li>
+            <li><a href="index.html" class="">Home</a></li>
             <li><a href="blog.html" class="active">Blog</a></li>
-            <li><a href="contatti.html">Contatti</a></li>
         </ul>
-        <div style="margin-top: 2rem;">
-            <a href="index.html#contatti-form" class="btn btn-primary" style="width: 100%;">
-                <span>Prenota una chiacchierata gratuita</span>
+        <div>
+            <a href="index.html#contatti" class="btn btn-primary" style="width: 100%;">
+                <span>Contattami</span>
             </a>
         </div>
     </div>
@@ -109,13 +104,12 @@
         <!-- HERO BLOG -->
         <section class="blog-hero">
             <div class="container container-narrow">
-                <span class="section-tag">RISORSE &amp; APPROFONDIMENTI</span>
+                <span class="eyebrow">Risorse &amp; approfondimenti</span>
                 <h1 class="blog-hero-title">
-                    Blog – Crescita personale e <br>
-                    <span class="serif-italic text-magenta">mental coaching.</span>
+                    Blog – Crescita personale e <span class="text-magenta">mental coaching.</span>
                 </h1>
                 <p class="blog-hero-desc">
-                    Uno spazio dedicato a chi desidera fare ordine nella testa, sciogliere la confusione e superare i blocchi interiori. Qui troverai riflessioni pratiche, strumenti di consapevolezza e strategie per trasformare le tue idee in azioni reali e costanti.
+                    Uno spazio diretto e concreto per chi vuole fare ordine nella testa, smontare i blocchi interiori e trasformare le intenzioni in disciplina e azioni reali.
                 </p>
             </div>
         </section>
@@ -124,14 +118,12 @@
         <section class="blog-controls-section" aria-label="Filtri e ricerca articoli">
             <div class="container">
                 <div class="blog-controls-wrap">
-                    <!-- Barra di Ricerca Live -->
                     <div class="blog-search-box">
-                        <svg class="blog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        <input type="text" id="blogSearchInput" class="blog-search-input" placeholder="Cerca un argomento (es. overthinking, perfezionismo, paura, abitudini)..." aria-label="Cerca articoli nel blog">
+                        <svg class="blog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="blogSearchInput" class="blog-search-input" placeholder="Cerca un argomento (es. overthinking, perfezionismo, disciplina)..." aria-label="Cerca articoli nel blog">
                         <button type="button" id="blogSearchClear" class="blog-search-clear" aria-label="Cancella ricerca">&times;</button>
                     </div>
 
-                    <!-- Filtri per Categoria -->
                     <nav class="blog-categories-nav" aria-label="Filtra per categoria">
                         <button type="button" class="category-pill active" data-category="all">Tutti gli articoli</button>
 <button type="button" class="category-pill" data-category="blocchi-mentali-e-overthinking">Blocchi mentali e overthinking</button>
@@ -153,8 +145,7 @@
             <div class="container">
                 <div class="blog-grid" id="blogGrid">
                     
-        <article class="blog-card blog-card-textonly" data-category="procrastinazione-motivazione-e-disciplina" data-title="come smettere di procrastinare e passare all'azione" data-desc="rimandi continuamente ciò che vorresti fare? scopri perché procrastini, come superare i blocchi mentali e costruire una disciplina gentile per raggiungere i tuoi obiettivi." data-keywords="come smettere di procrastinare, procrastinazione, disciplina gentile, paura di fallire, come trovare la motivazione, difficoltà a iniziare, passare all'azione">
-            
+        <article class="blog-card" data-category="procrastinazione-motivazione-e-disciplina" data-title="come smettere di procrastinare e passare all'azione" data-desc="rimandi continuamente ciò che vorresti fare? scopri perché procrastini, come superare i blocchi mentali e costruire una disciplina gentile per raggiungere i tuoi obiettivi." data-keywords="come smettere di procrastinare, procrastinazione, disciplina gentile, paura di fallire, come trovare la motivazione, difficoltà a iniziare, passare all'azione">
             <div class="blog-card-body">
                 <span class="blog-card-badge-inline">Procrastinazione, motivazione e disciplina</span>
                 <div class="blog-card-meta">
@@ -173,8 +164,7 @@
             </div>
         </article>
         
-        <article class="blog-card blog-card-textonly" data-category="perfezionismo-e-paura-di-sbagliare" data-title="perfezionismo e paura di sbagliare: la trappola del momento perfetto e come uscirne" data-desc="il perfezionismo non è ricerca dell'eccellenza, ma paura mascherata del giudizio altrui. scopri perché aspettare il momento perfetto ti blocca e come fare pace con l'errore." data-keywords="perfezionismo, paura di sbagliare, momento perfetto, blocchi emotivi, insicurezza, crescita personale, mental coach">
-            
+        <article class="blog-card" data-category="perfezionismo-e-paura-di-sbagliare" data-title="perfezionismo e paura di sbagliare: la trappola del momento perfetto e come uscirne" data-desc="il perfezionismo non è ricerca dell'eccellenza, ma paura mascherata del giudizio altrui. scopri perché aspettare il momento perfetto ti blocca e come fare pace con l'errore." data-keywords="perfezionismo, paura di sbagliare, momento perfetto, blocchi emotivi, insicurezza, crescita personale, mental coach">
             <div class="blog-card-body">
                 <span class="blog-card-badge-inline">Perfezionismo e paura di sbagliare</span>
                 <div class="blog-card-meta">
@@ -193,8 +183,7 @@
             </div>
         </article>
         
-        <article class="blog-card blog-card-textonly" data-category="blocchi-mentali-e-overthinking" data-title="come superare l'overthinking: 4 passi per fare ordine nella testa e smettere di rimuginare" data-desc="ti capita di passare ore a rimuginare su ogni scelta senza mai muovere un passo? scopri cos'è davvero l'overthinking e i 4 passi pratici per fare chiarezza mentale." data-keywords="overthinking, blocchi mentali, fare ordine mentale, chiarezza mentale, rimuginio, mental coaching">
-            
+        <article class="blog-card" data-category="blocchi-mentali-e-overthinking" data-title="come superare l'overthinking: 4 passi per fare ordine nella testa e smettere di rimuginare" data-desc="ti capita di passare ore a rimuginare su ogni scelta senza mai muovere un passo? scopri cos'è davvero l'overthinking e i 4 passi pratici per fare chiarezza mentale." data-keywords="overthinking, blocchi mentali, fare ordine mentale, chiarezza mentale, rimuginio, mental coaching">
             <div class="blog-card-body">
                 <span class="blog-card-badge-inline">Blocchi mentali e overthinking</span>
                 <div class="blog-card-meta">
@@ -214,9 +203,7 @@
         </article>
         
 
-                    <!-- Empty State -->
                     <div class="blog-empty-state" id="blogEmptyState">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="48" height="48" style="color: var(--text-muted); margin: 0 auto 1rem;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
                         <h3>Nessun articolo trovato</h3>
                         <p>Non ci sono articoli che corrispondono ai tuoi criteri di ricerca. Prova con una parola chiave diversa o seleziona "Tutti gli articoli".</p>
                         <button type="button" id="resetFiltersBtn" class="btn btn-outline btn-sm" style="margin-top: 1.25rem;">
@@ -228,24 +215,22 @@
         </section>
 
         <!-- CTA FINALE BLOG -->
-        <section class="final-cta-section">
-            <div class="container">
-                <div class="final-cta-box">
-                    <span class="section-tag section-tag-dark">IL TUO PUNTO DI SVOLTA</span>
-                    <h2 class="final-cta-title">
-                        Pronta a passare dalla teoria <br>
-                        <span class="serif-italic text-magenta">all'azione concreta?</span>
-                    </h2>
-                    <p class="final-cta-desc">
-                        Leggere è il primo passo per capire, ma il cambiamento reale avviene quando inizi ad applicare ciò che impari alle tue scelte quotidiane.
-                    </p>
-                    <div class="final-cta-actions">
-                        <a href="index.html#contatti-form" class="btn btn-primary" style="padding: 1.15rem 2.4rem;">
-                            <span>PRENOTA UNA CHIACCHIERATA CONOSCITIVA GRATUITA</span>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                        </a>
-                        <span class="cta-note">20 minuti insieme, senza impegno, per capire dove sei bloccata.</span>
-                    </div>
+        <section class="blog-cta-band">
+            <div class="container container-narrow">
+                <span class="eyebrow">Coaching individuale</span>
+                <h2 class="section-heading">
+                    IL CAMBIAMENTO INIZIA DA UNA <span class="hl-magenta">DECISIONE.</span>
+                </h2>
+                <p class="section-lead">
+                    Leggere aiuta a capire, ma la svolta arriva quando inizi a lavorare concretamente sui tuoi schemi mentali e sulle tue azioni quotidiane.
+                </p>
+                <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+                    <a href="index.html#servizi" class="btn btn-primary">
+                        <span>SCOPRI I PERCORSI</span>
+                    </a>
+                    <a href="index.html#contatti" class="btn btn-outline">
+                        <span>CONTATTAMI</span>
+                    </a>
                 </div>
             </div>
         </section>
@@ -257,9 +242,9 @@
             <div class="footer-top">
                 <div class="footer-brand">
                     <h3>Francesca Grandi</h3>
-                    <div class="footer-motto">Fai ordine nella testa. Realizza i tuoi obiettivi.</div>
+                    <div class="footer-brand-role">Mental Coach</div>
                     <p class="footer-desc">
-                        Mental coaching individuale con il Metodo Grandi. Percorsi su misura per fare chiarezza, superare i blocchi interiori e passare all'azione con disciplina e serenità.
+                        Coaching individuale per liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale per vivere secondo le tue regole.
                     </p>
                 </div>
 
@@ -267,9 +252,8 @@
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="index.html">Home</a></li>
-                        <li><a href="guida-gratuita.html">Guida Gratuita</a></li>
                         <li><a href="blog.html">Blog</a></li>
-                        <li><a href="contatti.html">Contatti</a></li>
+                        <li><a href="index.html#contatti">Contattami</a></li>
                     </ul>
                 </div>
 
@@ -284,11 +268,10 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Francesca Grandi &bull; Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
+                <p>&copy; 2026 Francesca Grandi · Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
                 <div class="footer-legal-links">
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="privacy.html#cookie">Cookie Policy</a>
-                    <a href="contatti.html">Note Legali</a>
                 </div>
             </div>
         </div>
@@ -299,14 +282,13 @@
         <h4>Questo sito rispetta la tua privacy</h4>
         <p>Utilizziamo cookie tecnici per garantire il corretto funzionamento del sito e strumenti statistici anonimizzati per migliorare l'esperienza d'uso.</p>
         <div class="cookie-actions">
-            <button class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
-            <button class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
-            <a href="privacy.html#cookie" style="font-size: 0.78rem; color: var(--text-inverse-muted); text-decoration: underline;">Maggiori info</a>
+            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
+            <button type="button" class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
+            <a href="privacy.html#cookie" style="font-size: 0.78rem; color: var(--grey-light); text-decoration: underline;">Maggiori info</a>
         </div>
     </div>
 
-    <!-- Script Base -->
-    <script src="brand.js?v=4"></script>
+    <script src="brand.js?v=11"></script>
 
     <!-- Client-side Blog Filtering & Search Engine -->
     <script>
@@ -321,7 +303,6 @@
 
         let activeCategory = 'all';
 
-        // Check URL params on load (e.g. ?categoria=blocchi-mentali-overthinking)
         const params = new URLSearchParams(window.location.search);
         const urlCat = params.get('categoria');
         if (urlCat) {
@@ -337,11 +318,7 @@
             const query = searchInput.value.trim().toLowerCase();
             let visibleCount = 0;
 
-            if (query.length > 0) {
-                clearBtn.style.display = 'block';
-            } else {
-                clearBtn.style.display = 'none';
-            }
+            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
 
             cards.forEach(card => {
                 const cardCat = card.getAttribute('data-category');
@@ -373,7 +350,6 @@
             }
         }
 
-        // Pill clicks
         pills.forEach(pill => {
             pill.addEventListener('click', () => {
                 pills.forEach(p => p.classList.remove('active'));
@@ -383,17 +359,14 @@
             });
         });
 
-        // Search input
         searchInput.addEventListener('input', filterArticles);
 
-        // Clear button
         clearBtn.addEventListener('click', () => {
             searchInput.value = '';
             filterArticles();
             searchInput.focus();
         });
 
-        // Reset button in empty state
         if (resetBtn) {
             resetBtn.addEventListener('click', () => {
                 searchInput.value = '';
@@ -404,7 +377,6 @@
             });
         }
 
-        // Initial filter run
         filterArticles();
     })();
     </script>
