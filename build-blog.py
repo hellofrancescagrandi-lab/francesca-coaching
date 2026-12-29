@@ -280,6 +280,11 @@ def render_footer(rel_root):
                     <p class="footer-desc">
                         Lavoro sulla parte mentale per aiutarti a restare visibile e costante nel tuo progetto, senza farti bloccare da giudizio, confronto e perfezionismo.
                     </p>
+                    <div class="footer-legal-meta">
+                        <span><strong>Sede / Domicilio fiscale:</strong> Novara (NO), Piemonte, Italia</span>
+                        <span><strong>P.IVA:</strong> 02861070031 &middot; <strong>Email:</strong> <a href="mailto:hello.francescagrandi@gmail.com">hello.francescagrandi@gmail.com</a></span>
+                        <span class="footer-law-note">Professione esercitata ai sensi della legge 14 gennaio 2013, n. 4 (G.U. n. 22 del 26-1-2013).</span>
+                    </div>
                 </div>
 
                 <div class="footer-col">
@@ -303,12 +308,17 @@ def render_footer(rel_root):
                 </div>
             </div>
 
+            <div class="footer-disclaimer">
+                Il mental coaching non costituisce attività medica, sanitaria, psicologica o psicoterapeutica. Non effettua diagnosi, non cura patologie né sostituisce il parere di un medico o di uno psicologo iscritto all'albo. I percorsi non garantiscono risultati specifici o misurabili.
+            </div>
+
             <div class="footer-bottom">
-                <p>&copy; <span class="js-current-year">2026</span> Francesca Grandi — Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
+                <p>&copy; <span class="js-current-year">2026</span> Francesca Grandi — Mental Coach. Tutti i diritti riservati.</p>
                 <div class="footer-legal-links">
                     <a href="{rel_root}privacy.html">Privacy Policy</a>
                     <a href="{rel_root}privacy.html#cookie">Cookie Policy</a>
-                    <button type="button" class="footer-cookie-btn" data-open-cookie-preferences>Preferenze cookie</button>
+                    <a href="{rel_root}termini.html">Termini e Condizioni</a>
+                    <button type="button" class="footer-cookie-btn" data-open-cookie-preferences onclick="window.openCookiePreferences && window.openCookiePreferences()">Preferenze cookie</button>
                 </div>
             </div>
         </div>
@@ -486,7 +496,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=11">
+    <link rel="stylesheet" href="../brand.css?v=12">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -652,7 +662,7 @@ def generate_blog_index(posts, is_subdir=False):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=11">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=12">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
