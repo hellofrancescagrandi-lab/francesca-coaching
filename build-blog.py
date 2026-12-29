@@ -489,13 +489,8 @@ def generate_article_page(post, body_html, toc, all_posts):
     {json.dumps(schema_breadcrumb, ensure_ascii=False, indent=2)}
     </script>
 
-    <!-- Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=9">
+    <link rel="stylesheet" href="../brand.css?v=10">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -668,13 +663,8 @@ def generate_blog_index(posts, is_subdir=False):
     }}
     </script>
 
-    <!-- Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=9">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=10">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
