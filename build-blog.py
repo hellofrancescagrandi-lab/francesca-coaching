@@ -308,6 +308,7 @@ def render_footer(rel_root):
                 <div class="footer-legal-links">
                     <a href="{rel_root}privacy.html">Privacy Policy</a>
                     <a href="{rel_root}privacy.html#cookie">Cookie Policy</a>
+                    <button type="button" class="footer-cookie-btn" data-open-cookie-preferences>Preferenze cookie</button>
                 </div>
             </div>
         </div>
@@ -315,13 +316,16 @@ def render_footer(rel_root):
 
     <!-- COOKIE BANNER -->
     <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa Cookie">
-        <h4>Cookie e Privacy</h4>
-        <p>Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso, cookie statistici per migliorare l’esperienza di navigazione.</p>
+        <div class="cookie-banner-header">
+            <h4>Cookie e Privacy</h4>
+            <button type="button" class="cookie-close-btn" id="closeCookies" aria-label="Chiudi e rifiuta cookie non necessari">&times;</button>
+        </div>
+        <p>Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso esplicito, cookie statistici (Google Analytics 4). Puoi accettare, rifiutare o chiudere tramite la X per continuare con i soli cookie tecnici.</p>
         <div class="cookie-actions">
             <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
             <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
-            <a href="{rel_root}privacy.html#cookie" class="cookie-policy-link">Cookie Policy</a>
         </div>
+        <a href="{rel_root}privacy.html#cookie" class="cookie-policy-link">Leggi la Cookie Policy</a>
     </div>"""
 
 
@@ -445,14 +449,6 @@ def generate_article_page(post, body_html, toc, all_posts):
     return f"""<!DOCTYPE html>
 <html lang="it">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEPES2CTFW"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag("js", new Date());
-      gtag("config", "G-VEPES2CTFW");
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="p:domain_verify" content="1c009dc2ecd5c06d8b2d73465774e7c8"/>
@@ -490,7 +486,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=10">
+    <link rel="stylesheet" href="../brand.css?v=11">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -572,7 +568,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
 {render_footer("../")}
 
-    <script src="../brand.js?v=12"></script>
+    <script src="../brand.js?v=13"></script>
 </body>
 </html>
 """
@@ -615,14 +611,6 @@ def generate_blog_index(posts, is_subdir=False):
     return f"""<!DOCTYPE html>
 <html lang="it">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEPES2CTFW"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){{dataLayer.push(arguments);}}
-      gtag("js", new Date());
-      gtag("config", "G-VEPES2CTFW");
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="p:domain_verify" content="1c009dc2ecd5c06d8b2d73465774e7c8"/>
@@ -664,7 +652,7 @@ def generate_blog_index(posts, is_subdir=False):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=10">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=11">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
@@ -745,7 +733,7 @@ def generate_blog_index(posts, is_subdir=False):
 
 {render_footer(rel_root)}
 
-    <script src="{rel_root}brand.js?v=12"></script>
+    <script src="{rel_root}brand.js?v=13"></script>
 
     <!-- Client-side Blog Filtering & Search Engine -->
     <script>
