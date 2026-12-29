@@ -1,0 +1,7 @@
+# Local archive (never deployed to GitHub Pages)
+_archive/
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
