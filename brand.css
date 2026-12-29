@@ -161,13 +161,6 @@ button, input, textarea {
     transform: none;
 }
 
-.work-section .eyebrow,
-.service-card-elite .service-badge-elite,
-.premium-bespoke-badge,
-.article-coach-section .eyebrow {
-    color: var(--apple-blue-on-dark);
-}
-
 .work-section .hl-magenta,
 .work-section .text-magenta {
     color: var(--grey-on-dark);
@@ -1100,6 +1093,19 @@ button, input, textarea {
     min-width: 210px;
     padding: 1.02rem 2.2rem;
     font-size: 0.92rem;
+}
+
+/* Riquadro blu colorato per evidenziare le scritte blu su sfondo nero */
+.work-section .eyebrow,
+.service-card-elite .service-badge-elite,
+.premium-bespoke-card .premium-bespoke-badge,
+.article-coach-section .eyebrow {
+    display: inline-block;
+    color: #5EB0FF;
+    background-color: rgba(0, 102, 204, 0.26);
+    border: 1px solid rgba(41, 151, 255, 0.6);
+    border-radius: 6px;
+    padding: 0.34rem 0.8rem;
 }
 
 /* ==========================================================================
