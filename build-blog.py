@@ -20,10 +20,9 @@ BLOG_DIR = os.path.join(BASE_DIR, 'blog')
 SITE_URL = 'https://www.francescagrandi.it'
 FAVICON_DATA_URI = (
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-    "%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E"
-    "%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' "
-    "font-family='Montserrat,sans-serif' font-weight='900' font-size='28' fill='%23FFFFFF'%3EFG%3C/text%3E"
-    "%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23E6007E'/%3E%3C/svg%3E"
+    "%3Crect width='64' height='64' rx='14' fill='%231D1D1F'/%3E"
+    "%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' "
+    "font-family='Inter,sans-serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EFG%3C/text%3E%3C/svg%3E"
 )
 
 CATEGORIES = [
@@ -127,10 +126,10 @@ def markdown_to_html(md_text):
                 continue
             if not in_table:
                 in_table = True
-                header_cells = ''.join([f'<th style="text-align:left;padding:0.85rem 1rem;border-bottom:2px solid #E6007E;color:#FFFFFF;font-family:Montserrat,sans-serif;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.06em;">{apply_inline_md(c)}</th>' for c in cells])
-                parsed_lines.append(f'<div style="overflow-x:auto;margin:2rem 0;"><table style="width:100%;border-collapse:collapse;background:#111111;border:1px solid rgba(255,255,255,0.12);"><thead><tr>{header_cells}</tr></thead><tbody>')
+                header_cells = ''.join([f'<th>{apply_inline_md(c)}</th>' for c in cells])
+                parsed_lines.append(f'<div style="overflow-x:auto;margin:2rem 0;"><table><thead><tr>{header_cells}</tr></thead><tbody>')
             else:
-                row_cells = ''.join([f'<td style="padding:0.85rem 1rem;border-bottom:1px solid rgba(255,255,255,0.1);color:#DCDCDC;font-size:0.95rem;">{apply_inline_md(c)}</td>' for c in cells])
+                row_cells = ''.join([f'<td>{apply_inline_md(c)}</td>' for c in cells])
                 parsed_lines.append(f'<tr>{row_cells}</tr>')
             i += 1
             continue
@@ -277,7 +276,7 @@ def render_footer(rel_root):
             <div class="footer-top">
                 <div class="footer-brand">
                     <h3>Francesca Grandi — Mental Coach</h3>
-                    <div class="footer-brand-role">Mental Coach per donne con un progetto</div>
+                    <div class="footer-brand-role">Mental Coach per chi ha un progetto o un business</div>
                     <p class="footer-desc">
                         Lavoro sulla parte mentale per aiutarti a restare visibile e costante nel tuo progetto, senza farti bloccare da giudizio, confronto e perfezionismo.
                     </p>
@@ -321,7 +320,7 @@ def render_footer(rel_root):
         <div class="cookie-actions">
             <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
             <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
-            <a href="{rel_root}privacy.html#cookie" style="font-size: 0.8rem; color: var(--grey-light); text-decoration: underline;">Cookie Policy</a>
+            <a href="{rel_root}privacy.html#cookie" class="cookie-policy-link">Cookie Policy</a>
         </div>
     </div>"""
 
@@ -490,13 +489,13 @@ def generate_article_page(post, body_html, toc, all_posts):
     {json.dumps(schema_breadcrumb, ensure_ascii=False, indent=2)}
     </script>
 
-    <!-- Fonts: Montserrat + Inter -->
+    <!-- Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=7">
+    <link rel="stylesheet" href="../brand.css?v=9">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -563,9 +562,9 @@ def generate_article_page(post, body_html, toc, all_posts):
                         <h4>Francesca Grandi</h4>
                         <div class="article-author-role">Mental Coach</div>
                         <p class="article-author-bio">
-                            Aiuto donne con un progetto o un business a esporsi online con più sicurezza e costanza, senza farsi bloccare da giudizio, confronto e paura di non essere abbastanza.
+                            Aiuto chi ha un progetto o un business a esporsi online con più sicurezza e costanza, senza farsi bloccare da giudizio, confronto e paura di non essere abbastanza.
                         </p>
-                        <a href="../index.html#chi-sono" style="color: var(--magenta); font-weight: 700; font-size: 0.88rem; display: inline-block; margin-top: 0.5rem;">
+                        <a href="../index.html#chi-sono" class="article-author-link">
                             Scopri chi sono &rarr;
                         </a>
                     </div>
@@ -669,13 +668,13 @@ def generate_blog_index(posts, is_subdir=False):
     }}
     </script>
 
-    <!-- Fonts: Montserrat + Inter -->
+    <!-- Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=7">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=9">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>

@@ -5,12 +5,12 @@ slug: "perfezionismo-paura-di-sbagliare-come-sbloccarsi"
 date: "2026-11-29"
 category: "Perfezionismo e paura di sbagliare"
 description: "Il perfezionismo non è ricerca dell'eccellenza, ma paura mascherata del giudizio altrui. Scopri perché aspettare il momento perfetto ti blocca e come fare pace con l'errore."
-lead: "Quante volte ti sei detta 'partirò quando sarò davvero pronta', 'devo solo fare un altro corso', 'non è ancora abbastanza buono'? Il perfezionismo sembra una virtù, ma in realtà è il freno a mano tirato che sabota i tuoi progetti migliori."
+lead: "Quante volte ti sei detto 'partirò quando sarò davvero pronto', 'devo solo fare un altro corso', 'non è ancora abbastanza buono'? Il perfezionismo sembra una virtù, ma in realtà è il freno a mano tirato che sabota i tuoi progetti migliori."
 keywords: "perfezionismo, paura di sbagliare, momento perfetto, blocchi emotivi, insicurezza, crescita personale, mental coach"
 read_time: "5 min di lettura"
 ---
 
-C'è una bugia rassicurante che molte persone si ripetono per anni: *"Sono fatta così, sono un'eterna perfezionista"*. 
+C'è una bugia rassicurante che molte persone si ripetono per anni: *"Sono fatto così, sono un eterno perfezionista"*. 
 
 Lo diciamo spesso con un misto di rassegnazione e sottile orgoglio, come se fosse la prova inconfutabile di quanto teniamo alle cose ben fatte. Ma se guardi da vicino i risultati concreti che questo atteggiamento produce nella tua quotidianità, scoprirai una realtà molto diversa:
 * Progetti rimasti per mesi in una cartella del computer senza mai vedere la luce.
@@ -42,11 +42,11 @@ Quante volte hai aspettato che tutti i tasselli fossero perfettamente al loro po
 * *"Quando i bambini saranno più grandi..."*
 * *"Quando avrò completato anche questo master..."*
 * *"Quando avrò più soldi da parte..."*
-* *"Quando mi sentirò sicura al 100%..."*
+* *"Quando mi sentirò sicuro al 100%..."*
 
 La verità scomoda è che **il momento perfetto non arriverà mai**. La vita reale è per definizione imprevedibile, caotica e in continuo mutamento. La sicurezza interiore non è un prerequisito per agire: è una conseguenza dell'azione.
 
-Non puoi sentirti sicura di saper nuotare stando seduta a bordo vasca a leggere manuali di nuoto. Devi entrare in acqua, accettare di bere qualche goccia e imparare a galleggiare bracciata dopo bracciata.
+Non puoi sentirti sicuro di saper nuotare stando seduto a bordo vasca a leggere manuali di nuoto. Devi entrare in acqua, accettare di bere qualche goccia e imparare a galleggiare bracciata dopo bracciata.
 
 ---
 
