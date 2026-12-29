@@ -496,7 +496,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=12">
+    <link rel="stylesheet" href="../brand.css?v=13">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -662,7 +662,7 @@ def generate_blog_index(posts, is_subdir=False):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=12">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=13">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
@@ -847,7 +847,8 @@ def update_sitemap(posts):
     urls = [
         {"loc": f"{SITE_URL}/", "priority": "1.0", "changefreq": "weekly"},
         {"loc": f"{SITE_URL}/blog.html", "priority": "0.9", "changefreq": "weekly"},
-        {"loc": f"{SITE_URL}/privacy.html", "priority": "0.4", "changefreq": "monthly"}
+        {"loc": f"{SITE_URL}/privacy.html", "priority": "0.4", "changefreq": "monthly"},
+        {"loc": f"{SITE_URL}/termini.html", "priority": "0.4", "changefreq": "monthly"}
     ]
 
     for p in posts:
