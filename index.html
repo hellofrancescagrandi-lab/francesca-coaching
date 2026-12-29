@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEPES2CTFW"></script>
+    <!-- Google tag (gtag.js) con Consent Mode -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VEPES2CTFW"></script>
+    <script>
       gtag("js", new Date());
-
       gtag("config", "G-VEPES2CTFW");
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="p:domain_verify" content="1c009dc2ecd5c06d8b2d73465774e7c8"/>
-    <title>Francesca Grandi | Mental Coach</title>
-    <meta name="description" content="Francesca Grandi, Mental Coach. Ti aiuto a liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale per vivere secondo le tue regole.">
+    <title>Francesca Grandi | Mental Coach per donne con un progetto</title>
+    <meta name="description" content="Aiuto donne con un progetto o un business a farsi conoscere online senza mollare dopo 2 giorni, lavorando su giudizio, confronto, perfezionismo e costanza.">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://www.francescagrandi.it/">
 
@@ -23,14 +30,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.francescagrandi.it/">
     <meta property="og:site_name" content="Francesca Grandi | Mental Coach">
-    <meta property="og:title" content="Francesca Grandi | Mental Coach">
-    <meta property="og:description" content="Ti aiuto a liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale necessaria per vivere secondo le tue regole.">
+    <meta property="og:title" content="Francesca Grandi | Mental Coach per donne con un progetto">
+    <meta property="og:description" content="Aiuto donne con un progetto o un business a farsi conoscere online senza mollare dopo 2 giorni, lavorando su giudizio, confronto, perfezionismo e costanza.">
     <meta property="og:image" content="https://www.francescagrandi.it/foto-profilo.jpg">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Francesca Grandi | Mental Coach">
-    <meta name="twitter:description" content="Ti aiuto a liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale necessaria per vivere secondo le tue regole.">
+    <meta name="twitter:title" content="Francesca Grandi | Mental Coach per donne con un progetto">
+    <meta name="twitter:description" content="Aiuto donne con un progetto o un business a farsi conoscere online senza mollare dopo 2 giorni, lavorando su giudizio, confronto, perfezionismo e costanza.">
     <meta name="twitter:image" content="https://www.francescagrandi.it/foto-profilo.jpg">
 
     <!-- Dati Strutturati Schema.org -->
@@ -43,7 +50,7 @@
           "@id": "https://www.francescagrandi.it/#website",
           "url": "https://www.francescagrandi.it",
           "name": "Francesca Grandi | Mental Coach",
-          "description": "Francesca Grandi, Mental Coach. Percorsi di coaching individuale per superare i blocchi mentali, sviluppare disciplina e vivere secondo le proprie regole.",
+          "description": "Aiuto donne con un progetto o un business a farsi conoscere online senza mollare dopo 2 giorni, lavorando su giudizio, confronto, perfezionismo e costanza.",
           "inLanguage": "it-IT",
           "publisher": {
             "@id": "https://www.francescagrandi.it/#person"
@@ -56,7 +63,7 @@
           "givenName": "Francesca",
           "familyName": "Grandi",
           "jobTitle": "Mental Coach",
-          "description": "Francesca Grandi, Mental Coach. Percorsi individuali di coaching per credere nel proprio valore, superare la paura del giudizio e costruire disciplina mentale.",
+          "description": "Mental coach per donne con un progetto o un business. Lavoro su sicurezza, costanza, giudizio, confronto e perfezionismo.",
           "url": "https://www.francescagrandi.it",
           "image": "https://www.francescagrandi.it/foto-profilo.jpg",
           "sameAs": [
@@ -65,50 +72,51 @@
           ],
           "knowsAbout": [
             "Mental Coaching",
-            "Crescita personale",
-            "Disciplina mentale",
-            "Superamento blocchi mentali",
             "Autostima",
             "Gestione del giudizio",
-            "Decision making"
+            "Perfezionismo",
+            "Costanza e disciplina mentale"
           ]
         },
         {
           "@type": "ProfessionalService",
           "@id": "https://www.francescagrandi.it/#service",
-          "name": "Francesca Grandi — Mental Coaching",
+          "name": "Francesca Grandi — Mental Coach",
           "url": "https://www.francescagrandi.it",
           "image": "https://www.francescagrandi.it/foto-profilo.jpg",
           "provider": {
             "@id": "https://www.francescagrandi.it/#person"
           },
           "serviceType": "Mental Coaching",
-          "description": "Sessioni e percorsi individuali di mental coaching 1:1 (Sessione singola, Fondamenta, Elite) per fare chiarezza, allenare la mente e costruire un cambiamento concreto.",
+          "description": "Percorsi e sessioni individuali di mental coaching per donne con un progetto o un business.",
           "areaServed": "IT",
           "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Servizi di Mental Coaching",
+            "name": "Offerte di Mental Coaching",
             "itemListElement": [
               {
                 "@type": "Offer",
-                "name": "Sessione singola",
-                "description": "Coaching individuale 1:1 di 60 minuti dedicato a un problema, una decisione o un blocco specifico.",
-                "price": "150",
-                "priceCurrency": "EUR"
+                "name": "Sessione Singola",
+                "description": "Una sessione individuale di 60 minuti per analizzare il blocco o la decisione che ti sta fermando e ripartire con una direzione concreta.",
+                "price": "147",
+                "priceCurrency": "EUR",
+                "url": "https://buy.stripe.com/28EcMZ0wygAF77S87b53O0c"
               },
               {
                 "@type": "Offer",
                 "name": "Fondamenta",
-                "description": "Percorso individuale di coaching di 4 settimane con 4 sessioni 1:1, piano d'azione, accesso all'Academy per la durata del percorso e supporto WhatsApp.",
-                "price": "400",
-                "priceCurrency": "EUR"
+                "description": "Percorso di 4 settimane con 4 sessioni individuali, esercizi pratici, accesso all'Academy per la durata del percorso e supporto WhatsApp.",
+                "price": "497",
+                "priceCurrency": "EUR",
+                "url": "https://buy.stripe.com/bJe8wJ2EG849csc1IN53O0d"
               },
               {
                 "@type": "Offer",
                 "name": "Elite",
-                "description": "Percorso individuale intensivo di coaching di 8 settimane con 8 sessioni 1:1, monitoraggio dei progressi, accesso a vita all'Academy e supporto WhatsApp prioritario.",
-                "price": "850",
-                "priceCurrency": "EUR"
+                "description": "Percorso completo di 8 settimane con 8 sessioni individuali, piano personalizzato, monitoraggio dei progressi, accesso all'Academy a vita e supporto WhatsApp prioritario.",
+                "price": "897",
+                "priceCurrency": "EUR",
+                "url": "https://buy.stripe.com/28EcMZ6UW98d4ZKafj53O0e"
               }
             ]
           }
@@ -117,18 +125,20 @@
     }
     </script>
 
-    <!-- Fonts: Montserrat (Display) + Inter (Editorial Body) -->
+    <!-- Fonts: Montserrat (Display) + Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="brand.css?v=6">
+    <link rel="stylesheet" href="brand.css?v=7">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Montserrat,sans-serif' font-weight='900' font-size='28' fill='%23FFFFFF'%3EFG%3C/text%3E%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23E6007E'/%3E%3C/svg%3E">
 </head>
 <body>
 
-    <!-- HEADER & NAVIGATION (3 Voci: HOME · BLOG · CONTATTAMI) -->
+    <!-- ================================================================
+         1. HEADER
+         ================================================================ -->
     <header class="site-header" id="top">
         <div class="container nav-container">
             <a href="index.html" class="brand-logo" aria-label="Francesca Grandi Home">
@@ -140,12 +150,15 @@
                 <nav aria-label="Menu Principale">
                     <ul class="nav-menu">
                         <li><a href="index.html" class="nav-link active">Home</a></li>
+                        <li><a href="#chi-sono" class="nav-link">Chi sono</a></li>
+                        <li><a href="#offerte" class="nav-link">Offerte</a></li>
                         <li><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li><a href="#contatti" class="nav-link">Contatti</a></li>
                     </ul>
                 </nav>
 
-                <a href="#contatti" class="btn btn-primary btn-sm" data-nav-contact>
-                    <span>Contattami</span>
+                <a href="#offerte" class="btn btn-primary btn-sm">
+                    <span>Vedi le offerte</span>
                 </a>
             </div>
 
@@ -159,37 +172,42 @@
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="#chi-sono">Chi sono</a></li>
+            <li><a href="#offerte">Offerte</a></li>
             <li><a href="blog.html">Blog</a></li>
+            <li><a href="#contatti">Contatti</a></li>
         </ul>
         <div>
-            <a href="#contatti" class="btn btn-primary" style="width: 100%;" data-nav-contact>
-                <span>Contattami</span>
+            <a href="#offerte" class="btn btn-primary" style="width: 100%;">
+                <span>Vedi le offerte</span>
             </a>
         </div>
     </div>
 
     <main>
         <!-- ================================================================
-             SEZIONE 1: HERO INIZIALE
+             2. HERO
              ================================================================ -->
         <section class="hero-section" aria-labelledby="hero-title">
             <div class="container">
                 <div class="hero-grid">
                     <div class="hero-content">
-                        <span class="eyebrow">Francesca Grandi · Mental Coach</span>
+                        <span class="eyebrow">MENTAL COACH PER DONNE CON UN PROGETTO O UN BUSINESS</span>
 
                         <h1 class="hero-title" id="hero-title">
-                            <span class="hero-title-line">NON SEI QUI</span>
-                            <span class="hero-title-line">PER <span class="hl-magenta">ACCONTENTARTI.</span></span>
+                            <span class="hero-title-line">TI AIUTO A FARTI CONOSCERE ONLINE</span>
+                            <span class="hero-title-line">SENZA <span class="hl-magenta">MOLLARE</span> DOPO 2 GIORNI.</span>
                         </h1>
 
-                        <p class="hero-subtitle">
-                            Ti aiuto a liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale necessaria per vivere secondo le tue regole.
-                        </p>
+                        <div class="hero-subtitle">
+                            <p class="hero-subtitle-lead">Pubblichi, ti confronti, vedi pochi risultati e sparisci?</p>
+                            <p>Non ti manca la costanza. Ti blocca quello che succede nella tua testa dopo aver pubblicato: giudizio, confronto, perfezionismo e paura di non essere abbastanza.</p>
+                            <p class="hero-subtitle-punch">Io lavoro proprio lì.</p>
+                        </div>
 
                         <div class="hero-actions">
-                            <a href="#servizi" class="btn btn-primary">
-                                <span>SCOPRI I PERCORSI</span>
+                            <a href="#offerte" class="btn btn-primary">
+                                <span>Vedi come posso aiutarti</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                             </a>
                         </div>
@@ -206,90 +224,177 @@
         </section>
 
         <!-- ================================================================
-             SEZIONE 2: PRESENTAZIONE E POSIZIONAMENTO
+             3. SEZIONE RICONOSCIMENTO
              ================================================================ -->
-        <section class="positioning-section" id="posizionamento" aria-labelledby="positioning-title">
+        <section class="recognition-section" id="riconoscimento" aria-labelledby="recognition-title">
             <div class="container">
-                <div class="positioning-grid">
-                    <div class="positioning-photo-wrap">
-                        <div class="positioning-photo-frame">
-                            <img src="francesca-posizionamento.jpg" alt="Francesca Grandi — Mental Coach" width="1080" height="1440" loading="lazy">
-                            <div class="positioning-identity">
-                                <div class="positioning-identity-name">Francesca Grandi</div>
-                                <div class="positioning-identity-role">MENTAL COACH</div>
-                            </div>
+                <div class="recognition-layout">
+                    <div>
+                        <span class="eyebrow">Quello che succede davvero</span>
+                        <h2 class="section-heading" id="recognition-title">
+                            TI <span class="hl-magenta">RICONOSCI?</span>
+                        </h2>
+
+                        <div class="recognition-closing">
+                            <p class="recognition-closing-lead">Non sei incostante. Sei scoraggiata.</p>
+                            <p class="recognition-closing-body">
+                                E finché ogni pubblicazione sarà un esame, continuerai a sparire proprio quando dovresti farti conoscere.
+                            </p>
                         </div>
                     </div>
 
-                    <div class="positioning-content">
-                        <span class="eyebrow">Chi sono &amp; approccio</span>
+                    <ul class="recognition-list">
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">01</span>
+                            <span class="recognition-text">Pubblichi tre giorni e sparisci tre settimane.</span>
+                        </li>
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">02</span>
+                            <span class="recognition-text">Controlli continuamente visualizzazioni, like e commenti.</span>
+                        </li>
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">03</span>
+                            <span class="recognition-text">Ti confronti con donne più avanti di te e ti senti indietro.</span>
+                        </li>
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">04</span>
+                            <span class="recognition-text">Rimandi perché il contenuto non ti sembra mai abbastanza bello.</span>
+                        </li>
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">05</span>
+                            <span class="recognition-text">Hai paura che le persone che ti conoscono ti giudichino.</span>
+                        </li>
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">06</span>
+                            <span class="recognition-text">Quando i risultati tardano, pensi che il tuo progetto non valga.</span>
+                        </li>
+                        <li class="recognition-item">
+                            <span class="recognition-num" aria-hidden="true">07</span>
+                            <span class="recognition-text">Sai cosa vorresti fare, ma la testa ti blocca prima di farlo.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-                        <h2 class="section-heading" id="positioning-title">
-                            NON DEVI DIVENTARE<br>
-                            QUALCUN ALTRO.
-                        </h2>
+        <!-- ================================================================
+             4. SEZIONE IL MIO LAVORO
+             ================================================================ -->
+        <section class="work-section" id="il-mio-lavoro" aria-labelledby="work-title">
+            <div class="container">
+                <div class="work-header">
+                    <span class="eyebrow">Il mio lavoro</span>
+                    <h2 class="section-heading" id="work-title">
+                        NON TI INSEGNO L’ALGORITMO.<br>
+                        TI AIUTO A NON MOLLARE <span class="text-magenta">TE STESSA.</span>
+                    </h2>
+                </div>
 
-                        <p class="positioning-lead">
-                            Non devi trasformarti in ciò che gli altri si aspettano. Devi imparare a riconoscere il tuo valore, allenare la tua mente e costruire una vita che senti davvero tua.
+                <div class="work-content-grid">
+                    <div>
+                        <p class="work-body-text">
+                            Che tu faccia network marketing, abbia un’attività tua o stia costruendo un progetto, il problema spesso non è il progetto.
                         </p>
 
-                        <p class="positioning-body">
-                            Il mio lavoro non è darti frasi motivazionali che durano ventiquattr'ore o soluzioni preconfezionate uguali per tutti. Lavoro in modo diretto, profondo e personalizzato con uomini e donne che sanno di poter vivere diversamente, ma continuano a restare bloccati nei propri schemi.
+                        <ul class="work-truth-list">
+                            <li>È la paura di esporti.</li>
+                            <li>È il confronto con chi sembra più brava.</li>
+                            <li>È il perfezionismo che ti lascia tutto nelle bozze.</li>
+                            <li>È la voce che ti dice che non sei abbastanza.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <p class="work-body-text">
+                            Come mental coach lavoro sulla parte mentale: sicurezza, costanza, giudizio, confronto e capacità di restare visibile anche quando i risultati sono lenti.
                         </p>
 
-                        <p class="positioning-body">
-                            Insieme andiamo alla radice di ciò che ti frena: smontiamo i pensieri che ti autosabotano, rafforziamo la tua identità e costruiamo una disciplina concreta che trasforma le decisioni in azioni reali.
+                        <p class="work-punchline">
+                            Perché le persone non possono conoscerti se ti mostri solo quando ti senti sicura.
                         </p>
-
-                        <div class="positioning-pillars">
-                            <div>
-                                <div class="positioning-pillar-label">Diretto</div>
-                                <p class="positioning-pillar-text">Chiarezza e onestà per guardare in faccia ciò che ti blocca, senza giri di parole.</p>
-                            </div>
-                            <div>
-                                <div class="positioning-pillar-label">Profondo</div>
-                                <p class="positioning-pillar-text">Lavoro su identità, schemi mentali e scelte reali, non su motivazione passeggera.</p>
-                            </div>
-                            <div>
-                                <div class="positioning-pillar-label">Personalizzato</div>
-                                <p class="positioning-pillar-text">Ogni percorso nasce dalla tua storia, dalle tue priorità e dai tuoi obiettivi concreti.</p>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ================================================================
-             SEZIONE 3: LA MIA STORIA PERSONALE (TESTO ORIGINALE INVARIATO)
+             5. SEZIONE TRASFORMAZIONE
              ================================================================ -->
-        <section class="story-section" id="storia" aria-labelledby="story-title">
+        <section class="transformation-section" id="trasformazione" aria-labelledby="transformation-title">
+            <div class="container">
+                <div class="transformation-grid">
+                    <div>
+                        <span class="eyebrow">Il cambio di passo</span>
+                        <h2 class="section-heading" id="transformation-title">
+                            LA PAURA PUÒ ESSERCI.<br>
+                            MA NON DEVE <span class="text-magenta">DECIDERE PER TE.</span>
+                        </h2>
+
+                        <ul class="transformation-negations">
+                            <li>Non devi diventare un’altra persona.</li>
+                            <li>Non devi piacere a tutti.</li>
+                            <li>Non devi pubblicare contenuti perfetti.</li>
+                        </ul>
+
+                        <p class="transformation-pivot">
+                            Devi imparare a <span class="hl-magenta">restare.</span>
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="transformation-stays">
+                            <div class="transformation-stay-card">
+                                <span class="transformation-stay-dot" aria-hidden="true"></span>
+                                <p>Restare visibile quando un contenuto va male.</p>
+                            </div>
+                            <div class="transformation-stay-card">
+                                <span class="transformation-stay-dot" aria-hidden="true"></span>
+                                <p>Restare nel tuo progetto quando un’altra donna sembra più avanti.</p>
+                            </div>
+                            <div class="transformation-stay-card">
+                                <span class="transformation-stay-dot" aria-hidden="true"></span>
+                                <p>Restare fedele a quello che vuoi costruire anche quando i risultati tardano.</p>
+                            </div>
+                        </div>
+
+                        <p class="transformation-closing">
+                            La fiducia si costruisce così: restando, non sparendo ogni volta che dubiti di te.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             6. SEZIONE CHI SONO
+             ================================================================ -->
+        <section class="story-section" id="chi-sono" aria-labelledby="about-title">
             <div class="container">
                 <div class="story-grid">
                     <div class="story-content">
-                        <span class="eyebrow eyebrow-light">LA MIA STORIA</span>
+                        <span class="eyebrow eyebrow-light">Chi sono</span>
 
-                        <h2 class="section-heading section-heading-dark" id="story-title">
-                            Piacere, <span class="text-magenta">sono Francesca.</span>
+                        <h2 class="section-heading section-heading-dark" id="about-title">
+                            CIAO, SONO <span class="text-magenta">FRANCESCA.</span>
                         </h2>
 
                         <div class="story-paragraphs">
                             <p>
-                                Per molto tempo ho cercato fuori di me le risposte che avrei dovuto trovare dentro.
+                                Sono una mental coach e anche io conosco bene il confronto, la paura del giudizio e quei giorni in cui guardi i numeri e pensi: “Ma chi me lo fa fare?”
                             </p>
                             <p>
-                                Ho accumulato corsi, letto libri, ascoltato consigli e cercato la "formula magica" che mi dicesse esattamente come fare le cose. Più nozioni incameravo, più mi sentivo confusa e bloccata davanti alle scelte reali.
+                                Non sono la coach perfetta che non dubita mai. Sono una donna testarda che ha imparato a non lasciare che siano i dubbi a decidere.
                             </p>
 
                             <div class="story-quote-block">
-                                Ho capito che continuare a studiare teoria senza fare ordine mentale non serve a nulla. Serve fermarsi, scegliere una direzione e fare piccoli passi concreti ogni giorno.
+                                Aiuto donne con un progetto o un business a esporsi online con più sicurezza e costanza, senza farsi bloccare da giudizio, confronto e paura di non essere abbastanza.
                             </div>
                         </div>
                     </div>
 
                     <div class="story-visual">
                         <div class="story-photo-frame">
-                            <img src="francesca_chi_sono.jpg" alt="Francesca Grandi durante il lavoro di coaching" width="819" height="1024" loading="lazy">
+                            <img src="francesca-posizionamento.jpg" alt="Francesca Grandi — Mental Coach" width="1080" height="1440" loading="lazy">
                         </div>
                     </div>
                 </div>
@@ -297,510 +402,202 @@
         </section>
 
         <!-- ================================================================
-             SEZIONE 4: COSA TI IMPEDISCE DI VIVERE COME VORRESTI?
+             7. SEZIONE OFFERTE (ACQUISTO DIRETTO STRIPE)
              ================================================================ -->
-        <section class="blocks-section" id="blocchi" aria-labelledby="blocks-title">
-            <div class="container">
-                <div class="blocks-header">
-                    <span class="eyebrow">Cosa ti impedisce di vivere come vorresti?</span>
-                    <h2 class="section-heading" id="blocks-title">
-                        NON È LA MANCANZA DI POTENZIALE.<br>
-                        È QUELLO CHE CONTINUI A <span class="hl-magenta">RACCONTARTI.</span>
-                    </h2>
-                    <p class="section-lead">
-                        Riconoscere gli schemi in cui ti muovi ogni giorno è il primo passo per smettere di subirli.
-                    </p>
-                </div>
-
-                <div class="blocks-editorial-grid">
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">01</div>
-                        <div>
-                            <h3 class="block-title">Vivi secondo le aspettative degli altri</h3>
-                            <p class="block-desc">Prendi decisioni pensando a cosa diranno le persone, invece di ascoltare ciò che desideri realmente.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">02</div>
-                        <div>
-                            <h3 class="block-title">Pensi troppo e agisci troppo poco</h3>
-                            <p class="block-desc">Analizzi ogni possibilità, immagini problemi che ancora non esistono e rimandi le decisioni.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">03</div>
-                        <div>
-                            <h3 class="block-title">Sai di valere di più, ma continui ad accontentarti</h3>
-                            <p class="block-desc">Senti di avere un potenziale che non stai esprimendo, ma qualcosa continua a trattenerti.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">04</div>
-                        <div>
-                            <h3 class="block-title">Hai paura di sbagliare</h3>
-                            <p class="block-desc">Aspetti il momento perfetto, la certezza assoluta o l'approvazione degli altri.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">05</div>
-                        <div>
-                            <h3 class="block-title">Inizi e poi perdi costanza</h3>
-                            <p class="block-desc">Hai obiettivi e ambizioni, ma fai fatica a mantenere gli impegni presi con te stesso.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">06</div>
-                        <div>
-                            <h3 class="block-title">Ti confronti continuamente</h3>
-                            <p class="block-desc">Osservi i risultati degli altri e finisci per mettere in discussione il tuo valore.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">07</div>
-                        <div>
-                            <h3 class="block-title">Hai perso la tua identità</h3>
-                            <p class="block-desc">Ti sei adattato così tanto alle esigenze degli altri da non sapere più cosa vuoi davvero.</p>
-                        </div>
-                    </article>
-
-                    <article class="block-row">
-                        <div class="block-num" aria-hidden="true">08</div>
-                        <div>
-                            <h3 class="block-title">Ti autosaboti</h3>
-                            <p class="block-desc">Riconosci ciò che dovresti fare, ma continui a ripetere comportamenti che ti allontanano dalla vita che desideri.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             SEZIONE 5: I MIEI SERVIZI DI COACHING (3 CARD PREMIUM)
-             ================================================================ -->
-        <section class="services-section" id="servizi" aria-labelledby="services-title">
+        <section class="services-section" id="offerte" aria-labelledby="offers-title">
             <div class="container">
                 <div class="services-header">
-                    <span class="eyebrow">I miei servizi di coaching</span>
-                    <h2 class="section-heading" id="services-title">
-                        IL CAMBIAMENTO<br>
-                        INIZIA DA UNA <span class="hl-magenta">DECISIONE.</span>
+                    <span class="eyebrow">Lavora con me</span>
+                    <h2 class="section-heading" id="offers-title">
+                        SCEGLI COME VUOI <span class="hl-magenta">LAVORARE CON ME</span>
                     </h2>
                     <p class="section-lead">
-                        Non esiste un unico punto di partenza. Esiste quello giusto per te, in base a dove sei oggi e a dove vuoi arrivare.
+                        Niente call di vendita obbligatorie. Leggi, scegli il percorso adatto a te e acquista direttamente.
                     </p>
                 </div>
 
                 <div class="services-grid">
-                    <!-- SERVIZIO 1: SESSIONE SINGOLA -->
-                    <article class="service-card" aria-labelledby="service-sessione">
+                    <!-- OFFERTA 1: SESSIONE SINGOLA -->
+                    <article class="service-card" aria-labelledby="offer-sessione">
                         <div>
                             <div class="service-type-label">Coaching individuale 1:1</div>
-                            <h3 class="service-name" id="service-sessione">SESSIONE SINGOLA</h3>
-                            <p class="service-subtitle">Quando hai bisogno di fare chiarezza.</p>
+                            <h3 class="service-name" id="offer-sessione">SESSIONE SINGOLA</h3>
 
                             <div class="service-pricing">
-                                <div>
-                                    <span class="service-price">€150</span><span class="service-vat">+ IVA</span>
-                                </div>
+                                <span class="service-price">147 €</span>
                                 <span class="service-duration">60 minuti</span>
                             </div>
 
                             <div class="service-desc">
-                                <p>Una sessione individuale dedicata a un problema, una decisione o un blocco specifico.</p>
-                                <p>Uno spazio per mettere ordine nei pensieri, individuare ciò che ti sta frenando e comprendere quali azioni concrete puoi iniziare a mettere in pratica.</p>
-                                <p>Questa soluzione è pensata per chi sente il bisogno di un confronto mirato, senza intraprendere immediatamente un percorso continuativo.</p>
+                                <p>Una sessione individuale per analizzare il blocco o la decisione che ti sta fermando e ripartire con una direzione concreta.</p>
                             </div>
 
                             <div class="service-block">
-                                <h4 class="service-block-title">Cosa comprende</h4>
+                                <h4 class="service-block-title">Include</h4>
                                 <ul class="service-list">
-                                    <li>1 sessione individuale di coaching</li>
-                                    <li>Durata di 60 minuti</li>
-                                    <li>Analisi del blocco o della situazione specifica</li>
-                                    <li>Domande di approfondimento</li>
-                                    <li>Individuazione di una direzione concreta</li>
-                                    <li>Indicazioni operative personalizzate</li>
-                                </ul>
-                            </div>
-
-                            <div class="service-block">
-                                <h4 class="service-block-title">Ideale se</h4>
-                                <ul class="service-list">
-                                    <li>Devi prendere una decisione</li>
-                                    <li>Ti senti bloccato</li>
-                                    <li>Hai bisogno di chiarezza</li>
-                                    <li>Vuoi affrontare una situazione specifica</li>
-                                    <li>Vuoi iniziare a conoscere il coaching individuale</li>
+                                    <li>1 sessione individuale 1:1 di 60 minuti</li>
+                                    <li>Analisi del blocco o della decisione</li>
+                                    <li>Domande mirate e direzione concreta</li>
+                                    <li>Indicazioni operative da applicare subito</li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="service-cta-wrap">
-                            <a href="#contatti" class="btn btn-outline" data-select-service="Sessione singola">
-                                <span>VOGLIO PRENOTARE LA SESSIONE</span>
+                            <a href="https://buy.stripe.com/28EcMZ0wygAF77S87b53O0c" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-stripe-offer="Sessione Singola">
+                                <span>Acquista la Sessione Singola</span>
                             </a>
                         </div>
                     </article>
 
-                    <!-- SERVIZIO 2: FONDAMENTA -->
-                    <article class="service-card" aria-labelledby="service-fondamenta">
+                    <!-- OFFERTA 2: FONDAMENTA -->
+                    <article class="service-card" aria-labelledby="offer-fondamenta">
                         <div>
-                            <div class="service-type-label">Percorso individuale di coaching</div>
-                            <h3 class="service-name" id="service-fondamenta">FONDAMENTA</h3>
-                            <p class="service-subtitle">Costruisci la base del tuo cambiamento.</p>
+                            <div class="service-type-label">Percorso individuale</div>
+                            <h3 class="service-name" id="offer-fondamenta">FONDAMENTA</h3>
 
                             <div class="service-pricing">
-                                <div>
-                                    <span class="service-price">€400</span><span class="service-vat">+ IVA</span>
-                                </div>
+                                <span class="service-price">497 €</span>
                                 <span class="service-duration">4 settimane</span>
                             </div>
 
                             <div class="service-desc">
-                                <p>Un percorso individuale di quattro settimane per comprendere cosa ti sta frenando, lavorare sui tuoi schemi mentali e costruire nuove fondamenta su cui iniziare a sviluppare sicurezza, consapevolezza e disciplina.</p>
-                                <p>Non si tratta semplicemente di sentirti motivato per qualche giorno. Si tratta di iniziare a cambiare il modo in cui pensi, scegli e agisci.</p>
+                                <p>Il percorso per costruire consapevolezza, sicurezza e costanza, senza continuare a mollare il tuo progetto dopo pochi giorni.</p>
                             </div>
 
                             <div class="service-block">
-                                <h4 class="service-block-title">Cosa comprende</h4>
+                                <h4 class="service-block-title">Include</h4>
                                 <ul class="service-list">
-                                    <li>4 sessioni individuali di coaching</li>
-                                    <li>1 sessione a settimana</li>
-                                    <li>60 minuti per sessione</li>
-                                    <li>Durata complessiva di 4 settimane</li>
-                                    <li>Sessioni completamente personalizzate</li>
-                                    <li>Esercizi pratici e di introspezione personalizzati</li>
-                                    <li>Piano d'azione individuale</li>
-                                    <li>Accesso all'Academy per la durata del percorso</li>
-                                    <li>Supporto WhatsApp tra una sessione e l'altra</li>
-                                    <li>Risposta indicativamente entro 48 ore lavorative</li>
-                                </ul>
-                            </div>
-
-                            <div class="service-block">
-                                <h4 class="service-block-title">Aree di lavoro</h4>
-                                <div class="service-areas">
-                                    <span class="service-area-tag">Consapevolezza personale</span>
-                                    <span class="service-area-tag">Schemi mentali limitanti</span>
-                                    <span class="service-area-tag">Autostima e valore personale</span>
-                                    <span class="service-area-tag">Paura del giudizio</span>
-                                    <span class="service-area-tag">Paura del fallimento</span>
-                                    <span class="service-area-tag">Gestione dei blocchi</span>
-                                    <span class="service-area-tag">Disciplina</span>
-                                    <span class="service-area-tag">Costanza</span>
-                                    <span class="service-area-tag">Responsabilità personale</span>
-                                    <span class="service-area-tag">Passaggio all'azione</span>
-                                </div>
-                            </div>
-
-                            <div class="service-block">
-                                <h4 class="service-block-title">Ideale se</h4>
-                                <ul class="service-list">
-                                    <li>Sai che qualcosa deve cambiare</li>
-                                    <li>Ti senti fermo da troppo tempo</li>
-                                    <li>Vuoi smettere di procrastinare</li>
-                                    <li>Vuoi lavorare concretamente su te stesso</li>
-                                    <li>Hai bisogno di una struttura e di una guida</li>
+                                    <li>4 sessioni individuali settimanali da 60 minuti</li>
+                                    <li>Esercizi pratici e piano d’azione</li>
+                                    <li>Accesso all’Academy per la durata del percorso</li>
+                                    <li>Supporto WhatsApp, con risposta indicativa entro 48 ore lavorative</li>
+                                    <li>Lavoro su autostima, giudizio, paura di fallire, blocchi, disciplina, costanza e responsabilità</li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="service-cta-wrap">
-                            <a href="#contatti" class="btn btn-outline" data-select-service="Fondamenta">
-                                <span>VOGLIO INIZIARE FONDAMENTA</span>
+                            <a href="https://buy.stripe.com/bJe8wJ2EG849csc1IN53O0d" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-stripe-offer="Fondamenta">
+                                <span>Acquista Fondamenta</span>
                             </a>
                         </div>
                     </article>
 
-                    <!-- SERVIZIO 3: ELITE -->
-                    <article class="service-card service-card-elite" aria-labelledby="service-elite">
+                    <!-- OFFERTA 3: ELITE -->
+                    <article class="service-card service-card-elite" aria-labelledby="offer-elite">
                         <div>
-                            <div class="service-type-label">Percorso individuale intensivo di coaching</div>
-                            <h3 class="service-name" id="service-elite">ELITE</h3>
-                            <p class="service-subtitle">Smetti di adattarti. Inizia a costruire la tua vita.</p>
+                            <span class="service-badge-elite">Percorso completo</span>
+                            <h3 class="service-name" id="offer-elite">ELITE</h3>
 
                             <div class="service-pricing">
-                                <div>
-                                    <span class="service-price">€850</span><span class="service-vat">+ IVA</span>
-                                </div>
+                                <span class="service-price">897 €</span>
                                 <span class="service-duration">8 settimane</span>
                             </div>
 
                             <div class="service-desc">
-                                <p>Il percorso più completo per chi non vuole limitarsi a comprendere cosa lo sta frenando, ma vuole lavorare in profondità per costruire un cambiamento concreto e duraturo.</p>
-                                <p>Otto settimane di lavoro individuale, consapevolezza, esercizi e azioni personalizzate per smettere di ripetere gli stessi schemi e iniziare a diventare la persona che hai scelto di essere.</p>
+                                <p>Il percorso più completo per lavorare in profondità su identità, sicurezza, mentalità e abitudini, restando fedele al tuo progetto.</p>
                             </div>
 
                             <div class="service-block">
-                                <h4 class="service-block-title">Cosa comprende</h4>
+                                <h4 class="service-block-title">Include</h4>
                                 <ul class="service-list">
-                                    <li>8 sessioni individuali di coaching</li>
-                                    <li>1 sessione a settimana</li>
-                                    <li>60 minuti per sessione</li>
-                                    <li>Durata complessiva di 8 settimane</li>
-                                    <li>Sessioni completamente personalizzate</li>
-                                    <li>Esercizi di introspezione e crescita personale</li>
-                                    <li>Piano d'azione personalizzato</li>
+                                    <li>8 sessioni individuali settimanali da 60 minuti</li>
+                                    <li>Esercizi pratici e piano personalizzato</li>
                                     <li>Monitoraggio dei progressi</li>
-                                    <li>Accesso a vita all'Academy</li>
-                                    <li>Supporto WhatsApp tra una sessione e l'altra</li>
-                                    <li>Risposta indicativamente entro 24 ore lavorative</li>
-                                    <li>Supporto prioritario durante il percorso</li>
-                                </ul>
-                            </div>
-
-                            <div class="service-block">
-                                <h4 class="service-block-title">Aree di lavoro</h4>
-                                <div class="service-areas">
-                                    <span class="service-area-tag">Identità personale</span>
-                                    <span class="service-area-tag">Sicurezza in sé</span>
-                                    <span class="service-area-tag">Mentalità</span>
-                                    <span class="service-area-tag">Autostima</span>
-                                    <span class="service-area-tag">Disciplina</span>
-                                    <span class="service-area-tag">Gestione del giudizio</span>
-                                    <span class="service-area-tag">Paura delle conseguenze</span>
-                                    <span class="service-area-tag">Autosabotaggio</span>
-                                    <span class="service-area-tag">Procrastinazione</span>
-                                    <span class="service-area-tag">Costanza</span>
-                                    <span class="service-area-tag">Decision making</span>
-                                    <span class="service-area-tag">Responsabilità personale</span>
-                                    <span class="service-area-tag">Costruzione di nuove abitudini</span>
-                                    <span class="service-area-tag">Piano d'azione concreto</span>
-                                </div>
-                            </div>
-
-                            <div class="service-block">
-                                <h4 class="service-block-title">Ideale se</h4>
-                                <ul class="service-list">
-                                    <li>Sei stanco di rimandare</li>
-                                    <li>Sai di poter ottenere di più</li>
-                                    <li>Vuoi smettere di vivere in funzione degli altri</li>
-                                    <li>Vuoi lavorare seriamente su te stesso</li>
-                                    <li>Vuoi un percorso individuale più approfondito</li>
-                                    <li>Vuoi essere seguito durante il cambiamento</li>
+                                    <li>Accesso all’Academy a vita</li>
+                                    <li>Supporto WhatsApp prioritario, con risposta indicativa entro 24 ore lavorative</li>
+                                    <li>Lavoro su identità, sicurezza, mentalità, decisioni e abitudini</li>
                                 </ul>
                             </div>
                         </div>
 
                         <div class="service-cta-wrap">
-                            <a href="#contatti" class="btn btn-primary" data-select-service="Elite">
-                                <span>VOGLIO INIZIARE ELITE</span>
+                            <a href="https://buy.stripe.com/28EcMZ6UW98d4ZKafj53O0e" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-stripe-offer="Elite">
+                                <span>Acquista Elite</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- OFFERTA 4: NEW ERA ACADEMY -->
+                    <article class="service-card" aria-labelledby="offer-new-era">
+                        <div>
+                            <span class="service-badge-subtle">Ingresso accessibile</span>
+                            <h3 class="service-name" id="offer-new-era">NEW ERA ACADEMY</h3>
+
+                            <div class="service-pricing">
+                                <div>
+                                    <span class="service-price">49 $</span><span class="service-price-period">/ mese</span>
+                                </div>
+                                <span class="service-duration">Piattaforma: Skool</span>
+                            </div>
+
+                            <div class="service-desc">
+                                <p>L’academy per lavorare sulla tua mentalità con continuità e imparare a esporti online senza mollare dopo 2 giorni.</p>
+                            </div>
+
+                            <div class="service-block">
+                                <h4 class="service-block-title">Include</h4>
+                                <ul class="service-list">
+                                    <li>Accesso mensile all’academy NEW ERA su Skool</li>
+                                    <li>Lezioni registrate</li>
+                                    <li>Esercizi e schede pratiche</li>
+                                    <li>Percorso da seguire in autonomia, senza consulenze individuali incluse</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="service-cta-wrap">
+                            <a href="https://www.skool.com/new-era-academy-8459/about" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-stripe-offer="NEW ERA ACADEMY">
+                                <span>Entra in NEW ERA</span>
                             </a>
                         </div>
                     </article>
                 </div>
+
+                <p class="stripe-security-note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Pagamento sicuro tramite Stripe.</span>
+                </p>
             </div>
         </section>
 
         <!-- ================================================================
-             SEZIONE 6: RECENSIONI ESISTENTI (3 TESTIMONIANZE INVARIATE)
+             8. CTA FINALE
              ================================================================ -->
-        <section class="reviews-section" id="recensioni" aria-labelledby="reviews-title">
+        <section class="final-cta-section" id="cta-finale" aria-labelledby="final-cta-title">
             <div class="container">
-                <div class="reviews-header">
-                    <span class="eyebrow">Testimonianze</span>
-                    <h2 class="section-heading" id="reviews-title">
-                        LE PAROLE DI CHI HA SCELTO<br>
-                        DI METTERSI IN DISCUSSIONE.
+                <div class="final-cta-inner">
+                    <span class="eyebrow">Il prossimo passo</span>
+                    <h2 class="section-heading" id="final-cta-title">
+                        HAI UN PROGETTO, MA CONTINUI A <span class="hl-magenta">SPARIRE?</span>
                     </h2>
-                </div>
-
-                <div class="reviews-grid">
-                    <!-- Testimonianza 1: Claudia -->
-                    <article class="review-card">
-                        <div>
-                            <div class="review-quote-mark" aria-hidden="true">“</div>
-
-                            <div class="review-stage">
-                                <span class="review-label review-label-before">Prima</span>
-                                <p class="review-text">
-                                    «Avevo già studiato argomenti come procrastinazione, autostima e gestione mentale, ma mi sentivo ancora bloccata e con tanta confusione dentro. Avevo informazioni, ma mi mancavano ordine e una visione chiara.»
-                                </p>
-                            </div>
-
-                            <div class="review-stage review-stage-after">
-                                <span class="review-label review-label-after">Dopo</span>
-                                <p class="review-text">
-                                    «Francesca riesce a rendere semplici e concreti anche i concetti più complessi. Mi ha aiutata a capirmi meglio, fare ordine nei miei pensieri e costruire una mentalità molto più solida.»
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="review-author">
-                            <div class="review-author-name">Claudia</div>
-                            <div class="review-author-meta">Coaching individuale</div>
-                        </div>
-                    </article>
-
-                    <!-- Testimonianza 2: Samantha -->
-                    <article class="review-card">
-                        <div>
-                            <div class="review-quote-mark" aria-hidden="true">“</div>
-
-                            <div class="review-stage">
-                                <span class="review-label review-label-before">Prima</span>
-                                <p class="review-text">
-                                    «Rimandavo, mi sentivo sotto stress e con la mente sempre piena: vivevo momenti di blocco, confusione mentale e autosvalutazione ogni giorno senza fermarmi davvero a guardarli.»
-                                </p>
-                            </div>
-
-                            <div class="review-stage review-stage-after">
-                                <span class="review-label review-label-after">Dopo</span>
-                                <p class="review-text">
-                                    «Ho imparato a riconoscere ciò che mi bloccava e a cambiare un passo alla volta, senza dover stravolgere tutto subito e senza più sentirmi sbagliata per quello che stavo vivendo.»
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="review-author">
-                            <div class="review-author-name">Samantha</div>
-                            <div class="review-author-meta">Coaching individuale</div>
-                        </div>
-                    </article>
-
-                    <!-- Testimonianza 3: Gloria -->
-                    <article class="review-card">
-                        <div>
-                            <div class="review-quote-mark" aria-hidden="true">“</div>
-
-                            <div class="review-stage">
-                                <span class="review-label review-label-before">Prima</span>
-                                <p class="review-text">
-                                    «Avevo pensieri, paure e ansie che facevo fatica a gestire da sola e sentivo il bisogno di uno spazio sicuro in cui potermi aprire senza paura di essere giudicata.»
-                                </p>
-                            </div>
-
-                            <div class="review-stage review-stage-after">
-                                <span class="review-label review-label-after">Dopo</span>
-                                <p class="review-text">
-                                    «Con l'ascolto e la guida di Francesca mi sono sentita libera di raccontare ciò che avevo dentro: mi ha aiutata a comprendere meglio i miei pensieri e ad affrontare con più serenità le mie paure.»
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="review-author">
-                            <div class="review-author-name">Gloria</div>
-                            <div class="review-author-meta">Coaching individuale</div>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- ================================================================
-             SEZIONE 7: MODULO DI CONTATTO NELLA STESSA HOME
-             ================================================================ -->
-        <section class="contact-section" id="contatti" aria-labelledby="contact-title">
-            <div class="container">
-                <div class="contact-layout">
-                    <div class="contact-intro">
-                        <span class="eyebrow">Contatti</span>
-                        <h2 class="section-heading" id="contact-title">
-                            NON ASPETTARE<br>
-                            DI SENTIRTI <span class="hl-magenta">PRONTO.</span>
-                        </h2>
-                        <p class="contact-intro-text">
-                            Il cambiamento non inizia quando scompare la paura.
-                        </p>
-                        <p class="contact-intro-text">
-                            Inizia quando decidi di non lasciare più che sia lei a scegliere per te.
-                        </p>
-                        <p class="contact-intro-text">
-                            Compila il modulo e raccontami quale percorso ti interessa.
-                        </p>
-                        <p class="contact-intro-note">
-                            Preferisci scrivere direttamente? Puoi contattarmi anche su <a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer" style="color: var(--white); text-decoration: underline; text-underline-offset: 3px;">WhatsApp</a>.
-                        </p>
-                    </div>
-
-                    <div class="contact-form-panel">
-                        <!-- Messaggio di feedback (successo / errore) -->
-                        <div id="formFeedback" class="form-feedback-box" role="status" aria-live="polite"></div>
-
-                        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
-                            <input type="hidden" name="access_key" value="e9c6bb0c-3701-40cc-b49e-af277294e58b">
-                            <input type="hidden" name="from_name" value="Sito francescagrandi.it">
-                            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-
-                            <div class="form-group">
-                                <label for="nome" class="form-label">Nome e cognome *</label>
-                                <input type="text" id="nome" name="Nome_e_Cognome" class="form-input" placeholder="Nome e cognome" autocomplete="name" required>
-                                <div id="nomeError" class="form-error-inline" role="alert">Inserisci il tuo nome e cognome.</div>
-                            </div>
-
-                            <div class="form-group">
-                                <label for="email" class="form-label">Email *</label>
-                                <input type="email" id="email" name="Email" class="form-input" placeholder="La tua email" autocomplete="email" required>
-                                <div id="emailError" class="form-error-inline" role="alert">Inserisci un indirizzo email valido.</div>
-                            </div>
-
-                            <fieldset class="service-fieldset">
-                                <legend class="form-label">Quale servizio ti interessa? *</legend>
-                                <div class="service-selector-grid" role="radiogroup" aria-label="Quale servizio ti interessa?">
-                                    <label class="service-option" data-service-option="Sessione singola">
-                                        <input type="radio" name="Servizio" value="Sessione singola" required>
-                                        <span class="service-option-name">Sessione singola</span>
-                                        <span class="service-option-meta">60 min · €150 + IVA</span>
-                                    </label>
-
-                                    <label class="service-option" data-service-option="Fondamenta">
-                                        <input type="radio" name="Servizio" value="Fondamenta" required>
-                                        <span class="service-option-name">Fondamenta</span>
-                                        <span class="service-option-meta">4 settimane · €400 + IVA</span>
-                                    </label>
-
-                                    <label class="service-option" data-service-option="Elite">
-                                        <input type="radio" name="Servizio" value="Elite" required>
-                                        <span class="service-option-name">Elite</span>
-                                        <span class="service-option-meta">8 settimane · €850 + IVA</span>
-                                    </label>
-                                </div>
-                                <div id="servizioError" class="form-error-inline" role="alert">Seleziona il servizio che ti interessa.</div>
-                            </fieldset>
-
-                            <div class="form-group">
-                                <label for="messaggio" class="form-label">
-                                    Altro che vorresti aggiungere?
-                                    <span class="form-label-optional">(facoltativo)</span>
-                                </label>
-                                <textarea id="messaggio" name="Messaggio" rows="4" class="form-textarea" placeholder="Se vuoi, raccontami brevemente cosa stai vivendo o su cosa vorresti lavorare."></textarea>
-                            </div>
-
-                            <div class="form-checkbox-row">
-                                <input type="checkbox" id="privacy" name="Consenso_Privacy" value="Accettato" required>
-                                <label for="privacy">
-                                    Ho letto e accetto la <a href="privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a> e acconsento al trattamento dei miei dati per ricevere risposta alla mia richiesta. *
-                                </label>
-                            </div>
-                            <div id="privacyError" class="form-error-inline" style="margin-top: -1.4rem; margin-bottom: 1.5rem;" role="alert">È necessario accettare la Privacy Policy per inviare la richiesta.</div>
-
-                            <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; padding: 1.2rem 2rem; font-size: 0.92rem;">
-                                <span>INVIA</span>
-                            </button>
-                        </form>
-                    </div>
+                    <p class="final-cta-text">
+                        Se pubblichi e poi ti blocchi, non hai bisogno di un’altra strategia da salvare e non usare.
+                    </p>
+                    <p class="final-cta-text final-cta-text-strong">
+                        Hai bisogno di lavorare su quello che succede nella tua testa quando devi esporti.
+                    </p>
+                    <a href="#offerte" class="btn btn-primary">
+                        <span>Vedi le offerte</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
                 </div>
             </div>
         </section>
     </main>
 
     <!-- ================================================================
-         SEZIONE 8: FOOTER
+         9. FOOTER & CONTATTI
          ================================================================ -->
-    <footer class="site-footer">
+    <footer class="site-footer" id="contatti">
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <h3>Francesca Grandi</h3>
-                    <div class="footer-brand-role">Mental Coach</div>
+                    <h3>Francesca Grandi — Mental Coach</h3>
+                    <div class="footer-brand-role">Mental Coach per donne con un progetto</div>
                     <p class="footer-desc">
-                        Coaching individuale per liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale per vivere secondo le tue regole.
+                        Lavoro sulla parte mentale per aiutarti a restare visibile e costante nel tuo progetto, senza farti bloccare da giudizio, confronto e perfezionismo.
                     </p>
                 </div>
 
@@ -808,23 +605,25 @@
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="index.html">Home</a></li>
+                        <li><a href="#chi-sono">Chi sono</a></li>
+                        <li><a href="#offerte">Offerte</a></li>
                         <li><a href="blog.html">Blog</a></li>
-                        <li><a href="#contatti">Contattami</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Connettiti</h4>
+                    <h4>Contatti e social</h4>
                     <ul class="footer-links-list">
+                        <li><a href="mailto:hello.francescagrandi@gmail.com">hello.francescagrandi@gmail.com</a></li>
                         <li><a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer">Instagram (@francescagrandicoach)</a></li>
-                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
-                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp Diretto</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Francesca Grandi · Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
+                <p>&copy; <span class="js-current-year">2026</span> Francesca Grandi — Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
                 <div class="footer-legal-links">
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="privacy.html#cookie">Cookie Policy</a>
@@ -833,20 +632,20 @@
         </div>
     </footer>
 
-    <!-- COOKIE CONSENT BANNER -->
-    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Informativa Cookie">
-        <h4>Questo sito rispetta la tua privacy</h4>
+    <!-- COOKIE CONSENT BANNER (IN BASSO A DESTRA AD OGNI ATTERRAGGIO) -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa Cookie">
+        <h4>Cookie e Privacy</h4>
         <p>
-            Utilizziamo cookie tecnici per garantire il corretto funzionamento del sito e, previo tuo consenso, strumenti statistici anonimizzati per migliorare l'esperienza d'uso.
+            Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso, cookie statistici per migliorare l’esperienza di navigazione.
         </p>
         <div class="cookie-actions">
-            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
-            <button type="button" class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
-            <a href="privacy.html#cookie" style="font-size: 0.78rem; color: var(--grey-light); text-decoration: underline;">Maggiori info</a>
+            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
+            <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
+            <a href="privacy.html#cookie" style="font-size: 0.8rem; color: var(--grey-light); text-decoration: underline;">Cookie Policy</a>
         </div>
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=11"></script>
+    <script src="brand.js?v=12"></script>
 </body>
 </html>

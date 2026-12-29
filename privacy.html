@@ -24,7 +24,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="brand.css?v=6">
+    <link rel="stylesheet" href="brand.css?v=7">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050505'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Montserrat,sans-serif' font-weight='900' font-size='28' fill='%23FFFFFF'%3EFG%3C/text%3E%3Crect x='14' y='50' width='36' height='4' rx='2' fill='%23E6007E'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -41,12 +41,15 @@
                 <nav aria-label="Menu Principale">
                     <ul class="nav-menu">
                         <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="index.html#chi-sono" class="nav-link">Chi sono</a></li>
+                        <li><a href="index.html#offerte" class="nav-link">Offerte</a></li>
                         <li><a href="blog.html" class="nav-link">Blog</a></li>
+                        <li><a href="index.html#contatti" class="nav-link">Contatti</a></li>
                     </ul>
                 </nav>
 
-                <a href="index.html#contatti" class="btn btn-primary btn-sm">
-                    <span>Contattami</span>
+                <a href="index.html#offerte" class="btn btn-primary btn-sm">
+                    <span>Vedi le offerte</span>
                 </a>
             </div>
 
@@ -60,11 +63,14 @@
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#chi-sono">Chi sono</a></li>
+            <li><a href="index.html#offerte">Offerte</a></li>
             <li><a href="blog.html">Blog</a></li>
+            <li><a href="index.html#contatti">Contatti</a></li>
         </ul>
         <div>
-            <a href="index.html#contatti" class="btn btn-primary" style="width: 100%;">
-                <span>Contattami</span>
+            <a href="index.html#offerte" class="btn btn-primary" style="width: 100%;">
+                <span>Vedi le offerte</span>
             </a>
         </div>
     </div>
@@ -147,10 +153,10 @@
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <h3>Francesca Grandi</h3>
-                    <div class="footer-brand-role">Mental Coach</div>
+                    <h3>Francesca Grandi — Mental Coach</h3>
+                    <div class="footer-brand-role">Mental Coach per donne con un progetto</div>
                     <p class="footer-desc">
-                        Coaching individuale per liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale per vivere secondo le tue regole.
+                        Lavoro sulla parte mentale per aiutarti a restare visibile e costante nel tuo progetto, senza farti bloccare da giudizio, confronto e perfezionismo.
                     </p>
                 </div>
 
@@ -158,23 +164,25 @@
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#chi-sono">Chi sono</a></li>
+                        <li><a href="index.html#offerte">Offerte</a></li>
                         <li><a href="blog.html">Blog</a></li>
-                        <li><a href="index.html#contatti">Contattami</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Connettiti</h4>
+                    <h4>Contatti e social</h4>
                     <ul class="footer-links-list">
+                        <li><a href="mailto:hello.francescagrandi@gmail.com">hello.francescagrandi@gmail.com</a></li>
                         <li><a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer">Instagram (@francescagrandicoach)</a></li>
-                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
-                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp Diretto</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Francesca Grandi · Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
+                <p>&copy; <span class="js-current-year">2026</span> Francesca Grandi — Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
                 <div class="footer-legal-links">
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="privacy.html#cookie">Cookie Policy</a>
@@ -183,7 +191,20 @@
         </div>
     </footer>
 
+    <!-- COOKIE BANNER -->
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa Cookie">
+        <h4>Cookie e Privacy</h4>
+        <p>
+            Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso, cookie statistici per migliorare l’esperienza di navigazione.
+        </p>
+        <div class="cookie-actions">
+            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
+            <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
+            <a href="privacy.html#cookie" style="font-size: 0.8rem; color: var(--grey-light); text-decoration: underline;">Cookie Policy</a>
+        </div>
+    </div>
+
     <!-- Scripts -->
-    <script src="brand.js?v=11"></script>
+    <script src="brand.js?v=12"></script>
 </body>
 </html>

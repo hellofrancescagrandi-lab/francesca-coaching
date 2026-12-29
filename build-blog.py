@@ -235,12 +235,15 @@ def render_header(rel_root, active_page='blog'):
                 <nav aria-label="Menu Principale">
                     <ul class="nav-menu">
                         <li><a href="{rel_root}index.html" class="nav-link{home_active}">Home</a></li>
+                        <li><a href="{rel_root}index.html#chi-sono" class="nav-link">Chi sono</a></li>
+                        <li><a href="{rel_root}index.html#offerte" class="nav-link">Offerte</a></li>
                         <li><a href="{rel_root}blog.html" class="nav-link{blog_active}">Blog</a></li>
+                        <li><a href="{rel_root}index.html#contatti" class="nav-link">Contatti</a></li>
                     </ul>
                 </nav>
 
-                <a href="{rel_root}index.html#contatti" class="btn btn-primary btn-sm">
-                    <span>Contattami</span>
+                <a href="{rel_root}index.html#offerte" class="btn btn-primary btn-sm">
+                    <span>Vedi le offerte</span>
                 </a>
             </div>
 
@@ -254,11 +257,14 @@ def render_header(rel_root, active_page='blog'):
     <div class="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu Mobile">
         <ul class="mobile-links">
             <li><a href="{rel_root}index.html" class="{home_active.strip()}">Home</a></li>
+            <li><a href="{rel_root}index.html#chi-sono">Chi sono</a></li>
+            <li><a href="{rel_root}index.html#offerte">Offerte</a></li>
             <li><a href="{rel_root}blog.html" class="{blog_active.strip()}">Blog</a></li>
+            <li><a href="{rel_root}index.html#contatti">Contatti</a></li>
         </ul>
         <div>
-            <a href="{rel_root}index.html#contatti" class="btn btn-primary" style="width: 100%;">
-                <span>Contattami</span>
+            <a href="{rel_root}index.html#offerte" class="btn btn-primary" style="width: 100%;">
+                <span>Vedi le offerte</span>
             </a>
         </div>
     </div>"""
@@ -270,10 +276,10 @@ def render_footer(rel_root):
         <div class="container">
             <div class="footer-top">
                 <div class="footer-brand">
-                    <h3>Francesca Grandi</h3>
-                    <div class="footer-brand-role">Mental Coach</div>
+                    <h3>Francesca Grandi — Mental Coach</h3>
+                    <div class="footer-brand-role">Mental Coach per donne con un progetto</div>
                     <p class="footer-desc">
-                        Coaching individuale per liberarti dal giudizio degli altri, credere nel tuo valore e costruire la disciplina mentale per vivere secondo le tue regole.
+                        Lavoro sulla parte mentale per aiutarti a restare visibile e costante nel tuo progetto, senza farti bloccare da giudizio, confronto e perfezionismo.
                     </p>
                 </div>
 
@@ -281,23 +287,25 @@ def render_footer(rel_root):
                     <h4>Navigazione</h4>
                     <ul class="footer-links-list">
                         <li><a href="{rel_root}index.html">Home</a></li>
+                        <li><a href="{rel_root}index.html#chi-sono">Chi sono</a></li>
+                        <li><a href="{rel_root}index.html#offerte">Offerte</a></li>
                         <li><a href="{rel_root}blog.html">Blog</a></li>
-                        <li><a href="{rel_root}index.html#contatti">Contattami</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-col">
-                    <h4>Connettiti</h4>
+                    <h4>Contatti e social</h4>
                     <ul class="footer-links-list">
+                        <li><a href="mailto:hello.francescagrandi@gmail.com">hello.francescagrandi@gmail.com</a></li>
                         <li><a href="https://www.instagram.com/francescagrandicoach/" target="_blank" rel="noopener noreferrer">Instagram (@francescagrandicoach)</a></li>
-                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube Channel</a></li>
-                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp Diretto</a></li>
+                        <li><a href="https://www.youtube.com/channel/UCCeq55lGv98rXe3TZwWAmkA" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+                        <li><a href="https://wa.me/message/DOIWIZUOJGNUI1" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Francesca Grandi · Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
+                <p>&copy; <span class="js-current-year">2026</span> Francesca Grandi — Mental Coach. P.IVA 02861070031. Tutti i diritti riservati.</p>
                 <div class="footer-legal-links">
                     <a href="{rel_root}privacy.html">Privacy Policy</a>
                     <a href="{rel_root}privacy.html#cookie">Cookie Policy</a>
@@ -307,13 +315,13 @@ def render_footer(rel_root):
     </footer>
 
     <!-- COOKIE BANNER -->
-    <div class="cookie-banner" id="cookieBanner" role="region" aria-label="Informativa Cookie">
-        <h4>Questo sito rispetta la tua privacy</h4>
-        <p>Utilizziamo cookie tecnici per garantire il corretto funzionamento del sito e strumenti statistici anonimizzati per migliorare l'esperienza d'uso.</p>
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa Cookie">
+        <h4>Cookie e Privacy</h4>
+        <p>Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso, cookie statistici per migliorare l’esperienza di navigazione.</p>
         <div class="cookie-actions">
-            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta tutti</button>
-            <button type="button" class="btn-cookie-reject" id="rejectCookies">Solo necessari</button>
-            <a href="{rel_root}privacy.html#cookie" style="font-size: 0.78rem; color: var(--grey-light); text-decoration: underline;">Maggiori info</a>
+            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
+            <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
+            <a href="{rel_root}privacy.html#cookie" style="font-size: 0.8rem; color: var(--grey-light); text-decoration: underline;">Cookie Policy</a>
         </div>
     </div>"""
 
@@ -347,7 +355,7 @@ def generate_article_page(post, body_html, toc, all_posts):
             "@type": "Person",
             "@id": f"{SITE_URL}/#person",
             "name": "Francesca Grandi",
-            "url": f"{SITE_URL}/#storia",
+            "url": f"{SITE_URL}/#chi-sono",
             "jobTitle": "Mental Coach",
             "sameAs": [
                 "https://www.instagram.com/francescagrandicoach/",
@@ -466,7 +474,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <meta property="og:image" content="{image_url}">
     <meta property="article:published_time" content="{date_iso}">
     <meta property="article:section" content="{category}">
-    <meta property="article:author" content="https://www.francescagrandi.it/#storia">
+    <meta property="article:author" content="https://www.francescagrandi.it/#chi-sono">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
@@ -488,7 +496,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=6">
+    <link rel="stylesheet" href="../brand.css?v=7">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -513,7 +521,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
                     <div class="article-meta-bar">
                         <div class="article-author-mini">
-                            <img src="../francesca_hero_new.jpg" alt="Francesca Grandi - Mental Coach">
+                            <img src="../francesca-posizionamento.jpg" alt="Francesca Grandi - Mental Coach">
                             <span>Francesca Grandi</span>
                         </div>
                         <span>&bull;</span>
@@ -539,26 +547,26 @@ def generate_article_page(post, body_html, toc, all_posts):
                         Se senti che è arrivato il momento di smettere di rimandare, liberarti dal giudizio degli altri e costruire la disciplina mentale per passare all'azione, scopri i miei percorsi individuali di coaching.
                     </p>
                     <div class="article-cta-actions">
-                        <a href="../index.html#servizi" class="btn btn-primary">
-                            <span>SCOPRI I PERCORSI</span>
+                        <a href="../index.html#offerte" class="btn btn-primary">
+                            <span>VEDI LE OFFERTE</span>
                         </a>
-                        <a href="../index.html#contatti" class="btn btn-outline">
-                            <span>CONTATTAMI</span>
+                        <a href="../index.html#chi-sono" class="btn btn-outline">
+                            <span>CHI SONO</span>
                         </a>
                     </div>
                 </section>
 
                 <!-- AUTHOR CARD -->
                 <div class="article-author-card">
-                    <img src="../francesca_hero_new.jpg" alt="Francesca Grandi - Mental Coach" class="article-author-photo">
+                    <img src="../francesca-posizionamento.jpg" alt="Francesca Grandi - Mental Coach" class="article-author-photo">
                     <div class="article-author-info">
                         <h4>Francesca Grandi</h4>
                         <div class="article-author-role">Mental Coach</div>
                         <p class="article-author-bio">
-                            Aiuto uomini e donne a liberarsi dal giudizio degli altri, credere nel proprio valore e costruire la disciplina mentale necessaria per vivere secondo le proprie regole.
+                            Aiuto donne con un progetto o un business a esporsi online con più sicurezza e costanza, senza farsi bloccare da giudizio, confronto e paura di non essere abbastanza.
                         </p>
-                        <a href="../index.html#storia" style="color: var(--magenta); font-weight: 700; font-size: 0.88rem; display: inline-block; margin-top: 0.5rem;">
-                            Leggi la mia storia &rarr;
+                        <a href="../index.html#chi-sono" style="color: var(--magenta); font-weight: 700; font-size: 0.88rem; display: inline-block; margin-top: 0.5rem;">
+                            Scopri chi sono &rarr;
                         </a>
                     </div>
                 </div>
@@ -570,7 +578,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
 {render_footer("../")}
 
-    <script src="../brand.js?v=11"></script>
+    <script src="../brand.js?v=12"></script>
 </body>
 </html>
 """
@@ -667,7 +675,7 @@ def generate_blog_index(posts, is_subdir=False):
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=6">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=7">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
@@ -735,11 +743,11 @@ def generate_blog_index(posts, is_subdir=False):
                     Leggere aiuta a capire, ma la svolta arriva quando inizi a lavorare concretamente sui tuoi schemi mentali e sulle tue azioni quotidiane.
                 </p>
                 <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-                    <a href="{rel_root}index.html#servizi" class="btn btn-primary">
-                        <span>SCOPRI I PERCORSI</span>
+                    <a href="{rel_root}index.html#offerte" class="btn btn-primary">
+                        <span>VEDI LE OFFERTE</span>
                     </a>
-                    <a href="{rel_root}index.html#contatti" class="btn btn-outline">
-                        <span>CONTATTAMI</span>
+                    <a href="{rel_root}index.html#chi-sono" class="btn btn-outline">
+                        <span>CHI SONO</span>
                     </a>
                 </div>
             </div>
@@ -748,7 +756,7 @@ def generate_blog_index(posts, is_subdir=False):
 
 {render_footer(rel_root)}
 
-    <script src="{rel_root}brand.js?v=11"></script>
+    <script src="{rel_root}brand.js?v=12"></script>
 
     <!-- Client-side Blog Filtering & Search Engine -->
     <script>
