@@ -1263,11 +1263,15 @@ button, input, textarea {
 }
 
 .footer-legal-links a:hover,
-.footer-cookie-btn:hover {
+.footer-cookie-btn:hover,
+.footer-link-btn:hover {
     color: var(--bg-white);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
-.footer-cookie-btn {
+.footer-cookie-btn,
+.footer-link-btn {
     background: none;
     border: none;
     padding: 0;
@@ -1279,30 +1283,31 @@ button, input, textarea {
 }
 
 /* ==========================================================================
-   COOKIE BANNER (Conforme Garante Privacy: X chiusura + pulsanti pari evidenza)
+   PANNELLO CONSENSO PRIVACY (Classi sicure anti-filtro + pari evidenza Garante)
    ========================================================================== */
-.cookie-banner {
+.fg-privacy-panel {
     position: fixed;
     bottom: 24px;
     right: 24px;
-    max-width: 400px;
+    max-width: 410px;
     width: calc(100% - 32px);
-    background-color: rgba(255, 255, 255, 0.97);
+    background-color: rgba(255, 255, 255, 0.98);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     border: 1px solid var(--hairline);
     border-radius: 20px;
     padding: 1.45rem 1.5rem;
-    z-index: 1200;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.14);
+    z-index: 99999;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.16);
     display: none;
 }
 
-.cookie-banner.show {
+.fg-privacy-panel.is-open,
+.fg-privacy-panel.show {
     display: block;
 }
 
-.cookie-banner-header {
+.fg-privacy-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1310,7 +1315,7 @@ button, input, textarea {
     margin-bottom: 0.45rem;
 }
 
-.cookie-banner h4 {
+.fg-privacy-panel h4 {
     font-family: var(--font-display);
     font-size: 0.92rem;
     font-weight: 600;
@@ -1319,7 +1324,7 @@ button, input, textarea {
     margin: 0;
 }
 
-.cookie-close-btn {
+.fg-privacy-close {
     background: transparent;
     border: 1px solid transparent;
     color: var(--grey);
@@ -1336,47 +1341,46 @@ button, input, textarea {
     transition: var(--transition);
 }
 
-.cookie-close-btn:hover {
+.fg-privacy-close:hover {
     color: var(--ink);
     background-color: var(--bg-canvas);
     border-color: var(--hairline);
 }
 
-.cookie-banner p {
+.fg-privacy-panel p {
     font-size: 0.84rem;
     color: var(--grey);
     line-height: 1.55;
     margin-bottom: 1.15rem;
 }
 
-.cookie-actions {
+.fg-privacy-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.65rem;
     margin-bottom: 0.85rem;
 }
 
-.cookie-policy-link {
+.fg-privacy-policy-link {
     display: inline-block;
     font-size: 0.82rem;
     color: var(--apple-blue);
     text-decoration: none;
 }
 
-.cookie-policy-link:hover {
+.fg-privacy-policy-link:hover {
     text-decoration: underline;
 }
 
-/* Stessa evidenza grafica per "Accetta" e "Rifiuta" (Linee Guida Garante) */
-.btn-cookie-accept,
-.btn-cookie-reject {
+/* Stessa evidenza grafica per "Accetta tutti" e "Solo necessari" */
+.fg-privacy-btn {
     width: 100%;
     background-color: var(--ink);
     color: var(--bg-white);
     font-family: var(--font-display);
     font-size: 0.84rem;
     font-weight: 600;
-    padding: 0.68rem 1.1rem;
+    padding: 0.68rem 1rem;
     min-height: 44px;
     border-radius: 999px;
     border: 1px solid var(--ink);
@@ -1385,8 +1389,7 @@ button, input, textarea {
     transition: var(--transition);
 }
 
-.btn-cookie-accept:hover,
-.btn-cookie-reject:hover {
+.fg-privacy-btn:hover {
     background-color: var(--ink-hover);
     border-color: var(--ink-hover);
 }
@@ -2226,11 +2229,11 @@ button, input, textarea {
         text-align: center;
     }
 
-    .cookie-banner {
+    .fg-privacy-panel {
         left: auto;
         right: 14px;
         bottom: 14px;
-        max-width: 340px;
+        max-width: 345px;
         width: calc(100% - 28px);
         padding: 1.25rem;
         border-radius: 18px;

@@ -318,24 +318,24 @@ def render_footer(rel_root):
                     <a href="{rel_root}privacy.html">Privacy Policy</a>
                     <a href="{rel_root}privacy.html#cookie">Cookie Policy</a>
                     <a href="{rel_root}termini.html">Termini e Condizioni</a>
-                    <button type="button" class="footer-cookie-btn" data-open-cookie-preferences onclick="window.openCookiePreferences && window.openCookiePreferences()">Preferenze cookie</button>
+                    <button type="button" id="open-cookie-prefs" class="footer-link-btn" data-open-cookie-prefs>Preferenze cookie</button>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- COOKIE BANNER -->
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa Cookie">
-        <div class="cookie-banner-header">
+    <!-- PANNELLO CONSENSO COOKIE -->
+    <div class="fg-privacy-panel" id="fg-privacy-notice" role="dialog" aria-label="Informativa Cookie">
+        <div class="fg-privacy-header">
             <h4>Cookie e Privacy</h4>
-            <button type="button" class="cookie-close-btn" id="closeCookies" aria-label="Chiudi e rifiuta cookie non necessari">&times;</button>
+            <button type="button" class="fg-privacy-close" id="closeCookies" aria-label="Chiudi e prosegui solo con i cookie necessari">&times;</button>
         </div>
-        <p>Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso esplicito, cookie statistici (Google Analytics 4). Puoi accettare, rifiutare o chiudere tramite la X per continuare con i soli cookie tecnici.</p>
-        <div class="cookie-actions">
-            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
-            <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
+        <p>Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso esplicito, cookie statistici (Google Analytics 4). Puoi accettare, scegliere solo i necessari o chiudere tramite la X.</p>
+        <div class="fg-privacy-actions">
+            <button type="button" class="fg-privacy-btn" id="acceptCookies">Accetta tutti</button>
+            <button type="button" class="fg-privacy-btn" id="rejectCookies">Solo necessari</button>
         </div>
-        <a href="{rel_root}privacy.html#cookie" class="cookie-policy-link">Leggi la Cookie Policy</a>
+        <a href="{rel_root}privacy.html#cookie" class="fg-privacy-policy-link">Leggi la Cookie Policy</a>
     </div>"""
 
 
@@ -496,7 +496,7 @@ def generate_article_page(post, body_html, toc, all_posts):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="../brand.css?v=15">
+    <link rel="stylesheet" href="../brand.css?v=16">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body class="article-page">
@@ -578,7 +578,7 @@ def generate_article_page(post, body_html, toc, all_posts):
 
 {render_footer("../")}
 
-    <script src="../brand.js?v=13"></script>
+    <script src="../brand.js?v=14"></script>
 </body>
 </html>
 """
@@ -662,7 +662,7 @@ def generate_blog_index(posts, is_subdir=False):
     </script>
 
     <!-- CSS -->
-    <link rel="stylesheet" href="{rel_root}brand.css?v=15">
+    <link rel="stylesheet" href="{rel_root}brand.css?v=16">
     <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}">
 </head>
 <body>
@@ -743,7 +743,7 @@ def generate_blog_index(posts, is_subdir=False):
 
 {render_footer(rel_root)}
 
-    <script src="{rel_root}brand.js?v=13"></script>
+    <script src="{rel_root}brand.js?v=14"></script>
 
     <!-- Client-side Blog Filtering & Search Engine -->
     <script>

@@ -10,7 +10,7 @@
     <link rel="canonical" href="https://www.francescagrandi.it/termini.html">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="brand.css?v=15">
+    <link rel="stylesheet" href="brand.css?v=16">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231D1D1F'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-weight='700' font-size='26' fill='%23FFFFFF'%3EFG%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -105,22 +105,15 @@
             <!-- SEZIONE 03 -->
             <section class="policy-card">
                 <span class="policy-num">SEZIONE 03</span>
-                <h2>Offerte, Prezzi, Regime Fiscale e Modalità di Pagamento</h2>
+                <h2>03. Prezzi, fiscalità e modalità di pagamento</h2>
                 <p>
-                    Sul sito sono disponibili le seguenti offerte, acquistabili direttamente tramite le piattaforme esterne indicate:
+                    I prezzi dei percorsi, delle sessioni e degli abbonamenti indicati sul sito sono espressi in Euro (€) — o nella valuta esplicitamente riportata nella pagina di acquisto (es. USD per l'abbonamento su Skool).
                 </p>
-                <ul>
-                    <li><strong>Sessione Singola (60 minuti):</strong> 147 € — pagamento unico tramite <strong>Stripe</strong>.</li>
-                    <li><strong>Fondamenta (percorso 4 settimane):</strong> 497 € — pagamento tramite <strong>Stripe</strong>.</li>
-                    <li><strong>Elite (percorso completo 8 settimane):</strong> 897 € — pagamento tramite <strong>Stripe</strong>.</li>
-                    <li><strong>NEW ERA ACADEMY (accesso mensile in autonomia su Skool):</strong> 49 $ / mese — abbonamento mensile ricorrente gestito tramite la piattaforma <strong>Skool</strong>.</li>
-                    <li><strong>Affiancamento 1:1 Premium:</strong> percorso su misura su richiesta, definito tramite accordo scritto separato a seguito di contatto email.</li>
-                </ul>
-                <div class="policy-notice-box">
-                    <strong>Regime fiscale:</strong> [INSERISCI: "I prezzi indicati si intendono IVA inclusa." oppure "Operazione effettuata ai sensi dell'art. 1, commi da 54 a 89, della Legge n. 190/2014 (Regime forfettario) — esente IVA."]
-                </div>
                 <p>
-                    I pagamenti tramite <strong>Stripe</strong> e <strong>Skool</strong> avvengono in modalità crittografata direttamente sui server dei rispettivi provider di pagamento. Il contratto si intende concluso al momento della conferma di buon esito del pagamento e della ricezione della relativa ricevuta/conferma d'ordine.
+                    Operazione effettuata in regime forfettario ai sensi della Legge 23 dicembre 2014, n. 190, art. 1, commi 54-89 e successive modifiche: i compensi non sono soggetti a IVA né a ritenuta d'acconto. Per gli acquisti in valuta estera (es. abbonamento Skool), eventuali commissioni di cambio o conversione valuta sono applicate dalla banca o dal circuito di pagamento del cliente.
+                </p>
+                <p>
+                    I pagamenti vengono gestiti in modo sicuro tramite piattaforme esterne certificate (Stripe per i percorsi e le consulenze; Skool per la community in abbonamento). Il sito non raccoglie né memorizza in alcun modo i dati delle carte di credito o di altri strumenti di pagamento del cliente.
                 </p>
             </section>
 
@@ -235,29 +228,29 @@
                     <a href="privacy.html">Privacy Policy</a>
                     <a href="privacy.html#cookie">Cookie Policy</a>
                     <a href="termini.html">Termini e Condizioni</a>
-                    <button type="button" class="footer-cookie-btn" data-open-cookie-preferences onclick="window.openCookiePreferences && window.openCookiePreferences()">Preferenze cookie</button>
+                    <button type="button" id="open-cookie-prefs" class="footer-link-btn" data-open-cookie-prefs>Preferenze cookie</button>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- COOKIE BANNER -->
-    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Informativa Cookie">
-        <div class="cookie-banner-header">
+    <!-- PANNELLO CONSENSO COOKIE -->
+    <div class="fg-privacy-panel" id="fg-privacy-notice" role="dialog" aria-label="Informativa Cookie">
+        <div class="fg-privacy-header">
             <h4>Cookie e Privacy</h4>
-            <button type="button" class="cookie-close-btn" id="closeCookies" aria-label="Chiudi e rifiuta cookie non necessari">&times;</button>
+            <button type="button" class="fg-privacy-close" id="closeCookies" aria-label="Chiudi e prosegui solo con i cookie necessari">&times;</button>
         </div>
         <p>
-            Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso esplicito, cookie statistici (Google Analytics 4). Puoi accettare, rifiutare o chiudere tramite la X per continuare con i soli cookie tecnici.
+            Questo sito utilizza cookie tecnici essenziali e, solo con il tuo consenso esplicito, cookie statistici (Google Analytics 4). Puoi accettare, scegliere solo i necessari o chiudere tramite la X.
         </p>
-        <div class="cookie-actions">
-            <button type="button" class="btn-cookie-accept" id="acceptCookies">Accetta</button>
-            <button type="button" class="btn-cookie-reject" id="rejectCookies">Rifiuta</button>
+        <div class="fg-privacy-actions">
+            <button type="button" class="fg-privacy-btn" id="acceptCookies">Accetta tutti</button>
+            <button type="button" class="fg-privacy-btn" id="rejectCookies">Solo necessari</button>
         </div>
-        <a href="privacy.html#cookie" class="cookie-policy-link">Leggi la Cookie Policy</a>
+        <a href="privacy.html#cookie" class="fg-privacy-policy-link">Leggi la Cookie Policy</a>
     </div>
 
     <!-- Scripts -->
-    <script src="brand.js?v=13"></script>
+    <script src="brand.js?v=14"></script>
 </body>
 </html>

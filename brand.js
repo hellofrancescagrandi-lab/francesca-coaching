@@ -1,7 +1,11 @@
 /**
  * FRANCESCA GRANDI — MENTAL COACH
- * Mobile Navigation, Smooth Scroll, Garante-Compliant Cookie Consent
- * (Strict Pre-Consent GA4 Blocking, 180-day localStorage, Revocation & Cookie Purge)
+ * Mobile Navigation, Smooth Scroll & Garante-Compliant Cookie Consent Manager
+ * - Blocco preventivo GA4 (G-VEPES2CTFW iniettato solo dopo clic su "Accetta tutti")
+ * - localStorage persistente per 180 giorni (6 mesi)
+ * - Chiusura "X" equivalente a rifiuto ("Solo necessari")
+ * - Event delegation su [data-open-cookie-prefs] / #open-cookie-prefs + window.openCookiePreferences()
+ * - Revoca completa con disabilitazione GA4 e cancellazione cookie _ga / _ga_*
  */
 
 (function () {
@@ -9,6 +13,10 @@
     const CONSENT_KEY = 'fg_cookie_consent_v2';
     const CONSENT_TTL_MS = 180 * 24 * 60 * 60 * 1000; // 180 giorni (6 mesi)
     let gaLoaded = false;
+
+    function getBannerEl() {
+        return document.getElementById('fg-privacy-notice') || document.getElementById('cookieBanner');
+    }
 
     function readStoredConsent() {
         try {
@@ -42,7 +50,7 @@
                 })
             );
         } catch (e) {
-            // Storage non disponibile
+            // Storage bloccato dal browser
         }
     }
 
@@ -132,16 +140,67 @@
         gaLoaded = false;
     }
 
-    // Esponi funzione globale per riaprire le preferenze cookie in qualsiasi momento
-    window.openCookiePreferences = function openCookiePreferences() {
-        const banner = document.getElementById('cookieBanner');
+    function showBanner() {
+        const banner = getBannerEl();
         if (!banner) return;
-        banner.classList.add('show');
-        const firstBtn = banner.querySelector('#acceptCookies');
-        if (firstBtn) {
-            firstBtn.focus();
+        banner.hidden = false;
+        banner.removeAttribute('hidden');
+        banner.classList.remove('hidden', 'is-hidden');
+        banner.classList.add('is-open', 'show');
+        banner.style.setProperty('display', 'block', 'important');
+        banner.style.setProperty('z-index', '99999', 'important');
+    }
+
+    function hideBanner() {
+        const banner = getBannerEl();
+        if (!banner) return;
+        banner.classList.remove('is-open', 'show');
+        banner.style.setProperty('display', 'none', 'important');
+    }
+
+    function handleAccept() {
+        saveConsent('accepted');
+        loadGoogleAnalytics();
+        hideBanner();
+    }
+
+    function handleReject() {
+        saveConsent('rejected');
+        disableAndPurgeAnalytics();
+        hideBanner();
+    }
+
+    // Funzione globale per riaprire le preferenze cookie in qualsiasi momento
+    window.openCookiePreferences = function openCookiePreferences() {
+        showBanner();
+        const banner = getBannerEl();
+        if (banner) {
+            const firstBtn = banner.querySelector('#acceptCookies');
+            if (firstBtn) firstBtn.focus();
         }
     };
+
+    // Event delegation globale: funziona sempre anche con caricamenti asincroni o pulsanti multipli
+    document.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!target || typeof target.closest !== 'function') return;
+
+        if (target.closest('[data-open-cookie-prefs], [data-open-cookie-preferences], #open-cookie-prefs')) {
+            e.preventDefault();
+            window.openCookiePreferences();
+            return;
+        }
+        if (target.closest('#acceptCookies')) {
+            e.preventDefault();
+            handleAccept();
+            return;
+        }
+        if (target.closest('#rejectCookies') || target.closest('#closeCookies')) {
+            e.preventDefault();
+            handleReject();
+            return;
+        }
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         // 1. Dynamic Copyright Year
@@ -218,7 +277,7 @@
             });
         });
 
-        // 5. Stripe / Skool CTA Click Tracking (solo se GA4 è stato autorizzato e caricato)
+        // 5. Stripe / Skool CTA Click Tracking (solo se GA4 è stato autorizzato)
         document.querySelectorAll('[data-stripe-offer]').forEach((link) => {
             link.addEventListener('click', () => {
                 const offerName = link.getAttribute('data-stripe-offer');
@@ -230,54 +289,18 @@
             });
         });
 
-        // 6. Cookie Consent Manager (Garante Privacy — blocco preventivo GA4 + 180 giorni localStorage)
-        const cookieBanner = document.getElementById('cookieBanner');
-        const acceptBtn = document.getElementById('acceptCookies');
-        const rejectBtn = document.getElementById('rejectCookies');
-        const closeBtn = document.getElementById('closeCookies');
-
-        function handleAccept() {
-            saveConsent('accepted');
-            loadGoogleAnalytics();
-            if (cookieBanner) cookieBanner.classList.remove('show');
-        }
-
-        function handleReject() {
-            const wasAccepted = gaLoaded || (readStoredConsent()?.choice === 'accepted');
-            saveConsent('rejected');
-            disableAndPurgeAnalytics();
-            if (cookieBanner) cookieBanner.classList.remove('show');
-            if (wasAccepted) {
-                // Disabilita e rimuove eventuali tracce attive di GA4
-                window[`ga-disable-${GA_ID}`] = true;
-            }
-        }
-
-        // Inizializzazione allo startup
+        // 6. Inizializzazione stato consenso cookie
         const stored = readStoredConsent();
         if (stored && stored.choice === 'accepted') {
             loadGoogleAnalytics();
+            hideBanner();
         } else if (stored && stored.choice === 'rejected') {
             window[`ga-disable-${GA_ID}`] = true;
             purgeAnalyticsCookies();
+            hideBanner();
         } else {
-            // Nessuna scelta valida salvata: blocca GA4 e mostra il banner
             window[`ga-disable-${GA_ID}`] = true;
-            if (cookieBanner) {
-                cookieBanner.classList.add('show');
-            }
+            showBanner();
         }
-
-        if (acceptBtn) acceptBtn.addEventListener('click', handleAccept);
-        if (rejectBtn) rejectBtn.addEventListener('click', handleReject);
-        if (closeBtn) closeBtn.addEventListener('click', handleReject);
-
-        // Collega eventuali link/pulsanti "Preferenze cookie" nel footer o nella pagina
-        document.querySelectorAll('[data-open-cookie-preferences]').forEach((el) => {
-            el.addEventListener('click', (e) => {
-                e.preventDefault();
-                window.openCookiePreferences();
-            });
-        });
     });
 })();
